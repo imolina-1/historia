@@ -1,0 +1,992 @@
+{
+ "yusuf-ibn-tasufin": {
+  "nombre": "Yusuf ibn Tasufin",
+  "img": "img/f-yusuf-ibn-tasufin.webp",
+  "pagina": "Yusuf ben Tasufín",
+  "wiki": "es",
+  "fichero": "Yusuf_Ben_Tasfin_dinar_22562.jpg",
+  "autor": "Numismática Pliego",
+  "licencia": "CC BY-SA 3.0"
+ },
+ "sertorio": {
+  "nombre": "Sertorio",
+  "img": "img/f-sertorio.webp",
+  "pagina": "Quinto Sertorio",
+  "wiki": "es",
+  "fichero": "Léon_Pallière_-_Sertório_e_sua_corça,_1849.jpg",
+  "autor": "Juan León Pallière",
+  "licencia": "Public domain"
+ },
+ "teodosio-i-el-grande": {
+  "nombre": "Teodosio I el Grande",
+  "img": "img/f-teodosio-i-el-grande.webp",
+  "pagina": "Teodosio I el Grande",
+  "wiki": "es",
+  "fichero": "Bust_of_Theodosius_I.jpg",
+  "autor": "www.livius.org",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "prisciliano": {
+  "nombre": "Prisciliano",
+  "img": "img/f-prisciliano.webp",
+  "pagina": "Priscilianismo",
+  "wiki": "es",
+  "fichero": "Anatomical_Man.jpg",
+  "autor": "Limbourg brothers",
+  "licencia": "Public domain"
+ },
+ "leandro-de-sevilla": {
+  "nombre": "Leandro de Sevilla",
+  "img": "img/f-leandro-de-sevilla.webp",
+  "pagina": "Leandro de Sevilla",
+  "wiki": "es",
+  "fichero": "San_Leandro.jpg",
+  "autor": "Bartolomé Esteban Murillo",
+  "licencia": "Public domain"
+ },
+ "al-hakam-ii": {
+  "nombre": "Al-Hakam II",
+  "img": "img/f-al-hakam-ii.webp",
+  "pagina": "Alhakén II",
+  "wiki": "es",
+  "fichero": "MonAlhakenII01.jpg",
+  "autor": "Justo José Moreno Mérida",
+  "licencia": "CC BY-SA 3.0"
+ },
+ "ibn-hazm": {
+  "nombre": "Ibn Hazm",
+  "img": "img/f-ibn-hazm.webp",
+  "pagina": "Ibn Hazm",
+  "wiki": "es",
+  "fichero": "Statue_of_Abén_Házam_(Ibn_Hazm)_in_Córdoba,_2021.jpg",
+  "autor": "Xosema",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "alfonso-xi": {
+  "nombre": "Alfonso XI",
+  "img": "img/f-alfonso-xi.webp",
+  "pagina": "Alfonso XI de Castilla",
+  "wiki": "es",
+  "fichero": "Libro_de_la_Coronación_de_los_Reyes_de_Castilla--2_(cropped).jpg",
+  "autor": "Unknown sourceUnknown source",
+  "licencia": "Public domain"
+ },
+ "pedro-iv-el-ceremonioso": {
+  "nombre": "Pedro IV el Ceremonioso",
+  "img": "img/f-pedro-iv-el-ceremonioso.webp",
+  "pagina": "Pedro IV de Aragón",
+  "wiki": "es",
+  "fichero": "Jaume_Mateu_-_Peter_IV_the_Ceremonious_-_Google_Art_Project.jpg",
+  "autor": "Jaume Mateu (Before 1402 - After 1452)   Born in Documented in Valencia. Details on Google Art Project",
+  "licencia": "Public domain"
+ },
+ "fernando-i-de-antequera": {
+  "nombre": "Fernando I de Antequera",
+  "img": "img/f-fernando-i-de-antequera.webp",
+  "pagina": "Fernando I de Aragón",
+  "wiki": "es",
+  "fichero": "Ferran_d'Antequera_al_retaule_Sancho_de_Rojas_(detall).jpg",
+  "autor": "Juan Rodríguez de Toledo",
+  "licencia": "Public domain"
+ },
+ "alvaro-de-luna": {
+  "nombre": "Álvaro de Luna",
+  "img": "img/f-alvaro-de-luna.webp",
+  "pagina": "Álvaro de Luna",
+  "wiki": "es",
+  "fichero": "Alvaro_de_luna.jpg",
+  "autor": "Maestro de los Luna",
+  "licencia": "Public domain"
+ },
+ "hernando-de-talavera": {
+  "nombre": "Hernando de Talavera",
+  "img": "img/f-hernando-de-talavera.webp",
+  "pagina": "Hernando de Talavera",
+  "wiki": "es",
+  "fichero": "Juan_de_Valdés_Leal_-_Fray_Hernando_de_Talavera.jpg",
+  "autor": "Juan de Valdés Leal",
+  "licencia": "Public domain"
+ },
+ "alvar-nunez-cabeza-de-vaca": {
+  "nombre": "Álvar Núñez Cabeza de Vaca",
+  "img": "img/f-alvar-nunez-cabeza-de-vaca.webp",
+  "pagina": "Álvar Núñez Cabeza de Vaca",
+  "wiki": "es",
+  "fichero": "Cabeza_de_Vaca_Portrait.jpg",
+  "autor": "Unknown authorUnknown author",
+  "licencia": "Public domain"
+ },
+ "hernando-de-soto": {
+  "nombre": "Hernando de Soto",
+  "img": "img/f-hernando-de-soto.webp",
+  "pagina": "Hernando de Soto",
+  "wiki": "es",
+  "fichero": "Hernando_de_Soto.jpg",
+  "autor": "Lillian C. Buttre (1858-1881)",
+  "licencia": "Public domain"
+ },
+ "pedro-de-valdivia": {
+  "nombre": "Pedro de Valdivia",
+  "img": "img/f-pedro-de-valdivia.webp",
+  "pagina": "Pedro de Valdivia",
+  "wiki": "es",
+  "fichero": "Pedro_de_Valdivia.jpg",
+  "autor": "Federico de Madrazo y Kuntz",
+  "licencia": "Public domain"
+ },
+ "andres-de-urdaneta": {
+  "nombre": "Andrés de Urdaneta",
+  "img": "img/f-andres-de-urdaneta.webp",
+  "pagina": "Andrés de Urdaneta",
+  "wiki": "es",
+  "fichero": "Andres_de_Urdaneta.jpg",
+  "autor": "",
+  "licencia": "Public domain"
+ },
+ "juan-luis-vives": {
+  "nombre": "Juan Luis Vives",
+  "img": "img/f-juan-luis-vives.webp",
+  "pagina": "Juan Luis Vives",
+  "wiki": "es",
+  "fichero": "LuisVives.jpg",
+  "autor": "Unknown artistUnknown artist",
+  "licencia": "Public domain"
+ },
+ "fray-luis-de-leon": {
+  "nombre": "Fray Luis de León",
+  "img": "img/f-fray-luis-de-leon.webp",
+  "pagina": "Luis de León",
+  "wiki": "es",
+  "fichero": "Pacheco,_Francisco_-_Description_book_of_real_Portraits,_of_Illustrious_and_Memorable_men._-_Google_Art_Project.jpg",
+  "autor": "Pacheco, Francisco (1564 - 1644) – Painter (Spanish) Born in Sanlúcar de Barrameda, Cádiz, Spain. Died in Sevilla, Spain",
+  "licencia": "Public domain"
+ },
+ "san-juan-de-la-cruz": {
+  "nombre": "San Juan de la Cruz",
+  "img": "img/f-san-juan-de-la-cruz.webp",
+  "pagina": "Juan de la Cruz",
+  "wiki": "es",
+  "fichero": "Johncross5.jpg",
+  "autor": "Anonymous artist 17C",
+  "licencia": "Public domain"
+ },
+ "francisco-suarez": {
+  "nombre": "Francisco Suárez",
+  "img": "img/f-francisco-suarez.webp",
+  "pagina": "Francisco Suárez",
+  "wiki": "es",
+  "fichero": "Suarez_LOC_hec.13754_(cropped).jpg",
+  "autor": "Harris &amp; Ewing Collection",
+  "licencia": "Public domain"
+ },
+ "francisco-de-zurbaran": {
+  "nombre": "Francisco de Zurbarán",
+  "img": "img/f-francisco-de-zurbaran.webp",
+  "pagina": "Francisco de Zurbarán",
+  "wiki": "es",
+  "fichero": "Francisco_de_Zurbarán_autoportrait.jpg",
+  "autor": "Francisco de Zurbarán",
+  "licencia": "Public domain"
+ },
+ "jose-de-ribera": {
+  "nombre": "José de Ribera",
+  "img": "img/f-jose-de-ribera.webp",
+  "pagina": "José de Ribera",
+  "wiki": "es",
+  "fichero": "Ribera_-_Self-portrait.jpg",
+  "autor": "Jusepe de Ribera",
+  "licencia": "Public domain"
+ },
+ "alvaro-de-bazan": {
+  "nombre": "Álvaro de Bazán",
+  "img": "img/f-alvaro-de-bazan.webp",
+  "pagina": "Álvaro de Bazán",
+  "wiki": "es",
+  "fichero": "ÁlvaroDeBazánRafaelTegeo1828.jpg",
+  "autor": "Rafael Tejeo",
+  "licencia": "Public domain"
+ },
+ "alejandro-farnesio": {
+  "nombre": "Alejandro Farnesio",
+  "img": "img/f-alejandro-farnesio.webp",
+  "pagina": "Alejandro Farnesio (duque de Parma)",
+  "wiki": "es",
+  "fichero": "Vaenius_-_Alexander_Farnese.png",
+  "autor": "Otto van Veen",
+  "licencia": "Public domain"
+ },
+ "duque-de-medina-sidonia": {
+  "nombre": "Duque de Medina Sidonia",
+  "img": "img/f-duque-de-medina-sidonia.webp",
+  "pagina": "Alonso de Guzmán y Sotomayor",
+  "wiki": "es",
+  "fichero": "Alonso_Pérez_de_Guzmán.jpg",
+  "autor": "Francesco Giannetti",
+  "licencia": "Public domain"
+ },
+ "blas-de-lezo": {
+  "nombre": "Blas de Lezo",
+  "img": "img/f-blas-de-lezo.webp",
+  "pagina": "Blas de Lezo",
+  "wiki": "es",
+  "fichero": "Don_Blas_de_Lezo_-Museo_Naval-.jpg",
+  "autor": "Unidentified painter",
+  "licencia": "Public domain"
+ },
+ "bernardo-de-galvez": {
+  "nombre": "Bernardo de Gálvez",
+  "img": "img/f-bernardo-de-galvez.webp",
+  "pagina": "Bernardo de Gálvez",
+  "wiki": "es",
+  "fichero": "Bernardo_de_Gálvez.png",
+  "autor": "Mariano Salvador Maella",
+  "licencia": "Public domain"
+ },
+ "juan-de-villanueva": {
+  "nombre": "Juan de Villanueva",
+  "img": "img/f-juan-de-villanueva.webp",
+  "pagina": "Juan de Villanueva",
+  "wiki": "es",
+  "fichero": "Francisco_de_Goya_-_Retrato_de_Juan_de_Villanueva_-_Google_Art_Project.jpg",
+  "autor": "Francisco Goya",
+  "licencia": "Public domain"
+ },
+ "leandro-fernandez-de-moratin": {
+  "nombre": "Leandro Fernández de Moratín",
+  "img": "img/f-leandro-fernandez-de-moratin.webp",
+  "pagina": "Leandro Fernández de Moratín",
+  "wiki": "es",
+  "fichero": "Francisco_de_Goya_-_Retrato_de_Leandro_Fernández_Moratín_-_Google_Art_Project.jpg",
+  "autor": "Francisco Goya",
+  "licencia": "Public domain"
+ },
+ "francisco-cabarrus": {
+  "nombre": "Francisco Cabarrús",
+  "img": "img/f-francisco-cabarrus.webp",
+  "pagina": "Francisco Cabarrús",
+  "wiki": "es",
+  "fichero": "Retrato_del_I_Conde_de_Cabarrus.jpg",
+  "autor": "Agustín Esteve",
+  "licencia": "Public domain"
+ },
+ "francisco-de-goya": {
+  "nombre": "Francisco de Goya",
+  "img": "img/f-francisco-de-goya.webp",
+  "pagina": "Francisco de Goya",
+  "wiki": "es",
+  "fichero": "Vicente_López_Portaña_-_el_pintor_Francisco_de_Goya.jpg",
+  "autor": "Vicente López Portaña",
+  "licencia": "Public domain"
+ },
+ "juan-diaz-porlier": {
+  "nombre": "Juan Díaz Porlier",
+  "img": "img/f-juan-diaz-porlier.webp",
+  "pagina": "Juan Díaz Porlier",
+  "wiki": "es",
+  "fichero": "1853,_Los_mártires_de_la_libertad_española,_vol_II,_Juan_Díaz_Porlier_(cropped).jpg",
+  "autor": "Lit. de J. Donon",
+  "licencia": "Public domain"
+ },
+ "luis-de-lacy": {
+  "nombre": "Luis de Lacy",
+  "img": "img/f-luis-de-lacy.webp",
+  "pagina": "Hugh de Lacy",
+  "wiki": "es",
+  "fichero": "Hugh_de_Lacy.jpg",
+  "autor": "Gerald of Wales",
+  "licencia": "Public domain"
+ },
+ "francisco-martinez-de-la-rosa": {
+  "nombre": "Francisco Martínez de la Rosa",
+  "img": "img/f-francisco-martinez-de-la-rosa.webp",
+  "pagina": "Francisco Martínez de la Rosa",
+  "wiki": "es",
+  "fichero": "MartinezRosa-1-.jpg",
+  "autor": "Unidentified painter",
+  "licencia": "Public domain"
+ },
+ "mariano-jose-de-larra": {
+  "nombre": "Mariano José de Larra",
+  "img": "img/f-mariano-jose-de-larra.webp",
+  "pagina": "Mariano José de Larra",
+  "wiki": "es",
+  "fichero": "Mariano_José_de_Larra,_por_José_Gutierrez_de_la_Vega.jpg",
+  "autor": "José Gutiérrez de la Vega",
+  "licencia": "Public domain"
+ },
+ "jose-de-espronceda": {
+  "nombre": "José de Espronceda",
+  "img": "img/f-jose-de-espronceda.webp",
+  "pagina": "José de Espronceda",
+  "wiki": "es",
+  "fichero": "José_de_Espronceda_(detalle).jpg",
+  "autor": "Antonio María Esquivel",
+  "licencia": "Public domain"
+ },
+ "salustiano-olozaga": {
+  "nombre": "Salustiano Olózaga",
+  "img": "img/f-salustiano-olozaga.webp",
+  "pagina": "Salustiano Olózaga",
+  "wiki": "es",
+  "fichero": "Salustiano_de_Olózaga_Armandoz_1872_Antonio_Gisbert_Pérez.jpg",
+  "autor": "Antonio Gisbert",
+  "licencia": "Public domain"
+ },
+ "manuel-ruiz-zorrilla": {
+  "nombre": "Manuel Ruiz Zorrilla",
+  "img": "img/f-manuel-ruiz-zorrilla.webp",
+  "pagina": "Manuel Ruiz Zorrilla",
+  "wiki": "es",
+  "fichero": "Ruiz_Zorrilla,_de_Laurent_(cropped).jpg",
+  "autor": "Jean Laurent",
+  "licencia": "Public domain"
+ },
+ "juan-bautista-topete": {
+  "nombre": "Juan Bautista Topete",
+  "img": "img/f-juan-bautista-topete.webp",
+  "pagina": "Juan Bautista Topete",
+  "wiki": "es",
+  "fichero": "JuanBatistaTopeteYCarballoPorRafaelMonleón.jpg",
+  "autor": "Rafael Monleón",
+  "licencia": "Public domain"
+ },
+ "anselmo-lorenzo": {
+  "nombre": "Anselmo Lorenzo",
+  "img": "img/f-anselmo-lorenzo.webp",
+  "pagina": "Anselmo Lorenzo",
+  "wiki": "es",
+  "fichero": "Anselmo_lorenzo.png",
+  "autor": "Unknown authorUnknown author",
+  "licencia": "Public domain"
+ },
+ "segismundo-moret": {
+  "nombre": "Segismundo Moret",
+  "img": "img/f-segismundo-moret.webp",
+  "pagina": "Segismundo Moret",
+  "wiki": "es",
+  "fichero": "Segismundo_Moret,_de_Kaulak_(cropped).jpg",
+  "autor": "Kaulak",
+  "licencia": "Public domain"
+ },
+ "francisco-silvela": {
+  "nombre": "Francisco Silvela",
+  "img": "img/f-francisco-silvela.webp",
+  "pagina": "Francisco Silvela",
+  "wiki": "es",
+  "fichero": "Francisco_Silvela_por_Kaulak.jpg",
+  "autor": "Kaulak",
+  "licencia": "Public domain"
+ },
+ "leopoldo-alas-clarin": {
+  "nombre": "Leopoldo Alas «Clarín»",
+  "img": "img/f-leopoldo-alas-clarin.webp",
+  "pagina": "Leopoldo Alas, Clarín",
+  "wiki": "es",
+  "fichero": "LeopoldoAlasClarin.jpg",
+  "autor": "",
+  "licencia": "Public domain"
+ },
+ "benito-perez-galdos": {
+  "nombre": "Benito Pérez Galdós",
+  "img": "img/f-benito-perez-galdos.webp",
+  "pagina": "Benito Pérez Galdós",
+  "wiki": "es",
+  "fichero": "Benito_Perez_Galdos_-_Kaulak_(4.3).jpg",
+  "autor": "Kaulak",
+  "licencia": "CC BY 4.0"
+ },
+ "francisco-giner-de-los-rios": {
+  "nombre": "Francisco Giner de los Ríos",
+  "img": "img/f-francisco-giner-de-los-rios.webp",
+  "pagina": "Francisco Giner de los Ríos",
+  "wiki": "es",
+  "fichero": "Francisco_Giner_de_los_Ríos_(1881).jpg",
+  "autor": "Unknown authorUnknown author",
+  "licencia": "Public domain"
+ },
+ "santiago-ramon-y-cajal": {
+  "nombre": "Santiago Ramón y Cajal",
+  "img": "img/f-santiago-ramon-y-cajal.webp",
+  "pagina": "Santiago Ramón y Cajal",
+  "wiki": "es",
+  "fichero": "Santiago-Ramon-y-Cajal-(cropped).jpg",
+  "autor": "Original:  Kaulak",
+  "licencia": "CC BY 4.0"
+ },
+ "angel-pestana": {
+  "nombre": "Ángel Pestaña",
+  "img": "img/f-angel-pestana.webp",
+  "pagina": "Ángel Pestaña",
+  "wiki": "es",
+  "fichero": "Pestanya01.jpg",
+  "autor": "Unknown authorUnknown author",
+  "licencia": "Public domain"
+ },
+ "diego-martinez-barrio": {
+  "nombre": "Diego Martínez Barrio",
+  "img": "img/f-diego-martinez-barrio.webp",
+  "pagina": "Diego Martínez Barrio",
+  "wiki": "es",
+  "fichero": "Diego_Martinez_Barrio.jpg",
+  "autor": "Unknown authorUnknown author",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "jose-diaz": {
+  "nombre": "José Díaz",
+  "img": "img/f-jose-diaz.webp",
+  "pagina": "José Díaz Ramos",
+  "wiki": "es",
+  "fichero": "José_Díaz.jpg",
+  "autor": "Unknown author",
+  "licencia": "Public domain"
+ },
+ "jose-antonio-aguirre": {
+  "nombre": "José Antonio Aguirre",
+  "img": "img/f-jose-antonio-aguirre.webp",
+  "pagina": "José Antonio Aguirre",
+  "wiki": "es",
+  "fichero": "Agirre_Lekube_lehendakaria_(cropped).jpg",
+  "autor": "Jesus Elosegi Irazusta",
+  "licencia": "CC BY-SA 3.0"
+ },
+ "federica-montseny": {
+  "nombre": "Federica Montseny",
+  "img": "img/f-federica-montseny.webp",
+  "pagina": "Federica Montseny",
+  "wiki": "es",
+  "fichero": "Federica_Montseny.jpg",
+  "autor": "Manel Armengol",
+  "licencia": "CC BY-SA 2.0"
+ },
+ "andreu-nin": {
+  "nombre": "Andreu Nin",
+  "img": "img/f-andreu-nin.webp",
+  "pagina": "Andrés Nin",
+  "wiki": "es",
+  "fichero": "Andreu_Nin_009.jpg",
+  "autor": "AnonymousUnknown author",
+  "licencia": "Public domain"
+ },
+ "dionisio-ridruejo": {
+  "nombre": "Dionisio Ridruejo",
+  "img": "img/f-dionisio-ridruejo.webp",
+  "pagina": "Dionisio Ridruejo",
+  "wiki": "es",
+  "fichero": "Mandos_militares_españoles_en_una_estación_de_tren_mue-209893_(cropped).jpg",
+  "autor": "Unknown authorUnknown author",
+  "licencia": "CC0"
+ },
+ "fernando-abril-martorell": {
+  "nombre": "Fernando Abril Martorell",
+  "img": "img/f-fernando-abril-martorell.webp",
+  "pagina": "Fernando Abril Martorell",
+  "wiki": "es",
+  "fichero": "(Abril)_Adolfo_Suárez_conversa_con_el_vicepresidente_segundo_de_Asuntos_Económicos,_en_el_Congreso_de_los_Diputados_(cropped).jpeg",
+  "autor": "Ministerio de la Presidencia. Gobierno de España (Pool Moncloa)",
+  "licencia": "Attribution"
+ },
+ "francisco-fernandez-ordonez": {
+  "nombre": "Francisco Fernández Ordóñez",
+  "img": "img/f-francisco-fernandez-ordonez.webp",
+  "pagina": "Francisco Fernández Ordóñez",
+  "wiki": "es",
+  "fichero": "Francisco_Fernández_Ordóñez_en_la_rueda_de_prensa_posterior_al_Consejo_de_Ministros_(15_de_enero_de_1988).jpg",
+  "autor": "Ministerio de la Presidencia. Gobierno de España (Pool Moncloa/José María Cuadrado)",
+  "licencia": "Attribution"
+ },
+ "carlos-garaikoetxea": {
+  "nombre": "Carlos Garaikoetxea",
+  "img": "img/f-carlos-garaikoetxea.webp",
+  "pagina": "Carlos Garaikoetxea",
+  "wiki": "es",
+  "fichero": "Carlos_Garaikoetxea_1989_(cropped).jpg",
+  "autor": "European Parliament",
+  "licencia": "European Parliament"
+ },
+ "xabier-arzalluz": {
+  "nombre": "Xabier Arzalluz",
+  "img": "img/f-xabier-arzalluz.webp",
+  "pagina": "Xabier Arzalluz",
+  "wiki": "es",
+  "fichero": "Xabier_arzalluz.jpg",
+  "autor": "Jkarteaga",
+  "licencia": "CC BY-SA 3.0"
+ },
+ "alfonso-guerra": {
+  "nombre": "Alfonso Guerra",
+  "img": "img/f-alfonso-guerra.webp",
+  "pagina": "Alfonso Guerra",
+  "wiki": "es",
+  "fichero": "Alfonso_Guerra_con_los_ministros_de_Asuntos_Exteriores,_Cultura_y_Agricultura,_en_el_Congreso_de_los_Diputados_(cropped).jpeg",
+  "autor": "Ministerio de la Presidencia. Gobierno de España (Pool Moncloa)",
+  "licencia": "Attribution"
+ },
+ "ernest-lluch": {
+  "nombre": "Ernest Lluch",
+  "img": "img/f-ernest-lluch.webp",
+  "pagina": "Ernest Lluch",
+  "wiki": "es",
+  "fichero": "Ernest_Lluch_1986_(cropped).jpg",
+  "autor": "Pool Moncloa/José María Cuadrado",
+  "licencia": "Attribution"
+ },
+ "konrad-adenauer": {
+  "nombre": "Konrad Adenauer",
+  "img": "img/f-konrad-adenauer.webp",
+  "pagina": "Konrad Adenauer",
+  "wiki": "es",
+  "fichero": "Adenauer_Bouserath2_(cropped).jpg",
+  "autor": "Peter Bouserath",
+  "licencia": "CC BY-SA 3.0 de"
+ },
+ "alcide-de-gasperi": {
+  "nombre": "Alcide De Gasperi",
+  "img": "img/f-alcide-de-gasperi.webp",
+  "pagina": "Alcide De Gasperi",
+  "wiki": "es",
+  "fichero": "Alcide_De_Gasperi_frontale.jpg",
+  "autor": "Unknown authorUnknown author",
+  "licencia": "Public domain"
+ },
+ "josep-borrell": {
+  "nombre": "Josep Borrell",
+  "img": "img/f-josep-borrell.webp",
+  "pagina": "Josep Borrell",
+  "wiki": "es",
+  "fichero": "Josep_Borrell_(49468484246).jpg",
+  "autor": "Unión Europea en Perú from Lima, Perú",
+  "licencia": "CC BY 2.0"
+ },
+ "h004-calcolitico-los-millares": {
+  "nombre": "Calcolítico: Los Millares",
+  "img": "img/f-h004-calcolitico-los-millares.webp",
+  "pagina": "Los Millares",
+  "wiki": "es",
+  "fichero": "Los_Millares_recreacion_cuadro.jpg",
+  "autor": "Jose Mª Yuste, de la fotografía (Tuor123). Miguel Salvatierra Cuenca, autor de la ilustración",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "h008-desembarco-romano-en-ampurias": {
+  "nombre": "Desembarco romano en Ampurias",
+  "img": "img/f-h008-desembarco-romano-en-ampurias.webp",
+  "pagina": "Ampurias",
+  "wiki": "es",
+  "fichero": "Paleochristian_Basilica_-_Empúries_-_2005-03-27.JPG",
+  "autor": "",
+  "licencia": "CC BY 2.0"
+ },
+ "h009-caida-de-numancia": {
+  "nombre": "Caída de Numancia",
+  "img": "img/f-h009-caida-de-numancia.webp",
+  "pagina": "Numancia",
+  "wiki": "es",
+  "fichero": "Numancia_(2).jpg",
+  "autor": "dr_zoidberg",
+  "licencia": "CC BY-SA 2.0"
+ },
+ "h010-fin-de-las-guerras-cantabras": {
+  "nombre": "Fin de las guerras cántabras",
+  "img": "img/f-h010-fin-de-las-guerras-cantabras.webp",
+  "pagina": "Guerras cántabras",
+  "wiki": "es",
+  "fichero": "Iberia_29-19BC-es.svg",
+  "autor": "Iberia 29-19BC.svg: Alcides Pinto\nderivative work: Rowanwindwhistler",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "h011-derecho-latino-de-vespasiano": {
+  "nombre": "Derecho latino de Vespasiano",
+  "img": "img/f-h011-derecho-latino-de-vespasiano.webp",
+  "pagina": "Vespasiano",
+  "wiki": "es",
+  "fichero": "Antica_roma,_testa_di_vespasiano,_in_marmo,_da_napoli,_70_dc_ca.,_IN_2585.jpg",
+  "autor": "Francesco Bini",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "h012-suevos-vandalos-y-alanos-entra": {
+  "nombre": "Suevos, vándalos y alanos entran en Hispania",
+  "img": "img/f-h012-suevos-vandalos-y-alanos-entra.webp",
+  "pagina": "Vándalos",
+  "wiki": "es",
+  "fichero": "Heinrich_Leutemann,_Plünderung_Roms_durch_die_Vandalen_(c._1860–1880).jpg",
+  "autor": "Heinrich Leutemann",
+  "licencia": "Public domain"
+ },
+ "h013-iii-concilio-de-toledo": {
+  "nombre": "III Concilio de Toledo",
+  "img": "img/f-h013-iii-concilio-de-toledo.webp",
+  "pagina": "Concilios de Toledo",
+  "wiki": "es",
+  "fichero": "Concil_Toled.jpg",
+  "autor": "Extract by NeVic",
+  "licencia": "Public domain"
+ },
+ "h015-covadonga-segun-la-tradicion": {
+  "nombre": "Covadonga (según la tradición)",
+  "img": "img/f-h015-covadonga-segun-la-tradicion.webp",
+  "pagina": "Batalla de Covadonga",
+  "wiki": "es",
+  "fichero": "El_rey_Don_Pelayo_en_Covadonga_(Museo_del_Prado).jpg",
+  "autor": "Luis de Madrazo",
+  "licencia": "Public domain"
+ },
+ "h019-comienza-madinat-al-zahra": {
+  "nombre": "Comienza Madinat al-Zahra",
+  "img": "img/f-h019-comienza-madinat-al-zahra.webp",
+  "pagina": "Medina Azahara",
+  "wiki": "es",
+  "fichero": "Puerta_del_primer_ministro.JPG",
+  "autor": "Wwal",
+  "licencia": "CC BY-SA 3.0"
+ },
+ "h023-escuela-de-traductores-de-tole": {
+  "nombre": "Escuela de Traductores de Toledo (mediados del XII)",
+  "img": "img/f-h023-escuela-de-traductores-de-tole.webp",
+  "pagina": "Escuela de Traductores de Toledo",
+  "wiki": "es",
+  "fichero": "Las_Siete_Partidas.jpg",
+  "autor": "Alfonso X el Sabio (1221 —  1284)",
+  "licencia": "Public domain"
+ },
+ "h024-cortes-de-leon": {
+  "nombre": "Cortes de León",
+  "img": "img/f-h024-cortes-de-leon.webp",
+  "pagina": "Historia de León (España)",
+  "wiki": "es",
+  "fichero": "20060626-León_San_Isidoro.jpg",
+  "autor": "",
+  "licencia": "CC BY-SA 3.0"
+ },
+ "h025-muere-averroes": {
+  "nombre": "Muere Averroes",
+  "img": "img/f-h025-muere-averroes.webp",
+  "pagina": "Averroes",
+  "wiki": "es",
+  "fichero": "Statue_of_Averroes_in_Córdoba,_Spain.jpg",
+  "autor": "Saleemzohaib",
+  "licencia": "CC BY 3.0"
+ },
+ "h032-inquisicion-en-castilla": {
+  "nombre": "Inquisición en Castilla",
+  "img": "img/f-h032-inquisicion-en-castilla.webp",
+  "pagina": "Inquisición española",
+  "wiki": "es",
+  "fichero": "Inquisición_española.svg",
+  "autor": "User:Di (they-them)",
+  "licencia": "Public domain"
+ },
+ "h040-batalla-de-lepanto": {
+  "nombre": "Batalla de Lepanto",
+  "img": "img/f-h040-batalla-de-lepanto.webp",
+  "pagina": "Batalla de Lepanto",
+  "wiki": "es",
+  "fichero": "Spanish_School_-_Battle_of_Lepanto_Victorious_ships_entering_the_Port_of_Messina_(oil_on_canvas)_-_(MeisterDrucke-1423651).jpg",
+  "autor": "Luca Cambiaso (1527-1585).",
+  "licencia": "Public domain"
+ },
+ "h043-primera-parte-del-quijote": {
+  "nombre": "Primera parte del Quijote",
+  "img": "img/f-h043-primera-parte-del-quijote.webp",
+  "pagina": "Don Quijote de la Mancha",
+  "wiki": "es",
+  "fichero": "Title_page_first_edition_Don_Quijote.jpg",
+  "autor": "Juan de la Cuesta",
+  "licencia": "Public domain"
+ },
+ "h044-expulsion-de-los-moriscos": {
+  "nombre": "Expulsión de los moriscos",
+  "img": "img/f-h044-expulsion-de-los-moriscos.webp",
+  "pagina": "Expulsión de los moriscos",
+  "wiki": "es",
+  "fichero": "Embarco_moriscos_en_el_Grao_de_valencia.jpg",
+  "autor": "Pere Oromig",
+  "licencia": "Public domain"
+ },
+ "h049-paz-de-los-pirineos": {
+  "nombre": "Paz de los Pirineos",
+  "img": "img/f-h049-paz-de-los-pirineos.webp",
+  "pagina": "Tratado de los Pirineos",
+  "wiki": "es",
+  "fichero": "Traite-Pyrenees.jpg",
+  "autor": "Jacques Laumosnier",
+  "licencia": "Public domain"
+ },
+ "h055-virreinato-de-nueva-granada": {
+  "nombre": "Virreinato de Nueva Granada",
+  "img": "img/f-h055-virreinato-de-nueva-granada.webp",
+  "pagina": "Virreinato de Nueva Granada",
+  "wiki": "es",
+  "fichero": "Flag_of_Spain_(1785–1873,_1875–1931).svg",
+  "autor": "previous version User:Ignaciogavira ; current version HansenBCN, designs from SanchoPanzaXXI",
+  "licencia": "CC BY-SA 3.0"
+ },
+ "h058-expulsion-de-los-jesuitas": {
+  "nombre": "Expulsión de los jesuitas",
+  "img": "img/f-h058-expulsion-de-los-jesuitas.webp",
+  "pagina": "Expulsión de los jesuitas de España de 1767",
+  "wiki": "es",
+  "fichero": "Retrato_de_Carlos_III_de_España.jpg",
+  "autor": "Anton Raphael Mengs",
+  "licencia": "Public domain"
+ },
+ "h059-virreinato-del-rio-de-la-plata": {
+  "nombre": "Virreinato del Río de la Plata",
+  "img": "img/f-h059-virreinato-del-rio-de-la-plata.webp",
+  "pagina": "Virreinato del Río de la Plata",
+  "wiki": "es",
+  "fichero": "Flag_of_Spain_(1785–1873,_1875–1931).svg",
+  "autor": "previous version User:Ignaciogavira ; current version HansenBCN, designs from SanchoPanzaXXI",
+  "licencia": "CC BY-SA 3.0"
+ },
+ "h065-tratado-de-fontainebleau": {
+  "nombre": "Tratado de Fontainebleau",
+  "img": "img/f-h065-tratado-de-fontainebleau.webp",
+  "pagina": "Tratado de Fontainebleau (1807)",
+  "wiki": "es",
+  "fichero": "Treaty_of_Fontainebleau_1807_es.svg",
+  "autor": "Furfur",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "h072-cien-mil-hijos-de-san-luis": {
+  "nombre": "Cien Mil Hijos de San Luis",
+  "img": "img/f-h072-cien-mil-hijos-de-san-luis.webp",
+  "pagina": "Cien Mil Hijos de San Luis",
+  "wiki": "es",
+  "fichero": "Attaque_et_prise_des_retranchements_devant_La_Corogne_par_la_division_Bourke,_15_juillet_1823_(cropped).jpg",
+  "autor": "Hippolyte Lecomte",
+  "licencia": "Public domain"
+ },
+ "h073-batalla-de-ayacucho": {
+  "nombre": "Batalla de Ayacucho",
+  "img": "img/f-h073-batalla-de-ayacucho.webp",
+  "pagina": "Batalla de Ayacucho",
+  "wiki": "es",
+  "fichero": "Batalla_de_Ayacucho_by_Martín_Tovar_y_Tovar_(1827_-_1902).jpg",
+  "autor": "Martín Tovar y Tovar",
+  "licencia": "Public domain"
+ },
+ "h074-pragmatica-sancion": {
+  "nombre": "Pragmática Sanción",
+  "img": "img/f-h074-pragmatica-sancion.webp",
+  "pagina": "Pragmática Sanción de 1789",
+  "wiki": "es",
+  "fichero": "Jura_de_Fernando_VII_como_Príncipe_de_Asturias.jpg",
+  "autor": "",
+  "licencia": "Public domain"
+ },
+ "h076-estatuto-real": {
+  "nombre": "Estatuto Real",
+  "img": "img/f-h076-estatuto-real.webp",
+  "pagina": "Estatuto Real de 1834",
+  "wiki": "es",
+  "fichero": "Estatuto_Real_1834-Gaceta_de_Madrid.jpg",
+  "autor": "This work is in the public domain according to Spanish Royal Act 1/1996, on April 12, about Intellectual Property, artic",
+  "licencia": "Public domain"
+ },
+ "h077-desamortizacion-de-mendizabal": {
+  "nombre": "Desamortización de Mendizábal",
+  "img": "img/f-h077-desamortizacion-de-mendizabal.webp",
+  "pagina": "Juan Álvarez Mendizábal",
+  "wiki": "es",
+  "fichero": "Juan_Alvarez_Mendizábal.png",
+  "autor": "Unknown 19th century Spanish portrait painter",
+  "licencia": "Public domain"
+ },
+ "h078-constitucion-de-1837": {
+  "nombre": "Constitución de 1837",
+  "img": "img/f-h078-constitucion-de-1837.webp",
+  "pagina": "Constitución española de 1837",
+  "wiki": "es",
+  "fichero": "ConstitucionEspana1837.jpg",
+  "autor": "",
+  "licencia": "Public domain"
+ },
+ "h082-constitucion-de-1845": {
+  "nombre": "Constitución de 1845",
+  "img": "img/f-h082-constitucion-de-1845.webp",
+  "pagina": "Constitución española de 1845",
+  "wiki": "es",
+  "fichero": "Constitución_de_1845.png",
+  "autor": "Ricarne",
+  "licencia": "Public domain"
+ },
+ "h090-grito-de-baire": {
+  "nombre": "Grito de Baire",
+  "img": "img/f-h090-grito-de-baire.webp",
+  "pagina": "Guerra de Independencia cubana",
+  "wiki": "es",
+  "fichero": "Cuba_troop_yellow.png",
+  "autor": "Unknown authorUnknown author",
+  "licencia": "Public domain"
+ },
+ "h092-desamortizacion-de-madoz-y-ley": {
+  "nombre": "Desamortización de Madoz y ley de ferrocarriles",
+  "img": "img/f-h092-desamortizacion-de-madoz-y-ley.webp",
+  "pagina": "Reinado de Isabel II de España",
+  "wiki": "es",
+  "fichero": "Flag_of_Spain_(1785–1873,_1875–1931).svg",
+  "autor": "previous version User:Ignaciogavira ; current version HansenBCN, designs from SanchoPanzaXXI",
+  "licencia": "CC BY-SA 3.0"
+ },
+ "h094-semana-tragica": {
+  "nombre": "Semana Trágica",
+  "img": "img/f-h094-semana-tragica.webp",
+  "pagina": "Semana Trágica (España)",
+  "wiki": "es",
+  "fichero": "TragicWeekroundup.jpg",
+  "autor": "",
+  "licencia": "Public domain"
+ },
+ "h095-mancomunitat-de-cataluna": {
+  "nombre": "Mancomunitat de Cataluña",
+  "img": "img/f-h095-mancomunitat-de-cataluna.webp",
+  "pagina": "Mancomunidad de Cataluña",
+  "wiki": "es",
+  "fichero": "Presidents_diputacions_mancomunitat.jpg",
+  "autor": "unkwown, edited by myself",
+  "licencia": "Public domain"
+ },
+ "h096-crisis-de-1917": {
+  "nombre": "Crisis de 1917",
+  "img": "img/f-h096-crisis-de-1917.webp",
+  "pagina": "Huelga general en España de 1917",
+  "wiki": "es",
+  "fichero": "1917-08-14,_La_Mañana,_Grupo_de_huelguistas_que_intentaron_asaltar_la_fábrica_de_cervezas_de_los_Hijos_de_C._Mahou,_Pío_(cropped).jpg",
+  "autor": "José Pío Alonso",
+  "licencia": "Public domain"
+ },
+ "h100-pacto-de-san-sebastian": {
+  "nombre": "Pacto de San Sebastián",
+  "img": "img/f-h100-pacto-de-san-sebastian.webp",
+  "pagina": "Pacto de San Sebastián",
+  "wiki": "es",
+  "fichero": "Escenas_en_la_playa_de_la_Concha_(76_de_95)_-_Fondo_Car-Kutxa_Fototeka.jpg",
+  "autor": "Ricardo Martín",
+  "licencia": "Public domain"
+ },
+ "h101-proclamacion-de-la-segunda-rep": {
+  "nombre": "Proclamación de la Segunda República (14 de abril)",
+  "img": "img/f-h101-proclamacion-de-la-segunda-rep.webp",
+  "pagina": "Proclamación de la Segunda República española",
+  "wiki": "es",
+  "fichero": "Fitxer_Proclamació_de_la_República_Plaça_Sant_Jaume._Fotògraf_Josep_Maria_Sagarra,_1931.jpg",
+  "autor": "Banda Municipal de Barcelona",
+  "licencia": "Public domain"
+ },
+ "h103-estatuto-de-cataluna-y-reforma": {
+  "nombre": "Estatuto de Cataluña y Reforma Agraria",
+  "img": "img/f-h103-estatuto-de-cataluna-y-reforma.webp",
+  "pagina": "Estatuto de Autonomía de Cataluña de 1932",
+  "wiki": "es",
+  "fichero": "Estatuto_de_Nuria.jpg",
+  "autor": "Unknown authorUnknown author",
+  "licencia": "Public domain"
+ },
+ "h105-revolucion-de-asturias": {
+  "nombre": "Revolución de Asturias",
+  "img": "img/f-h105-revolucion-de-asturias.webp",
+  "pagina": "Revolución de Asturias de 1934",
+  "wiki": "es",
+  "fichero": "Arrested_workers_during_the_Asturian_Revolution,_1934.jpg",
+  "autor": "Concern Illustrated Daily Courier - Illustration Archive",
+  "licencia": "Public domain"
+ },
+ "h108-bombardeo-de-guernica": {
+  "nombre": "Bombardeo de Guernica",
+  "img": "img/f-h108-bombardeo-de-guernica.webp",
+  "pagina": "Bombardeo de Guernica",
+  "wiki": "es",
+  "fichero": "Bundesarchiv_Bild_183-H25224,_Guernica,_Ruinen.jpg",
+  "autor": "Unknown authorUnknown author",
+  "licencia": "CC BY-SA 3.0 de"
+ },
+ "h114-plan-de-estabilizacion": {
+  "nombre": "Plan de Estabilización",
+  "img": "img/f-h114-plan-de-estabilizacion.webp",
+  "pagina": "Plan de Estabilización de 1959",
+  "wiki": "es",
+  "fichero": "Franco_eisenhower_1959_madrid.jpg",
+  "autor": "Image Credit: US National Archives",
+  "licencia": "Public domain"
+ },
+ "h115-contubernio-de-munich": {
+  "nombre": "«Contubernio de Múnich»",
+  "img": "img/f-h115-contubernio-de-munich.webp",
+  "pagina": "Historia contemporánea de España",
+  "wiki": "es",
+  "fichero": "Cortes_de_cadiz.jpg",
+  "autor": "Salvador Viniegra",
+  "licencia": "Public domain"
+ },
+ "h122-estatutos-de-cataluna-y-pais-v": {
+  "nombre": "Estatutos de Cataluña y País Vasco",
+  "img": "img/f-h122-estatutos-de-cataluna-y-pais-v.webp",
+  "pagina": "Estatuto de Autonomía del País Vasco de 1936",
+  "wiki": "es",
+  "fichero": "Flag_of_the_Basque_Country_(3-2).svg",
+  "autor": "Daniele Schirmo aka Frankie688",
+  "licencia": "CC BY-SA 2.5"
+ },
+ "h123-intento-de-golpe-del-23-f": {
+  "nombre": "Intento de golpe del 23-F",
+  "img": "img/f-h123-intento-de-golpe-del-23-f.webp",
+  "pagina": "Golpe de Estado en España de 1981",
+  "wiki": "es",
+  "fichero": "Antonio_Tejero.jpg",
+  "autor": "Diario Región (Oviedo), Agencia EFE.",
+  "licencia": "CC BY 4.0"
+ },
+ "h125-pacto-de-ajuria-enea": {
+  "nombre": "Pacto de Ajuria Enea",
+  "img": "img/f-h125-pacto-de-ajuria-enea.webp",
+  "pagina": "Ajuria Enea",
+  "wiki": "es",
+  "fichero": "Vitoria_-_Ajuria_Enea_01_retouched.jpg",
+  "autor": "Basotxerri",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "h126-atentados-del-11-m": {
+  "nombre": "Atentados del 11-M",
+  "img": "img/f-h126-atentados-del-11-m.webp",
+  "pagina": "Atentados del 11 de marzo de 2004",
+  "wiki": "es",
+  "fichero": "Atentado_11M.jpg",
+  "autor": "Ramón Peco (desdetasmania)",
+  "licencia": "CC BY 2.0"
+ },
+ "h127-matrimonio-entre-personas-del-": {
+  "nombre": "Matrimonio entre personas del mismo sexo",
+  "img": "img/f-h127-matrimonio-entre-personas-del-.webp",
+  "pagina": "Matrimonio igualitario",
+  "wiki": "es",
+  "fichero": "Weddinginholland.jpg",
+  "autor": "Jeffpw",
+  "licencia": "CC BY 3.0"
+ },
+ "h129-eta-anuncia-su-disolucion": {
+  "nombre": "ETA anuncia su disolución",
+  "img": "img/f-h129-eta-anuncia-su-disolucion.webp",
+  "pagina": "Euskadi Ta Askatasuna",
+  "wiki": "es",
+  "fichero": "ETA_Symbol.svg",
+  "autor": "Barbudo Barbudo",
+  "licencia": "CC0"
+ },
+ "h130-ingreso-en-la-cee": {
+  "nombre": "Ingreso en la CEE",
+  "img": "img/f-h130-ingreso-en-la-cee.webp",
+  "pagina": "Adhesión de España a las Comunidades Europeas",
+  "wiki": "es",
+  "fichero": "Signature_of_the_Act_of_accession_of_Spain_in_the_EC_(11).tif",
+  "autor": "European Communities - Christian Lambiotte",
+  "licencia": "CC BY 4.0"
+ },
+ "h131-entrada-del-euro": {
+  "nombre": "Entrada del euro",
+  "img": "img/f-h131-entrada-del-euro.webp",
+  "pagina": "Euro",
+  "wiki": "es",
+  "fichero": "Euro_coins_line.jpg",
+  "autor": "Vander",
+  "licencia": "CC0"
+ }
+}
