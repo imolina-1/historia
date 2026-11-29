@@ -747,3 +747,11 @@ html.legible .cback em b,html.legible .cro .tx h4{font-style:italic}
 /* hojas de examen, simulacro y chuleta: siempre papel blanco con tinta negra, también en modo oscuro (así salen impresas) */
 .exam{background:#fff;color:#111;border:0;border-radius:2px;box-shadow:0 4px 20px rgba(0,0,0,.4)}
 .exam *{--ink:#111;--muted:#444}
+
+/* lote de 5 sobres: 15 cromos en 5 columnas (3 en móvil) */
+.pkrow.lote{column-gap:clamp(6px,1.2vw,16px);row-gap:clamp(12px,2vw,20px)}
+.pkrow.lote .pkc,.pkstage.has-panel .pkrow.lote .pkc{width:min(150px,17.5vw)}
+@media(max-width:900px){.pkrow.lote .pkc,.pkstage.has-panel .pkrow.lote .pkc{width:min(150px,29vw)}}
+@media(max-width:700px){.pkrow.lote .pkc,.pkstage.has-panel .pkrow.lote .pkc{width:29vw}}
+.pkact .btn.gift{margin:0 auto}
+.pkstage .pkrow.lote,.pkw .pkrow.lote{width:min(830px,100%)}

@@ -66,7 +66,7 @@ export async function onRequest({request,env}){
     let b;try{b=await request.json()}catch(e){return J({ok:false,error:"Petición no válida."},400)}
     const id=String(b.id||""),now=Date.now();
     if(!okId(id))return J({ok:false,error:"Identificador no válido."},400);
-    const xpIn=int(b.xp,200000),streak=int(b.streak,2000),cards=int(b.cards,400),badges=int(b.badges,100),mins=int(b.mins,200000);
+    const xpIn=int(b.xp,200000),streak=int(b.streak,2000),cards=int(b.cards,500),badges=int(b.badges,100),mins=int(b.mins,200000);
     const row=(await DB.prepare("SELECT * FROM "+T+" WHERE id=?1").bind(id).all()).results[0];
     if(!row){
       const n=(await DB.prepare("SELECT COUNT(*) c FROM "+T+"").all()).results[0].c;
