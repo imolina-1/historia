@@ -90,7 +90,11 @@ def creditos(fichero):
         return "", ""
 
 def guardar(datos, ruta):
-    im = Image.open(io.BytesIO(datos)).convert("RGB")
+    im = Image.open(io.BytesIO(datos))
+    if im.mode in ("RGBA", "LA", "P"):   # transparencias sobre blanco (si no, salen en negro)
+        im = im.convert("RGBA"); fondo = Image.new("RGB", im.size, (255, 255, 255)); fondo.paste(im, mask=im.split()[-1]); im = fondo
+    else:
+        im = im.convert("RGB")
     if im.width > W:
         im = im.resize((W, round(im.height * W / im.width)), Image.LANCZOS)
     im.save(ruta, "WEBP", quality=82, method=6)
