@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Historia de España · 2.º Bachillerato</title>
+<script>(function(){var s=[];function show(m){try{if(/^ResizeObserver/.test(m))return;s.push(m);var b=document.getElementById("hde-err");if(!b){b=document.createElement("div");b.id="hde-err";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#7a1f12;color:#fff;font:13px/1.35 system-ui,sans-serif;padding:10px 14px;max-height:40vh;overflow:auto";(document.body||document.documentElement).appendChild(b)}b.innerHTML="<b>Algo ha fallado al cargar.</b> <a style='color:#ffe9a8' href='diag.html'>Diagnóstico</a><br>"+s.slice(-3).map(function(x){return String(x).replace(/</g,"&lt;")}).join("<br>")}catch(e){}}
+addEventListener("error",function(e){show((e.message||"error")+" · "+((e.filename||"").split("/").pop())+":"+(e.lineno||""))});addEventListener("unhandledrejection",function(e){show("promesa: "+((e.reason&&e.reason.message)||e.reason))})})()</script>
 <link rel="preload" as="style" href="identidad.css">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/bricolage-latin-wdth-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/inter-latin-wght-normal.woff2">
@@ -1202,9 +1204,13 @@ const ini=n=>n.replace(/[«»"]/g,"").replace(/\(.*\)/,"").split(/\s+/).filter(w
 const clean=n=>n.replace(/[«»]/g,"");
 const SEED=(()=>{const d=new Date();return d.getFullYear()*372+d.getMonth()*31+d.getDate()})();
 
-fetch("data.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{D=d;ALL=d.docs;DOCS=ALL.filter(x=>x.kind!=="fuente"||x.imgs.length);EPS=d.eps;TEMAS=d.temas;PEOPLE=d.people;HECHOS=d.hechos||[];CARDS=PEOPLE.concat(HECHOS);EVS=d.events;EFE=d.efem||[];PEND=d.pend;
+const MIRROR=/github\.io$/.test(location.hostname)?"https://historiapau.pages.dev/":"https://imolina-1.github.io/historia/";
+function loadData(n){const c=new AbortController(),to=setTimeout(()=>c.abort(),25000);
+  return fetch("data.json",{signal:c.signal}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).finally(()=>clearTimeout(to)).catch(e=>{if(n<2)return loadData(n+1);throw e})}
+setTimeout(()=>{const l=$("#loading");if(l&&l.isConnected)l.innerHTML=`Está tardando más de lo normal… <a href="${MIRROR}">probar la copia alternativa</a> · <a href="diag.html">diagnóstico</a>`},7000);
+loadData(0).then(d=>{D=d;ALL=d.docs;DOCS=ALL.filter(x=>x.kind!=="fuente"||x.imgs.length);EPS=d.eps;TEMAS=d.temas;PEOPLE=d.people;HECHOS=d.hechos||[];CARDS=PEOPLE.concat(HECHOS);EVS=d.events;EFE=d.efem||[];PEND=d.pend;
   EPS.forEach(e=>{EPM[e.id]=e;e.ndocs=DOCS.filter(x=>x.ep===e.id).length});ALL.forEach(x=>DOCM[x.id]=x);PEOPLE.forEach(p=>PM[p.id]=p);CARDS.forEach(p=>CM[p.id]=p);
-  $("#loading").remove();init()}).catch(e=>{$("#loading").textContent="No se pudo cargar data.json ("+e.message+"). Vuelve a abrir la página."});
+  $("#loading").remove();init()}).catch(e=>{$("#loading").innerHTML=`No se pudo iniciar la web (${esc(String(e.message||e))}). Recarga o <a href="${MIRROR}">prueba la copia alternativa</a> · <a href="diag.html">diagnóstico</a>.`});
 
 const effTheme=()=>document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
 function initTheme(){const b=$("#theme");const paint=()=>{const t=effTheme();b.innerHTML=t==="dark"?SUNI:MOONI;b.title=t==="dark"?"Cambiar a modo claro":"Cambiar a modo oscuro";b.setAttribute("aria-label",b.title)};paint();b.onclick=()=>{const n=effTheme()==="dark"?"light":"dark";document.documentElement.dataset.theme=n;LS.set("theme",n);paint()}}

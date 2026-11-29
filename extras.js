@@ -110,5 +110,5 @@ aplicar();
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",botonAjustes);else botonAjustes();
 
 /* ---------- sin conexión ---------- */
-if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").then(()=>{const c=navigator.connection||{};if(c.saveData||/2g/.test(c.effectiveType||""))return;setTimeout(()=>{navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage("warm")).catch(()=>{})},10000)}).catch(()=>{})});
 })();

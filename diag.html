@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Diagnóstico · Historia de España</title>
+<style>body{font:16px/1.45 system-ui,-apple-system,sans-serif;margin:0;padding:18px;background:#15110d;color:#f3ead8;max-width:680px;margin:auto}
+h1{font-size:1.3rem;margin:0 0 4px}p{color:#cfc4ad;margin:6px 0 14px}pre{background:#221b14;border:1px solid #3a2f22;border-radius:8px;padding:12px;white-space:pre-wrap;word-break:break-word;font-size:.85rem}
+button,a.b{display:inline-block;font:inherit;font-weight:600;background:#ffc72f;color:#15110d;border:0;border-radius:8px;padding:11px 16px;margin:4px 6px 4px 0;text-decoration:none}
+button.s{background:#3a2f22;color:#f3ead8}.ok{color:#8fd694}.ko{color:#ff9d8a}</style></head><body>
+<h1>Diagnóstico de carga</h1>
+<p>Si ves esta página, tu móvil llega al servidor. Espera a que termine y hazle una captura al resultado.</p>
+<pre id="out">Comprobando…</pre>
+<button id="go">Repetir</button><button id="rs" class="s">Borrar copia guardada y reiniciar</button><a class="b" href="./">Abrir la web</a>
+<script>
+var out=document.getElementById("out");
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function line(t,cls){out.innerHTML+=(out.dataset.i?"\n":"")+(cls?'<span class="'+cls+'">'+esc(t)+'</span>':esc(t));out.dataset.i=1}
+function test(url,ms){var t=Date.now(),c=new AbortController(),to=setTimeout(function(){c.abort()},ms||20000);
+  return fetch(url+(url.indexOf("?")<0?"?":"&")+"d="+t,{signal:c.signal,cache:"no-store"}).then(function(r){return r.arrayBuffer().then(function(b){clearTimeout(to);
+    line("OK  "+url.replace(location.origin,"")+"  "+r.status+"  "+Math.round(b.byteLength/1024)+" KB  "+((Date.now()-t)/1000).toFixed(1)+" s","ok")})}).catch(function(e){clearTimeout(to);line("FALLA  "+url.replace(location.origin,"")+"  tras "+((Date.now()-t)/1000).toFixed(1)+" s  ("+(e&&e.name==="AbortError"?"sin respuesta":e&&e.message)+")","ko")})}
+function run(){out.innerHTML="";out.dataset.i="";
+  line("Navegador: "+navigator.userAgent);line("Conexión: "+(navigator.onLine?"en línea":"SIN CONEXIÓN")+(navigator.connection?" · "+(navigator.connection.effectiveType||"")+" · "+(navigator.connection.downlink||"?")+" Mb/s":""));
+  line("Almacenamiento: "+(function(){try{localStorage.setItem("_t","1");localStorage.removeItem("_t");return"ok"}catch(e){return"BLOQUEADO"}})());
+  var p=Promise.resolve();
+  if(navigator.serviceWorker){p=p.then(function(){return navigator.serviceWorker.getRegistrations()}).then(function(r){line("Service worker: "+(r.length?r.length+" registrado(s)":"ninguno")+(navigator.serviceWorker.controller?" · controla esta página":""));return caches.keys()}).then(function(k){line("Cachés: "+(k.join(", ")||"ninguna"))}).catch(function(e){line("SW: "+e.message)})}
+  else line("Service worker: no disponible");
+  ["index.html","data.json","identidad.css","extras.js"].forEach(function(u){p=p.then(function(){return test(u,25000)})});
+  p=p.then(function(){return test("https://historiapau.pages.dev/api/lb",10000)}).then(function(){return test("https://imolina-1.github.io/historia/data.json",25000)}).then(function(){line("\nHecho.")});}
+document.getElementById("go").onclick=run;
+document.getElementById("rs").onclick=function(){var p=[];if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}));if(window.caches)p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}));Promise.all(p).then(function(){location.href="./?r="+Date.now()},function(){location.href="./"})};
+run();
+</script></body></html>
