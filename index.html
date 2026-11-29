@@ -1189,20 +1189,21 @@ dialog#pk::backdrop{background:#0e0b08}
 "use strict";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let D,ALL=[],DOCS=[],EPS=[],TEMAS=[],PEOPLE=[],EVS=[],PEND=[],EPM={},DOCM={},PM={};
+let D,ALL=[],DOCS=[],EPS=[],TEMAS=[],PEOPLE=[],HECHOS=[],CARDS=[],CM={},EVS=[],PEND=[],EPM={},DOCM={},PM={};
 const LS={get(k,d){try{const v=localStorage.getItem("hde2_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("hde2_"+k,JSON.stringify(v));return true}catch(e){return false}}};
 const BLQ={1:"A",2:"A",3:"A",4:"B",5:"B",6:"B",7:"B",8:"C",9:"C",10:"C",11:"C",12:"D",13:"D",14:"D",15:"D"};
 const per=t=>t<=3?"A":(t<=7?"XIX":"XX");
 const PERN={A:"hasta el siglo XVIII",XIX:"siglo XIX",XX:"siglos XX-XXI"};
 const CATS={mon:["Monarcas","#c0902f"],pol:["Políticos","#b24a33"],mil:["Militares","#6f8a43"],rel:["Religiosos","#8a63b0"],cul:["Cultura y arte","#2f8a82"],pen:["Pensamiento","#4a76b5"],exp:["Exploradores","#c06c2a"],soc:["Movimiento obrero y social","#c4504a"],ext:["Extranjeros","#8d867a"]};
+const ACATS=Object.assign({},CATS,{bat:["Batallas y guerras","#8a5a3c"],hec:["Hechos históricos","#5d7389"]});
 const fy=y=>y==null?"?":(y<0?`${(-Math.round(y)).toLocaleString("es-ES")} a. C.`:String(Math.floor(y)));
-function life(p){const pre=p.c?"c. ":"";if(p.nac==null)return `${pre}m. ${fy(p.mue)}`;if(p.mue==null)return `n. ${p.nac}`;return `${pre}${fy(p.nac)} – ${fy(p.mue)}`}
+function life(p){if(p.t==="h")return fy(p.nac);const pre=p.c?"c. ":"";if(p.nac==null)return `${pre}m. ${fy(p.mue)}`;if(p.mue==null)return `n. ${p.nac}`;return `${pre}${fy(p.nac)} – ${fy(p.mue)}`}
 const ini=n=>n.replace(/[«»"]/g,"").replace(/\(.*\)/,"").split(/\s+/).filter(w=>!/^(de|del|la|el|los|las|y|i|I|ibn|el-)$/i.test(w)).slice(0,2).map(w=>w[0]).join("").toUpperCase();
 const clean=n=>n.replace(/[«»]/g,"");
 const SEED=(()=>{const d=new Date();return d.getFullYear()*372+d.getMonth()*31+d.getDate()})();
 
-fetch("data.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{D=d;ALL=d.docs;DOCS=ALL.filter(x=>x.kind!=="fuente"||x.imgs.length);EPS=d.eps;TEMAS=d.temas;PEOPLE=d.people;EVS=d.events;EFE=d.efem||[];PEND=d.pend;
-  EPS.forEach(e=>{EPM[e.id]=e;e.ndocs=DOCS.filter(x=>x.ep===e.id).length});ALL.forEach(x=>DOCM[x.id]=x);PEOPLE.forEach(p=>PM[p.id]=p);
+fetch("data.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{D=d;ALL=d.docs;DOCS=ALL.filter(x=>x.kind!=="fuente"||x.imgs.length);EPS=d.eps;TEMAS=d.temas;PEOPLE=d.people;HECHOS=d.hechos||[];CARDS=PEOPLE.concat(HECHOS);EVS=d.events;EFE=d.efem||[];PEND=d.pend;
+  EPS.forEach(e=>{EPM[e.id]=e;e.ndocs=DOCS.filter(x=>x.ep===e.id).length});ALL.forEach(x=>DOCM[x.id]=x);PEOPLE.forEach(p=>PM[p.id]=p);CARDS.forEach(p=>CM[p.id]=p);
   $("#loading").remove();init()}).catch(e=>{$("#loading").textContent="No se pudo cargar data.json ("+e.message+"). Vuelve a abrir la página."});
 
 const effTheme=()=>document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
@@ -1958,35 +1959,52 @@ function renderJuegos(){
 
 /* ---------- v12: Álbum de la Historia (cromos de personajes y sobres) ---------- */
 const AL_XP=30;
-function AL(){const g=G();const a=g.album&&typeof g.album==="object"?g.album:(g.album={});if(!a.own||typeof a.own!=="object")a.own={};a.opened=a.opened||0;a.bonus=a.bonus==null?1:a.bonus;a.xp=a.xp||0;a.day=a.day||"";return a}
+/* sobres de 5 cromos: hasta 3 raras o legendarias y al menos 1; las repetidas dan polvo, que se canjea por un cromo que falta */
+const PK_N=5,PK_HI=3,DUST={1:5,2:20,3:60},COST={1:30,2:100,3:300};
+function AL(){const g=G();const a=g.album&&typeof g.album==="object"?g.album:(g.album={});if(!a.own||typeof a.own!=="object")a.own={};a.opened=a.opened||0;a.bonus=a.bonus==null?1:a.bonus;a.xp=a.xp||0;a.dust=a.dust||0;a.day=a.day||"";return a}
 const alCount=()=>{try{return Object.keys(AL().own).length}catch(e){return 0}};
 let ALC=null,ALO=null;
-function alCats(){if(!ALC){ALC={};PEOPLE.forEach(p=>ALC[p.cat]=(ALC[p.cat]||0)+1)}return ALC}
-function alRar(p){return p.eps.length>=2?3:(alCats()[p.cat]<25?2:1)}
-function alN(id){if(!ALO){ALO={};PEOPLE.slice().sort((a,b)=>(a.nac??(a.mue-25))-(b.nac??(b.mue-25))).forEach((p,i)=>ALO[p.id]=i+1)}return ALO[id]}
-const alLegs=()=>{try{return Object.keys(AL().own).filter(id=>PM[id]&&alRar(PM[id])===3).length}catch(e){return 0}};
+function alCats(){if(!ALC){ALC={};CARDS.forEach(p=>ALC[p.cat]=(ALC[p.cat]||0)+1)}return ALC}
+function alRar(p){if(p.r)return p.r;return p.eps.length>=2?3:(["cul","pen","ext","soc","rel","exp"].includes(p.cat)?2:1)}
+function alN(id){if(!ALO){ALO={};CARDS.slice().sort((a,b)=>(a.nac??(a.mue-25))-(b.nac??(b.mue-25))).forEach((p,i)=>ALO[p.id]=i+1)}return ALO[id]}
+const alLegs=()=>{try{return Object.keys(AL().own).filter(id=>CM[id]&&alRar(CM[id])===3).length}catch(e){return 0}};
 const alPacks=()=>{const a=AL();return Math.max(0,Math.floor(totalXP()/AL_XP)+a.bonus-a.opened)};
 const alPad=n=>String(n).padStart(3,"0");
 function cromo(p,o={}){
-  const r=alRar(p),cc=CATS[p.cat][1],cn=CATS[p.cat][0],T=o.tag||"button",n=alPad(alN(p.id)),at=T==="button"?` type="button" data-id="${p.id}"`:"";
+  const r=alRar(p),cc=ACATS[p.cat][1],cn=ACATS[p.cat][0],T=o.tag||"button",n=alPad(alN(p.id)),at=T==="button"?` type="button" data-id="${p.id}"`:"";
   if(!o.owned)return `<${T} class="cro lock r${r}"${at} style="--cc:${cc}" aria-label="Cromo ${n} por descubrir"><span class="cn">Nº ${n}</span><span class="cq" aria-hidden="true">?</span><span class="cx">Por descubrir<small>${esc(cn)}</small></span></${T}>`;
-  const art=p.img?`<span class="cv"><img src="${p.img}" alt="" loading="lazy"></span>`:`<span class="cv fb"><i class="ibm"></i><b>${esc(ini(p.nombre))}</b></span>`;
-  return `<${T} class="cro r${r}"${at} style="--cc:${cc}">${art}<span class="fr" aria-hidden="true"></span><span class="cn">Nº ${n}</span><span class="cr" aria-label="${["","común","rara","legendaria"][r]}">${"★".repeat(r)}</span><span class="tx"><h4>${esc(clean(p.nombre))}</h4><span class="yr">${esc(life(p))}</span><span class="cg">${esc(p.cargo)}</span><span class="nt">${esc(p.nota||"")}</span></span><span class="ft"><span>${esc(cn)}</span><span>Tema ${p.tema}</span></span><span class="sh" aria-hidden="true"></span></${T}>`}
+  const art=p.img?`<span class="cv"><img src="${p.img}" alt="" loading="lazy" data-ini="${p.t==="h"?esc(String(Math.abs(Math.floor(p.nac)))):esc(ini(p.nombre))}"></span>`:`<span class="cv fb"><i class="ibm"></i><b>${p.t==="h"?esc(String(Math.abs(Math.floor(p.nac)))):esc(ini(p.nombre))}</b></span>`;
+  return `<${T} class="cro r${r}${p.t==="h"?" hc":""}"${at} style="--cc:${cc}">${art}<span class="fr" aria-hidden="true"></span><span class="cn">Nº ${n}</span><span class="cr" aria-label="${["","común","rara","legendaria"][r]}">${"★".repeat(r)}</span><span class="tx"><h4>${esc(clean(p.nombre))}</h4><span class="yr">${esc(life(p))}</span><span class="cg">${esc(p.cargo)}</span><span class="nt">${esc(p.nota||"")}</span></span><span class="ft"><span>${esc(cn)}</span><span>Tema ${p.tema}</span></span><span class="sh" aria-hidden="true"></span></${T}>`}
 
-/* sacar un sobre: 3 cromos; se guarda al instante (no se puede repetir la tirada recargando) */
+/* sacar un sobre: 5 cromos; se guarda al instante (no se puede repetir la tirada recargando) */
 function alOpen(){
-  const a=AL(),out=[];
-  for(let k=0;k<3;k++){
-    const roll=Math.random(),want=roll<.10?3:(roll<.38?2:1);
+  const a=AL(),out=[];let hi=0;
+  for(let k=0;k<PK_N;k++){
+    const roll=Math.random();let want=roll<.12?3:(roll<.42?2:1);
+    if(want>1&&hi>=PK_HI)want=1;
+    if(k===PK_N-1&&hi===0)want=Math.random()<.2?3:2;
     const ok=p=>!out.some(o=>o.p.id===p.id);
-    let cand=PEOPLE.filter(p=>alRar(p)===want&&ok(p));if(!cand.length)cand=PEOPLE.filter(ok);
+    let cand=CARDS.filter(p=>alRar(p)===want&&ok(p));if(!cand.length)cand=CARDS.filter(ok);
     const un=cand.filter(p=>!a.own[p.id]);
     const from=(un.length&&Math.random()<.85)?un:cand;
-    out.push({p:from[Math.floor(Math.random()*from.length)]})}
-  out.forEach(o=>{if(a.own[o.p.id]){o.isNew=false;a.xp+=2}else{o.isNew=true;a.own[o.p.id]=Date.now()}});
+    const p=from[Math.floor(Math.random()*from.length)];
+    if(alRar(p)>1)hi++;
+    out.push({p})}
+  out.forEach(o=>{if(a.own[o.p.id]){o.isNew=false;o.dust=DUST[alRar(o.p)];a.dust+=o.dust}else{o.isNew=true;o.dust=0;a.own[o.p.id]=Date.now()}});
   a.opened++;saveST();
   if(window.PULSO){PULSO.add("pk");const nw=out.filter(o=>o.isNew),lg=nw.filter(o=>alRar(o.p)===3).length;if(nw.length)PULSO.add("nw",nw.length);if(lg)PULSO.add("lg",lg)}
   return out}
+
+/* canje: el polvo de las repetidas por un cromo que falta */
+function alCraftAsk(p){
+  const a=AL(),r=alRar(p),c=COST[r];
+  if(a.dust<c){toast(`Te faltan ${c-a.dust} de polvo para canjear este cromo (${c}). Las repetidas dan polvo.`);return}
+  let dl=$("#alcf");if(!dl){dl=document.createElement("dialog");dl.id="alcf";dl.className="alcf";document.body.appendChild(dl)}
+  dl.innerHTML=`<form method="dialog"><h3>Canjear por polvo</h3><p><b>${esc(clean(p.nombre))}</b> · ${"★".repeat(r)} ${["","común","rara","legendaria"][r]}</p><p class="note">Cuesta ${c} de polvo. Tienes ${a.dust} y te quedarán ${a.dust-c}.</p><div class="row"><button class="btn primary" value="ok" id="alcok">Canjear</button><button class="btn" value="no">Cancelar</button></div></form>`;
+  dl.onclose=()=>{if(dl.returnValue!=="ok")return;const b=AL();if(b.own[p.id]||b.dust<c)return;b.dust-=c;b.own[p.id]=Date.now();b.crafted=(b.crafted||0)+1;saveST();
+    if(window.PULSO){PULSO.add("nw",1);if(r===3)PULSO.add("lg",1)}
+    toast("Cromo canjeado: "+clean(p.nombre));renderAlbum()};
+  dl.returnValue="";dl.showModal();$("#alcok",dl).focus()}
 
 let PK=null;
 function pkShow(){if(!$("#pk").open)$("#pk").showModal();pkSealed()}
@@ -1994,7 +2012,7 @@ function pkSealed(){
   pkPanelClose();const n=alPacks(),a=AL();
   $("#pkb").innerHTML=n>0
    ?`<div class="pkh"><span>Sobre nº ${a.opened+1}</span><small>${n} ${n===1?"sobre":"sobres"} por abrir</small></div><button class="sobre" id="pkgo" type="button" aria-label="Abrir el sobre"><span class="sb"><span class="flap"></span><span class="sl"><i class="rose"></i><i class="ibm"></i><i class="co a"></i><i class="co b"></i><i class="co c"></i><i class="co d"></i><small class="ctp">Colección · PAU</small><em><b>Historia</b><span>de España</span></em><u></u></span></span></button><p class="pkn">Toca el sobre para abrirlo.</p>`
-   :`<div class="pkh"><span>No te quedan sobres</span><small>${alCount()} de ${PEOPLE.length} cromos</small></div><p class="pkn">Ganas un sobre por cada ${AL_XP} puntos de experiencia: lee textos, repasa tarjetas, juega o haz un comentario. Y cada día hay un sobre de regalo.</p><div class="row pkact" style="margin-top:20px"><button class="btn primary" id="pkclose" type="button">Volver al álbum</button></div>`;
+   :`<div class="pkh"><span>No te quedan sobres</span><small>${alCount()} de ${CARDS.length} cromos</small></div><p class="pkn">Ganas un sobre por cada ${AL_XP} puntos de experiencia: lee textos, repasa tarjetas, juega o haz un comentario. Y cada día hay un sobre de regalo.</p><div class="row pkact" style="margin-top:20px"><button class="btn primary" id="pkclose" type="button">Volver al álbum</button></div>`;
   const g=$("#pkgo");if(g){g.onclick=pkTear;g.focus({preventScroll:true})}
   const c=$("#pkclose");if(c)c.onclick=()=>$("#pk").close()}
 function pkTear(){
@@ -2009,7 +2027,7 @@ function pkDeal(res){
     el.setAttribute("aria-label","Ver información de "+clean(r.p.nombre));
     setTimeout(()=>pc.classList.add("lit"),[0,900,1200,1800][rr]);
     $("#pkfb").textContent=`${"★".repeat(rr)} ${["","Común","Rara","Legendaria"][rr]}: ${clean(r.p.nombre)}, ${r.p.cargo.charAt(0).toLowerCase()+r.p.cargo.slice(1)}.`;
-    if(PK.n>=3)setTimeout(pkDone,650)};
+    if(PK.n>=PK.res.length)setTimeout(pkDone,650)};
   const act=el=>{if(!el.classList.contains("on"))flip(el);else pkPanelOpen(+el.dataset.i)};
   $$(".fl",$("#pkb")).forEach(el=>{el.onclick=()=>act(el);el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act(el)}}});
   $("#pkall").onclick=()=>{$$(".fl",$("#pkb")).forEach((el,i)=>setTimeout(()=>flip(el),i*260))};
@@ -2019,13 +2037,13 @@ function pkPanelOpen(i){
   if(!PK)return;if(PK.sel===i){pkPanelClose();return}
   const p=PK.res[i].p,rr=alRar(p),eps=p.eps.map(e=>EPM[e]).filter(Boolean),pn=$("#pkpanel");
   const wk=p.wk?`https://es.wikipedia.org/wiki/${encodeURIComponent(p.wk)}`:`https://es.wikipedia.org/w/index.php?search=${encodeURIComponent(clean(p.nombre))}`;
-  pn.innerHTML=`<button class="pkpx" type="button" aria-label="Cerrar la información">✕</button><div class="pkpm"><span class="chip">${"★".repeat(rr)} ${["","Común","Rara","Legendaria"][rr]}</span><span class="chip">${esc(CATS[p.cat][0])}</span><span class="chip">Tema ${p.tema}</span></div><div class="pkp1"><h3>${esc(clean(p.nombre))}</h3><p class="pkpl">${esc(life(p))}${p.c?" · fechas aproximadas":""}</p><p class="pkpc">${esc(p.cargo)}</p><p class="pks">${esc(p.sem||p.nota||"")}</p></div><div class="pkp2">${eps.length?`<h4>Epígrafes</h4><ul>${eps.map(e=>`<li><b>${e.id}</b> · ${esc(e.nombre)}</li>`).join("")}</ul>`:""}<div class="pkpa"><button class="btn primary" id="pkfull" type="button">Ficha completa</button><button class="btn" type="button" data-share="${p.id}">Compartir cromo</button><a class="btn" target="_blank" rel="noopener" href="${wk}">Wikipedia ↗</a>${p.rah?`<a class="btn" target="_blank" rel="noopener" href="https://historia-hispanica.rah.es/biografias/${p.rah}">RAH ↗</a>`:""}</div></div>`;
+  pn.innerHTML=`<button class="pkpx" type="button" aria-label="Cerrar la información">✕</button><div class="pkpm"><span class="chip">${"★".repeat(rr)} ${["","Común","Rara","Legendaria"][rr]}</span><span class="chip">${esc(ACATS[p.cat][0])}</span><span class="chip">Tema ${p.tema}</span></div><div class="pkp1"><h3>${esc(clean(p.nombre))}</h3><p class="pkpl">${esc(life(p))}${p.c?" · fechas aproximadas":""}</p><p class="pkpc">${esc(p.cargo)}</p><p class="pks">${esc(p.sem||p.nota||"")}</p></div><div class="pkp2">${eps.length?`<h4>Epígrafes</h4><ul>${eps.map(e=>`<li><b>${e.id}</b> · ${esc(e.nombre)}</li>`).join("")}</ul>`:""}<div class="pkpa"><button class="btn primary" id="pkfull" type="button">Ficha completa</button><button class="btn" type="button" data-share="${p.id}">Compartir cromo</button><a class="btn" target="_blank" rel="noopener" href="${wk}">Wikipedia ↗</a>${p.rah?`<a class="btn" target="_blank" rel="noopener" href="https://historia-hispanica.rah.es/biografias/${p.rah}">RAH ↗</a>`:""}</div></div>`;
   pn.hidden=false;pn.scrollTop=0;PK.sel=i;$("#pkst").classList.add("has-panel");$("#pk").classList.add("pnl");
   $$("#pkb .pkc").forEach((c,j)=>c.classList.toggle("sel",j===i));
-  $(".pkpx",pn).onclick=pkPanelClose;$("#pkfull").onclick=()=>openPers(p.id)}
+  $(".pkpx",pn).onclick=pkPanelClose;$("#pkfull").onclick=()=>openCard(p.id)}
 function pkDone(){
-  if(!PK)return;const nw=PK.res.filter(r=>r.isNew).length,dup=3-nw,n=alPacks();
-  $("#pkfb").innerHTML=`${nw?`<b style="color:#f0cf86">${nw} ${nw===1?"cromo nuevo":"cromos nuevos"}</b>`:"Ninguno nuevo esta vez"}${dup?` · ${dup} ${dup===1?"repetido":"repetidos"} (+${dup*2} XP)`:""}. Llevas ${alCount()} de ${PEOPLE.length}.`;
+  if(!PK)return;const nw=PK.res.filter(r=>r.isNew).length,dup=PK.res.length-nw,gd=PK.res.reduce((t,r)=>t+(r.dust||0),0),n=alPacks();
+  $("#pkfb").innerHTML=`${nw?`<b style="color:#f0cf86">${nw} ${nw===1?"cromo nuevo":"cromos nuevos"}</b>`:"Ninguno nuevo esta vez"}${dup?` · ${dup} ${dup===1?"repetido":"repetidos"} (+${gd} de polvo)`:""}. Llevas ${alCount()} de ${CARDS.length}.`;
   $(".pkact",$("#pkb")).innerHTML=`${n>0?`<button class="btn primary" id="pknext" type="button">Abrir otro sobre (${n})</button>`:""}<button class="btn${n>0?"":" primary"}" id="pkend" type="button">Ver el álbum</button>`;
   const x=$("#pknext");if(x){x.onclick=pkSealed;x.focus({preventScroll:true})}
   const e=$("#pkend");e.onclick=()=>$("#pk").close();if(!x)e.focus({preventScroll:true})}
@@ -2033,32 +2051,35 @@ function pkDone(){
 /* ---------- la página del álbum ---------- */
 const ALF={e:"",r:"",c:""};
 function renderAlbum(){
-  const V=$("#v-album");if(!V||!PEOPLE.length)return;
-  const a=AL(),own=a.own,tot=PEOPLE.length,k=alCount(),n=alPacks(),today=dayKeyN(dayNum()),canDaily=a.day!==today;
-  const by=r=>[PEOPLE.filter(p=>alRar(p)===r&&own[p.id]).length,PEOPLE.filter(p=>alRar(p)===r).length];
+  const V=$("#v-album");if(!V||!CARDS.length)return;
+  const a=AL(),own=a.own,tot=CARDS.length,k=alCount(),n=alPacks(),today=dayKeyN(dayNum()),canDaily=a.day!==today;
+  const by=r=>[CARDS.filter(p=>alRar(p)===r&&own[p.id]).length,CARDS.filter(p=>alRar(p)===r).length];
   const [c1,t1]=by(1),[c2,t2]=by(2),[c3,t3]=by(3);
-  const L=PEOPLE.filter(p=>(!ALF.e||(ALF.e==="si"?own[p.id]:!own[p.id]))&&(!ALF.r||alRar(p)==ALF.r)&&(!ALF.c||p.cat===ALF.c));
-  const groups=TEMAS.map(t=>{const all=PEOPLE.filter(p=>p.tema===t.n),got=all.filter(p=>own[p.id]).length,sh=L.filter(p=>p.tema===t.n).sort((x,y)=>alN(x.id)-alN(y.id));return{t,all:all.length,got,sh}}).filter(g=>g.sh.length);
-  V.innerHTML=`<div class="vh"><h1>Álbum de la Historia</h1><p>Colecciona a los ${tot} personajes del curso.</p></div>
+  const L=CARDS.filter(p=>(!ALF.e||(ALF.e==="si"?own[p.id]:!own[p.id]))&&(!ALF.r||alRar(p)==ALF.r)&&(!ALF.c||p.cat===ALF.c));
+  const groups=TEMAS.map(t=>{const all=CARDS.filter(p=>p.tema===t.n),got=all.filter(p=>own[p.id]).length,sh=L.filter(p=>p.tema===t.n).sort((x,y)=>alN(x.id)-alN(y.id));return{t,all:all.length,got,sh}}).filter(g=>g.sh.length);
+  V.innerHTML=`<div class="vh"><h1>Álbum de la Historia</h1><p>Colecciona a los ${CARDS.filter(p=>p.t!=="h").length} personajes y los ${CARDS.filter(p=>p.t==="h").length} hechos y batallas del curso.</p></div>
   <div class="alsum"><div class="al1"><div class="big">${k}<small>/ ${tot} cromos</small></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${k}"><i style="width:${(k/tot*100).toFixed(1)}%"></i></div>
-    <div class="rars"><span><b>${c1}/${t1}</b><span class="s">★</span> comunes</span><span><b>${c2}/${t2}</b><span class="s">★★</span> raras</span><span><b>${c3}/${t3}</b><span class="s">★★★</span> legendarias</span></div></div>
-   <div class="al2"><div class="mini"><span class="sb" aria-hidden="true"></span><div><h2><b>${n}</b> ${n===1?"sobre":"sobres"} por abrir</h2><p>Uno cada ${AL_XP} XP, y uno de regalo cada día.</p></div></div>
+    <div class="rars"><span><b>${c1}/${t1}</b><span class="s">★</span> comunes</span><span><b>${c2}/${t2}</b><span class="s">★★</span> raras</span><span><b>${c3}/${t3}</b><span class="s">★★★</span> legendarias</span><span class="dust"><b>${a.dust}</b> polvo</span></div></div>
+   <div class="al2"><div class="mini"><span class="sb" aria-hidden="true"></span><div><h2><b>${n}</b> ${n===1?"sobre":"sobres"} por abrir</h2><p>Uno cada ${AL_XP} XP, y uno de regalo cada día. Cada sobre trae ${PK_N} cromos.</p></div></div>
     <div class="row"><button class="btn primary" id="alopen" type="button"${n?"":" disabled"}>Abrir un sobre</button>${canDaily?`<button class="btn gift" id="aldaily" type="button"><svg class="gi" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12"/><path d="M12 8C10.5 4.5 7 4 7 6.2 7 8 9 8 12 8Zm0 0c1.5-3.5 5-4 5-1.8C17 8 15 8 12 8Z"/></svg>Sobre del día<i class="gdot" aria-hidden="true"></i></button>`:`<span class="note" style="color:#bfb49d;align-self:center">Hoy ya has cogido el de regalo.</span>`}</div></div></div>
   <div class="alf"><label>Mostrar<select id="ale"><option value="">Todos</option><option value="si">Conseguidos</option><option value="no">Por descubrir</option></select></label>
    <label>Rareza<select id="alr"><option value="">Todas</option><option value="1">★ Común</option><option value="2">★★ Rara</option><option value="3">★★★ Legendaria</option></select></label>
-   <label>Categoría<select id="alc"><option value="">Todas</option>${Object.entries(CATS).map(([c,v])=>`<option value="${c}">${esc(v[0])}</option>`).join("")}</select></label>
+   <label>Categoría<select id="alc"><option value="">Todas</option>${Object.entries(ACATS).map(([c,v])=>`<option value="${c}">${esc(v[0])}</option>`).join("")}</select></label>
    <span class="note">${L.length} cromos a la vista</span></div>
   ${groups.map(g=>`<div class="alt"><span class="n">${g.t.n}</span><h2>${esc(g.t.nombre)}</h2><span class="k${g.got===g.all?" full":""}">${g.got} / ${g.all}${g.got===g.all?" · completo":""}</span></div><div class="algrid">${g.sh.map(p=>cromo(p,{owned:!!own[p.id]})).join("")}</div>`).join("")||`<p class="muted" style="margin-top:24px">Ningún cromo con esos filtros.</p>`}
+  <p class="alleg"><b>Sobres y polvo.</b> Cada sobre trae ${PK_N} cromos: hasta ${PK_HI} raras o legendarias y siempre al menos una rara. Un cromo repetido se convierte en polvo (${DUST[1]} si es común, ${DUST[2]} si es rara, ${DUST[3]} si es legendaria). Con polvo puedes canjear cualquier cromo que te falte: pulsa su casilla en gris (${COST[1]} común, ${COST[2]} rara, ${COST[3]} legendaria).</p>
   <p class="alleg"><b>Cómo se reparten las rarezas.</b> ★★★ legendaria: personaje que protagoniza varios epígrafes del temario. ★★ rara: pertenece a una categoría poco numerosa (cultura, pensamiento, religiosos, exploradores, movimiento obrero o extranjeros). ★ común: el resto. Los cromos siguen el orden cronológico de nacimiento.</p>`;
   $("#ale").value=ALF.e;$("#alr").value=ALF.r;$("#alc").value=ALF.c;
   ["ale","alr","alc"].forEach(i=>$("#"+i).onchange=()=>{ALF.e=$("#ale").value;ALF.r=$("#alr").value;ALF.c=$("#alc").value;renderAlbum()});
   $("#alopen").onclick=pkShow;
   const d=$("#aldaily");if(d)d.onclick=()=>{const b=AL();if(b.day===today)return;b.day=today;b.bonus++;saveST();toast("Sobre del día añadido");renderAlbum()};
-  $$(".cro",V).forEach(b=>b.onclick=()=>{const p=PM[b.dataset.id];if(!p)return;if(AL().own[p.id])openPers(p.id);else toast("Aún no tienes ese cromo. Gana sobres estudiando.")})}
+  $$(".cro",V).forEach(b=>b.onclick=()=>{const p=CM[b.dataset.id];if(!p)return;if(AL().own[p.id])openCard(p.id);else alCraftAsk(p)})}
 function albumBanner(){
-  if(!PEOPLE.length)return"";const n=alPacks();
-  return `<div class="albn" id="albn" role="link" tabindex="0"><span class="sb pk" aria-hidden="true"></span><div><h3>Álbum de la Historia</h3><p>${alCount()} de ${PEOPLE.length} cromos · ${n} ${n===1?"sobre":"sobres"} por abrir</p></div><button class="btn" type="button">Abrir el álbum</button></div>`}
+  if(!CARDS.length)return"";const n=alPacks();
+  return `<div class="albn" id="albn" role="link" tabindex="0"><span class="sb pk" aria-hidden="true"></span><div><h3>Álbum de la Historia</h3><p>${alCount()} de ${CARDS.length} cromos · ${n} ${n===1?"sobre":"sobres"} por abrir</p></div><button class="btn" type="button">Abrir el álbum</button></div>`}
 function initAlbum(){
+  /* si un retrato externo no carga, el cromo muestra las iniciales en vez de un hueco roto */
+  document.addEventListener("error",e=>{const im=e.target;if(!im||im.tagName!=="IMG"||!im.dataset||!im.dataset.ini)return;const cv=im.closest(".cv");if(!cv)return;cv.classList.add("fb");cv.innerHTML=`<i class="ibm"></i><b>${im.dataset.ini}</b>`},true);
   const pk=$("#pk");
   pk.addEventListener("close",()=>{PK=null;const v=(location.hash||"").slice(1);if(v==="album")renderAlbum();else if(v==="juegos")renderJuegos();try{renderMyStrip()}catch(e){}});
   pk.addEventListener("click",e=>{if(e.target.closest("#pkx"))pk.close()});
@@ -2083,16 +2104,28 @@ function initAlbum(){
 
 /* ---------- v13: estadísticas personales ---------- */
 function ST_(){const g=G();const s=g.st&&typeof g.st==="object"?g.st:(g.st={});s.bt=s.bt||{};s.bg=s.bg||{};s.snap=s.snap||{};s.min=s.min||{};return s}
-const qTema=q=>(q.doc&&q.doc.tema)||(q.open&&DOCM[q.open]&&DOCM[q.open].tema)||(q.person&&PM[q.person]&&PM[q.person].tema)||null;
+const qTema=q=>(q.doc&&q.doc.tema)||(q.open&&DOCM[q.open]&&DOCM[q.open].tema)||(q.person&&CM[q.person]&&CM[q.person].tema)||null;
 function statRec(q,ok){const s=ST_(),k=q.kind||"x",t=qTema(q);
   const a=s.bg[k]||(s.bg[k]=[0,0]);a[1]++;if(ok)a[0]++;
   if(t){const b=s.bt[t]||(s.bt[t]=[0,0]);b[1]++;if(ok)b[0]++}
   if(window.PULSO){PULSO.add("q");if(ok)PULSO.add("qo");if(t){PULSO.add("t"+t+"a");if(ok)PULSO.add("t"+t+"o")}}}
-function statSnap(){if(!PEOPLE.length)return;const s=ST_(),k=dayKeyN(dayNum());s.snap[k]=totalXP();
+function statSnap(){if(!CARDS.length)return;const s=ST_(),k=dayKeyN(dayNum());s.snap[k]=totalXP();
   const ks=Object.keys(s.snap).sort();if(ks.length>150)ks.slice(0,ks.length-150).forEach(x=>delete s.snap[x]);
   if(typeof lbSoon==="function")lbSoon()}
 const minTot=()=>{try{return Object.values(ST_().min).reduce((a,b)=>a+b,0)}catch(e){return 0}};
 let LASTI=Date.now();
+
+/* ficha de un cromo: personaje -> su ficha; hecho -> pequeña ficha con el contexto y los enlaces al temario */
+function openCard(id){
+  const p=CM[id];if(!p)return;if(p.t!=="h"){openPers(id);return}
+  const e=EPM[p.eps[0]],r=alRar(p);
+  openDlg(`<div><div class="meta" style="margin-bottom:6px"><span class="chip">${"★".repeat(r)} ${["","Común","Rara","Legendaria"][r]}</span><span class="chip">${esc(ACATS[p.cat][0])}</span><span class="chip">Tema ${p.tema}</span></div>
+    <h2 style="font-size:1.6rem">${esc(p.nombre)}</h2><div class="note">${esc(fy(p.nac))}</div></div>`,
+    `${p.img?`<p style="margin:14px 0 0"><img src="${p.img}" alt="" style="max-width:100%;max-height:260px;border-radius:6px" loading="lazy"></p>`:""}
+    <p class="sem" style="margin-top:14px">${esc(p.nota)}</p>
+    ${e?`<p class="note" style="margin:12px 0 0"><b>${e.id}</b> · ${esc(e.nombre)}</p>`:""}
+    <div class="row" style="margin-top:18px"><button class="btn primary" id="hlin" type="button">En la línea del tiempo</button><button class="btn" type="button" data-share="${p.id}">Compartir cromo</button></div>`);
+  $("#hlin").onclick=()=>{$("#dlg").close();const k=EVS.findIndex(v=>v.t===p.nombre&&v.ep===p.eps[0]);if(k>=0&&typeof lineaIr==="function")lineaIr({k:"e"+k});else go("linea")}}
 function initStats(){
   ["pointerdown","keydown","scroll","touchstart"].forEach(e=>addEventListener(e,()=>{LASTI=Date.now()},{passive:true,capture:true}));
   setInterval(()=>{if(document.hidden||Date.now()-LASTI>90000)return;const s=ST_(),k=dayKeyN(dayNum());s.min[k]=(s.min[k]||0)+1;LS.set("state",ST);window.PULSO&&PULSO.add("mn")},60000)}
@@ -2324,7 +2357,7 @@ function tkPlan(el){
     b.innerHTML=`<div class="stats4"><div class="stt"><b>${P2.left}</b><span>${P2.left===1?"día":"días"} para el examen</span></div><div class="stt"><b>${Math.ceil(P2.left/7)}</b><span>semanas</span></div><div class="stt"><b>${dp} %</b><span>documentos dominados</span></div><div class="stt"><b>${Math.max(0,Math.ceil((DOCS.length-dom)/Math.max(1,Math.ceil((P2.end-P2.today)/7))))}</b><span>por dominar cada semana</span></div></div>
      <div class="card"><h3 style="font-size:1.1rem">Hoy toca</h3><ul class="plul">${tod.map(x=>`<li class="plt">${esc(x.t)}${x.b?` <button class="btn small" data-pa="${x.b[1]}">${x.b[0]}</button>`:""}${x.docs?`<div class="row" style="margin-top:6px">${x.docs.map(id=>`<button class="btn small" data-d="${id}">${esc(id)} · ${esc(DOCM[id].titulo.length>34?DOCM[id].titulo.slice(0,32)+"…":DOCM[id].titulo)}</button>`).join("")}</div>`:""}</li>`).join("")}</ul></div>
      <div class="sech"><h2>Semana a semana</h2><span class="note">${P2.n} sesiones por semana · últimos ${P2.res} días de repaso final</span></div>
-     ${P2.weeks.map((w,i)=>`<div class="week ${i===0?"now":""}"><b>Semana ${i+1}</b> <span class="note">· desde el ${new Date(w.from*864e5).toLocaleDateString("es-ES",{day:"numeric",month:"short",timeZone:"UTC"})}</span><div class="row" style="margin-top:6px">${w.temas.map(([t,k])=>`<button class="chip pbtn" data-tm="${t}" title="${esc(TEMAS.find(x=>x.n===t).nombre)}">Tema ${t}${k>1?" ×"+k:""} · ${esc((n=>n.length>30?n.slice(0,28)+"…":n)(TEMAS.find(x=>x.n===t).nombre))}</button>`).join("")}</div></div>`).join("")}
+     <div class="wkgrid">${P2.weeks.map((w,i)=>`<div class="week ${i===0?"now":""}"><b>Semana ${i+1}</b> <span class="note">· desde el ${new Date(w.from*864e5).toLocaleDateString("es-ES",{day:"numeric",month:"short",timeZone:"UTC"})}</span><div class="row" style="margin-top:6px">${w.temas.map(([t,k])=>`<button class="chip pbtn" data-tm="${t}" title="${esc(TEMAS.find(x=>x.n===t).nombre)}">Tema ${t}${k>1?" ×"+k:""} · ${esc(TEMAS.find(x=>x.n===t).nombre)}</button>`).join("")}</div></div>`).join("")}</div>
      <div class="week fin"><b>Repaso final</b> <span class="note">· ${P2.res} días antes del examen</span><p class="note" style="margin:4px 0 0">Un examen tipo PAU completo, el simulacro de documentos y el repaso de «Me cuesta».</p></div>`;
     $$("[data-pa]",b).forEach(x=>x.onclick=()=>{const a=x.dataset.pa;if(a==="rep")fcStart({n:12,ev:"",p:1,e:1,f:1});else if(a==="com")openTaller("com");else go(a)});
     $$("[data-d]",b).forEach(x=>x.onclick=()=>openDoc(x.dataset.d));$$("[data-tm]",b).forEach(x=>x.onclick=()=>openTemaDocs(+x.dataset.tm))};
@@ -2563,7 +2596,7 @@ function renderInicio(){
    <div class="hcol"><span class="eyebrow">2.º de Bachillerato · PAU Madrid 2026-27</span><h1>Historia de <em>España</em></h1>
     <div id="efx"></div>
     <div class="cta"><button class="btn primary big" data-go="examenes">Generar un examen</button><button class="btn big" data-go="fuentes">Explorar las fuentes</button></div></div>
-   <div class="hcar" id="hcar">${car.map((d,i)=>`<button class="hs ${i?"":"on"}" data-id="${d.id}" aria-label="${esc(d.titulo)}"><div class="hbg" style="background-image:url('${d.imgs[0].f}')"></div><img src="${d.imgs[0].f}" alt="${esc(d.imgs[0].cap||d.titulo)}" loading="lazy" decoding="async"><div class="hcap"><b>${esc(d.titulo.length>74?d.titulo.slice(0,72)+"…":d.titulo)}</b><span>${d.tipo} · Epígrafe ${d.ep}${d.year!=null?" · "+fy(d.year):""}</span></div></button>`).join("")}<div class="hdots">${car.map((d,i)=>`<i data-i="${i}" class="${i?"":"on"}"></i>`).join("")}</div></div>
+   <div class="hcar" id="hcar">${car.map((d,i)=>`<button class="hs ${i?"":"on"}" data-id="${d.id}" aria-label="${esc(d.titulo)}"><div class="hbg"${i?` data-f="${d.imgs[0].f}"`:` style="background-image:url('${d.imgs[0].f}')"`}></div><img ${i?`data-f="${d.imgs[0].f}"`:`src="${d.imgs[0].f}" fetchpriority="high"`} alt="${esc(d.imgs[0].cap||d.titulo)}" decoding="async"><div class="hcap"><b>${esc(d.titulo.length>74?d.titulo.slice(0,72)+"…":d.titulo)}</b><span>${d.tipo} · Epígrafe ${d.ep}${d.year!=null?" · "+fy(d.year):""}</span></div></button>`).join("")}<div class="hdots">${car.map((d,i)=>`<i data-i="${i}" class="${i?"":"on"}"></i>`).join("")}</div></div>
   </div>
   <div class="sech rv"><h2>Para hoy</h2></div>
   <div class="rv" id="hoyx"></div><a id="pulsoH" hidden></a><div class="rv" id="pauq"></div>
@@ -2581,7 +2614,10 @@ function renderInicio(){
   // carrusel
   clearInterval(HTIMER);
   const sl=$$(".hs",V),dots=$$(".hdots i",V);let cur=0,paused=false;
-  const show=i=>{cur=(i+sl.length)%sl.length;sl.forEach((x,k)=>x.classList.toggle("on",k===cur));dots.forEach((x,k)=>x.classList.toggle("on",k===cur))};
+  /* solo se descarga la diapositiva visible y la siguiente (antes bajaban las 7 de golpe) */
+  const load=i=>{const x=sl[(i+sl.length)%sl.length];if(!x)return;const im=$("img[data-f]",x),bg=$(".hbg[data-f]",x);if(im){im.src=im.dataset.f;im.removeAttribute("data-f")}if(bg){bg.style.backgroundImage=`url('${bg.dataset.f}')`;bg.removeAttribute("data-f")}};
+  const show=i=>{cur=(i+sl.length)%sl.length;load(cur);load(cur+1);sl.forEach((x,k)=>x.classList.toggle("on",k===cur));dots.forEach((x,k)=>x.classList.toggle("on",k===cur))};
+  setTimeout(()=>load(1),1200);
   dots.forEach(d=>d.onclick=e=>{e.stopPropagation();show(+d.dataset.i)});
   const hc=$("#hcar");hc.onmouseenter=()=>paused=true;hc.onmouseleave=()=>paused=false;
   const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;

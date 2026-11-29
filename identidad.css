@@ -697,3 +697,53 @@ html.legible .cback em b,html.legible .cro .tx h4{font-style:italic}
 .hoyh .eyebrow{color:var(--hl)}
 
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* ===== Taller: pestañas en una fila, plan en cuadrícula, selector de fecha con la misma piel que los selects ===== */
+.tkseg{grid-template-columns:repeat(6,minmax(0,1fr))}
+.tkseg button{padding:14px 14px 16px;font-size:1rem}
+@media(max-width:1000px){.tkseg{grid-template-columns:repeat(3,minmax(0,1fr))}.tkseg button{border-bottom:1px solid var(--line)!important}}
+@media(max-width:520px){.tkseg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#v-taller input[type=date]{font:400 1rem var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;padding:8px 2px;min-height:40px;color-scheme:light}
+:root[data-theme=dark] #v-taller input[type=date]{color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #v-taller input[type=date]{color-scheme:dark}}
+#v-taller input[type=date]:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
+#v-taller .info,#v-taller .warn{border-radius:0;border:0;border-left:4px solid var(--vc);padding:14px 16px;font-size:.95rem}
+#v-taller .stats4{gap:0;margin:20px 0 26px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+#v-taller .stt{border:0;border-left:1px solid var(--line);border-radius:0;background:transparent;padding:16px 20px 14px}
+#v-taller .stt:first-child{border-left:0;padding-left:2px}
+#v-taller .stt b{font:300 clamp(2.2rem,4.4vw,3.4rem)/1 var(--serif);letter-spacing:-.04em}
+#v-taller .stt span{font:600 .64rem var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--muted);display:block;margin-top:8px}
+#v-taller .sech{margin-top:34px}
+.wkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:12px 0 18px}
+.wkgrid .week{margin:0;border-radius:0;border:1px solid var(--line);border-top:3px solid var(--line);padding:12px 14px 14px;background:var(--surface)}
+.wkgrid .week.now{border-color:var(--ink);border-top-color:var(--hl);box-shadow:4px 4px 0 var(--hl)}
+.wkgrid .week b{font:400 1.05rem var(--serif)}
+.wkgrid .week .row{gap:6px}
+.wkgrid .week .chip{white-space:normal;line-height:1.25;text-align:left}
+#v-taller .week.fin{border-radius:0;border:1px dashed var(--ink);background:transparent}
+
+/* ===== sobres de 5 + polvo ===== */
+.pkrow{flex-wrap:wrap;width:min(1120px,100%);column-gap:clamp(8px,1.8vw,22px);row-gap:clamp(14px,3vw,26px)}
+.pkc{width:min(190px,17vw)}
+.pkstage .pkrow,.pkw .pkrow{width:min(1120px,100%)}
+.pkstage.has-panel .pkc{width:min(170px,15vw)}
+@media(max-width:900px){.pkc{width:min(190px,29vw)}.pkstage.has-panel .pkc{width:min(150px,24vw)}}
+@media(max-width:700px){.pkc,.pkstage.has-panel .pkc{width:29vw}}
+.rars .dust{margin-left:auto;padding-left:14px;border-left:1px solid var(--line)}
+.rars .dust b:after{content:" ✦";color:var(--hl-ink);font-weight:400}
+.cro.lock{cursor:pointer}
+.alcf{border:2px solid var(--ink);border-radius:8px;background:var(--surface);color:var(--ink);padding:22px 24px;max-width:min(380px,92vw);box-shadow:6px 6px 0 var(--hl)}
+.alcf::backdrop{background:rgba(10,8,5,.6)}
+.alcf h3{font:300 1.7rem/1.1 var(--serif);margin:0 0 10px}
+.alcf p{margin:0 0 8px}
+.alcf .row{margin-top:14px}
+
+/* cromos de hechos y batallas: la fecha ocupa el lugar de las iniciales, con un cuerpo que cabe en 4 cifras */
+.cro.hc .cv.fb b{font-size:27cqw;top:24%;letter-spacing:-.03em}
+
+/* monogramas (personajes sin retrato): fondo algo más oscuro para que las iniciales blancas se lean */
+.mono:not(.pim){background:color-mix(in srgb,var(--cc) 74%,#000)}
+
+/* hojas de examen, simulacro y chuleta: siempre papel blanco con tinta negra, también en modo oscuro (así salen impresas) */
+.exam{background:#fff;color:#111;border:0;border-radius:2px;box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.exam *{--ink:#111;--muted:#444}

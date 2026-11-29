@@ -64,13 +64,13 @@ async function cromoCanvas(p){
   // pie
   x.strokeStyle=T.b;x.globalAlpha=.5;x.lineWidth=2;x.beginPath();x.moveTo(ax+44,1216);x.lineTo(ax+aw-44,1216);x.stroke();x.globalAlpha=1;
   x.font='700 24px Inter, system-ui, sans-serif';x.fillStyle=T.l;if("letterSpacing" in x)x.letterSpacing="3px";
-  x.textAlign="left";x.fillText((CATS[p.cat]?CATS[p.cat][0]:"").toUpperCase(),ax+44,1254);x.textAlign="right";x.fillText("TEMA "+p.tema,ax+aw-44,1254);
+  x.textAlign="left";x.fillText(((typeof ACATS!=="undefined"?ACATS:CATS)[p.cat]||[""])[0].toUpperCase(),ax+44,1254);x.textAlign="right";x.fillText("TEMA "+p.tema,ax+aw-44,1254);
   x.textAlign="center";x.font='600 24px Inter, system-ui, sans-serif';x.fillStyle=T.b;if("letterSpacing" in x)x.letterSpacing="5px";x.fillText("HISTORIA DE ESPAÑA · PAU",W/2,1364);
   if("letterSpacing" in x)x.letterSpacing="0px";
   return cv;
 }
 async function compartir(id,btn){
-  const p=PM[id];if(!p)return;if(btn){btn.disabled=true;btn.dataset.t=btn.textContent;btn.textContent="Preparando…"}
+  const p=(typeof CM!=="undefined"&&CM[id])||PM[id];if(!p)return;if(btn){btn.disabled=true;btn.dataset.t=btn.textContent;btn.textContent="Preparando…"}
   try{
     const cv=await cromoCanvas(p);
     const blob=await new Promise(res=>cv.toBlob(res,"image/png"));if(!blob)throw 0;
