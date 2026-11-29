@@ -755,3 +755,21 @@ html.legible .cback em b,html.legible .cro .tx h4{font-style:italic}
 @media(max-width:700px){.pkrow.lote .pkc,.pkstage.has-panel .pkrow.lote .pkc{width:29vw}}
 .pkact .btn.gift{margin:0 auto}
 .pkstage .pkrow.lote,.pkw .pkrow.lote{width:min(830px,100%)}
+
+/* juegos: ritmo más ágil */
+#gmb{transition:none}
+#gmb.in{animation:gmin .26s cubic-bezier(.2,.8,.2,1) both}
+#gmb.out{animation:gmout .17s ease-in both}
+@keyframes gmin{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes gmout{to{opacity:0;transform:translateX(-24px)}}
+.gopts button.pop{animation:gpop .38s cubic-bezier(.3,1.6,.5,1)}
+.gopts button.shake{animation:gshake .4s}
+@keyframes gpop{0%{transform:scale(1)}45%{transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes gshake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.gfb{animation:gmin .22s ease-out both}
+.gstreak{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:99px;background:color-mix(in srgb,var(--gold,#ffc72f) 22%,transparent);color:inherit;font-weight:700;animation:gpop .4s}
+#gmnext.counting{position:relative;overflow:hidden}
+#gmnext.counting:after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:rgba(0,0,0,.35);transform-origin:left;animation:gcount var(--ms,2s) linear forwards}
+@keyframes gcount{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.gauto{opacity:.85}
+@media(prefers-reduced-motion:reduce){#gmb.in,#gmb.out,.gopts button.pop,.gopts button.shake,.gfb,.gstreak{animation:none}#gmnext.counting:after{animation:none;display:none}}

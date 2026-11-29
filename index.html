@@ -1887,12 +1887,24 @@ function gmStart(kind){
   else if(kind==="weekly"){const w=WKN();if(G().weekly["S"+w]!=null){toast("Ya has completado el reto de esta semana.");return}qs=weeklyQs(w);mode.key="S"+w;title="Reto semanal"}
   else{const g=GAMES[kind];qs=g.make(rng((Date.now()^(Math.random()*1e9))>>>0));title=g.n}
   GM={mode,qs,i:0,pts:0,max:qs.length*10,used:0,answered:false,title,res:[]};
+  GM.streak=0;gmWire();
   if(!$("#gm").open)$("#gm").showModal();gmDraw()}
+/* ritmo del juego: pasa sola al acertar, se puede jugar con el teclado y las preguntas entran deslizándose */
+const gmAutoOn=()=>{try{const v=localStorage.getItem("hde2_autonext");return v===null?!matchMedia("(prefers-reduced-motion:reduce)").matches:v==="1"}catch(e){return true}};
+const gmQuick=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+let GMW=false;
+function gmWire(){if(GMW)return;GMW=true;const dl=$("#gm");
+  dl.addEventListener("close",()=>{if(GM)clearTimeout(GM.t)});
+  document.addEventListener("keydown",e=>{if(!GM||!dl.open||e.ctrlKey||e.metaKey||e.altKey||(e.target.matches&&e.target.matches("input,textarea,select")))return;const q=GM.qs[GM.i];if(!q)return;
+    if(!GM.answered&&q.type==="mc"){const k=({"1":0,"2":1,"3":2,"4":3,a:0,b:1,c:2,d:3})[e.key.toLowerCase()];const b=k!=null&&$$("#gmb [data-o]")[k];if(b){e.preventDefault();b.click()}}
+    else if(GM.answered&&(e.key==="ArrowRight"||e.key.toLowerCase()==="n")){const nb=$("#gmnext");if(nb){e.preventDefault();nb.click()}}})}
+function gmHead(){const q=GM.qs[GM.i];$("#gmp").innerHTML=`${esc(GM.title)} · ${Math.min(GM.i+1,GM.qs.length)} / ${GM.qs.length}${GM.streak>=2?` <span class="gstreak" aria-label="racha de ${GM.streak} aciertos">🔥 ×${GM.streak}</span>`:""}`}
 function gmDraw(keep){
   const box=$("#gmb"),q=GM.qs[GM.i];
   if(!q)return gmEnd();
+  clearTimeout(GM.t);
   if(!keep){GM.answered=false;GM.qh=0}
-  $("#gmp").textContent=`${GM.title} · ${GM.i+1} / ${GM.qs.length}`;$("#gmbar").style.width=(GM.i/GM.qs.length*100)+"%";
+  gmHead();$("#gmbar").style.width=(GM.i/GM.qs.length*100)+"%";
   let h=`<div class="fcard gcard"><div class="ftag">${esc(q.tag)}</div><p class="gp">${esc(q.prompt)}</p>`;
   if(q.type==="mc"){
     h+=q.media()+(q.extra.length?`<div class="ghints">${q.extra.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`:"")+`</div>`;
@@ -1901,13 +1913,14 @@ function gmDraw(keep){
   }else{
     h+=`<ol class="ordl" id="ordl">${q.items.map((e,i)=>`<li data-i="${i}" draggable="true"><span>${esc(e.t)}</span><button type="button" data-mv="-1" aria-label="Subir">↑</button><button type="button" data-mv="1" aria-label="Bajar">↓</button></li>`).join("")}</ol></div><div class="row" style="margin-top:10px"><button class="btn primary" id="ordok">Comprobar</button></div>`}
   h+=`<div id="gmfb" aria-live="polite"></div>`;
-  box.innerHTML=h;wireGm(q)}
+  box.innerHTML=h;wireGm(q);
+  if(!keep){box.classList.remove("out","in");void box.offsetWidth;box.classList.add("in")}}
 function gmPts(q){return Math.max(1,q.pts-3*(GM.qh||0))}
 function wireGm(q){
   const box=$("#gmb");
   if(q.type==="mc"){
-    $$("[data-o]",box).forEach(b=>b.onclick=()=>{if(GM.answered)return;GM.answered=true;const i=+b.dataset.o,ok=!!q.opts[i].ok;
-      $$("[data-o]",box).forEach((x,k)=>{x.classList.toggle("good",!!q.opts[k].ok);if(k===i&&!ok)x.classList.add("bad");x.disabled=true});
+    $$("[data-o]",box).forEach(b=>b.onclick=()=>{if(GM.answered)return;GM.answered=true;const i=+b.dataset.o,ok=!!q.opts[i].ok;const hr=$("#gmh");if(hr)hr.closest(".row").remove();
+      $$("[data-o]",box).forEach((x,k)=>{x.classList.toggle("good",!!q.opts[k].ok);if(k===i&&!ok)x.classList.add("bad");if(k===i)x.classList.add(ok?"pop":"shake");x.disabled=true});
       const p=ok?gmPts(q):0;GM.pts+=p;GM.res.push(ok);gmFb(q,ok,p)});
     const hb=$("#gmh");if(hb)hb.onclick=()=>{const f=q.hints.shift();if(!f)return;f();GM.qh=(GM.qh||0)+1;gmDraw(true)}
   }else{
@@ -1920,10 +1933,16 @@ function wireGm(q){
       q.perfect=k===5;gmFb(q,k===5,p,`${k} de 5 en su sitio.`)}}}
 function gmFb(q,ok,p,extra){
   try{statRec(q,ok)}catch(e){}
-  const last=GM.i>=GM.qs.length-1;
-  $("#gmfb").innerHTML=`<div class="${ok?"info":"warn"}" style="margin-top:12px"><b>${ok?"¡Correcto!":(q.type==="ord"?"Casi.":"No era esa.")} ${p?`+${p} puntos`:"0 puntos"}.</b> ${extra?esc(extra)+" ":""}${q.why||""}</div><div class="row" style="margin-top:8px">${q.open?`<button class="btn small" id="gmopen">Abrir la ficha</button>`:""}<button class="btn primary" id="gmnext" style="margin-left:auto">${last?"Ver resultado":"Siguiente"}</button></div>`;
-  const nb=$("#gmnext");nb.focus({preventScroll:true});nb.onclick=()=>{GM.i++;gmDraw()};
-  const ob=$("#gmopen");if(ob)ob.onclick=()=>{$("#gm").close();openDoc(q.open)}}
+  GM.streak=ok?(GM.streak||0)+1:0;gmHead();
+  const last=GM.i>=GM.qs.length-1,auto=gmAutoOn()&&ok;
+  $("#gmfb").innerHTML=`<div class="${ok?"info":"warn"} gfb" style="margin-top:12px"><b>${ok?"¡Correcto!":(q.type==="ord"?"Casi.":"No era esa.")} ${p?`+${p} puntos`:"0 puntos"}.</b> ${extra?esc(extra)+" ":""}${q.why||""}</div><div class="row" style="margin-top:8px">${q.open?`<button class="btn small" id="gmopen">Abrir la ficha</button>`:""}<button class="btn small gauto" id="gmauto" type="button" aria-pressed="${gmAutoOn()}" title="Pasar sola a la siguiente al acertar">Avance automático: ${gmAutoOn()?"sí":"no"}</button><button class="btn primary${auto?" counting":""}" id="gmnext" style="margin-left:auto">${last?"Ver resultado":"Siguiente"}</button></div>`;
+  const nb=$("#gmnext"),box=$("#gmb");
+  const go=()=>{clearTimeout(GM.t);if(GM.leaving)return;GM.leaving=true;box.classList.add("out");setTimeout(()=>{GM.leaving=false;GM.i++;gmDraw()},gmQuick()?0:170)};
+  nb.focus({preventScroll:true});nb.onclick=go;
+  if(auto){const ms=1300+Math.min(2400,String(q.why||"").replace(/<[^>]+>/g,"").length*14);nb.style.setProperty("--ms",ms+"ms");GM.t=setTimeout(go,ms);
+    $("#gmfb").addEventListener("pointerdown",e=>{if(e.target.closest("#gmnext"))return;clearTimeout(GM.t);nb.classList.remove("counting")},{once:true})}
+  const ab=$("#gmauto");ab.onclick=()=>{const v=!gmAutoOn();try{localStorage.setItem("hde2_autonext",v?"1":"0")}catch(e){}ab.textContent="Avance automático: "+(v?"sí":"no");ab.setAttribute("aria-pressed",v);if(!v){clearTimeout(GM.t);nb.classList.remove("counting")}};
+  const ob=$("#gmopen");if(ob)ob.onclick=()=>{clearTimeout(GM.t);$("#gm").close();openDoc(q.open)}}
 function gmEnd(){
   const g=G(),m=GM.mode,pts=GM.pts,ts=Date.now();
   if(m.kind==="daily")g.daily[m.key]=pts;else if(m.kind==="weekly")g.weekly[m.key]=pts;

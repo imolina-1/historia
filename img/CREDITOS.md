@@ -1,0 +1,114 @@
+# Créditos de las fotos de los cromos (img/f-*.webp)
+
+Todas proceden de Wikipedia / Wikimedia Commons. Autor y licencia según los metadatos del fichero.
+
+- **Al-Hakam II** — `MonAlhakenII01.jpg` · Justo José Moreno Mérida · CC BY-SA 3.0
+- **Alcide De Gasperi** — `Alcide_De_Gasperi_frontale.jpg` · Unknown authorUnknown author · Public domain
+- **Alejandro Farnesio** — `Vaenius_-_Alexander_Farnese.png` · Otto van Veen · Public domain
+- **Alfonso Guerra** — `Alfonso_Guerra_con_los_ministros_de_Asuntos_Exteriores,_Cultura_y_Agricultura,_en_el_Congreso_de_los_Diputados_(cropped).jpeg` · Ministerio de la Presidencia. Gobierno de España (Pool Moncloa) · Attribution
+- **Alfonso XI** — `Libro_de_la_Coronación_de_los_Reyes_de_Castilla--2_(cropped).jpg` · Unknown sourceUnknown source · Public domain
+- **Álvar Núñez Cabeza de Vaca** — `Cabeza_de_Vaca_Portrait.jpg` · Unknown authorUnknown author · Public domain
+- **Álvaro de Bazán** — `ÁlvaroDeBazánRafaelTegeo1828.jpg` · Rafael Tejeo · Public domain
+- **Álvaro de Luna** — `Alvaro_de_luna.jpg` · Maestro de los Luna · Public domain
+- **Andrés de Urdaneta** — `Andres_de_Urdaneta.jpg` · autor no indicado · Public domain
+- **Andreu Nin** — `Andreu_Nin_009.jpg` · AnonymousUnknown author · Public domain
+- **Ángel Pestaña** — `Pestanya01.jpg` · Unknown authorUnknown author · Public domain
+- **Anselmo Lorenzo** — `Anselmo_lorenzo.png` · Unknown authorUnknown author · Public domain
+- **Benito Pérez Galdós** — `Benito_Perez_Galdos_-_Kaulak_(4.3).jpg` · Kaulak · CC BY 4.0
+- **Bernardo de Gálvez** — `Bernardo_de_Gálvez.png` · Mariano Salvador Maella · Public domain
+- **Blas de Lezo** — `Don_Blas_de_Lezo_-Museo_Naval-.jpg` · Unidentified painter · Public domain
+- **Carlos Garaikoetxea** — `Carlos_Garaikoetxea_1989_(cropped).jpg` · European Parliament · European Parliament
+- **Diego Martínez Barrio** — `Diego_Martinez_Barrio.jpg` · Unknown authorUnknown author · CC BY-SA 4.0
+- **Dionisio Ridruejo** — `Dionisio Ridruejo en Burgos octubre 1938.jpg` · Unknown authorUnknown author · CC BY-SA 4.0
+- **Duque de Medina Sidonia** — `Alonso_Pérez_de_Guzmán.jpg` · Francesco Giannetti · Public domain
+- **Ernest Lluch** — `Ernest_Lluch_1986_(cropped).jpg` · Pool Moncloa/José María Cuadrado · Attribution
+- **Federica Montseny** — `Federica_Montseny.jpg` · Manel Armengol · CC BY-SA 2.0
+- **Fernando Abril Martorell** — `(Abril)_Adolfo_Suárez_conversa_con_el_vicepresidente_segundo_de_Asuntos_Económicos,_en_el_Congreso_de_los_Diputados_(cropped).jpeg` · Ministerio de la Presidencia. Gobierno de España (Pool Moncloa) · Attribution
+- **Fernando I de Antequera** — `Ferran_d'Antequera_al_retaule_Sancho_de_Rojas_(detall).jpg` · Juan Rodríguez de Toledo · Public domain
+- **Francisco Cabarrús** — `Retrato_del_I_Conde_de_Cabarrus.jpg` · Agustín Esteve · Public domain
+- **Francisco de Goya** — `Vicente_López_Portaña_-_el_pintor_Francisco_de_Goya.jpg` · Vicente López Portaña · Public domain
+- **Francisco de Zurbarán** — `Francisco_de_Zurbarán_autoportrait.jpg` · Francisco de Zurbarán · Public domain
+- **Francisco Fernández Ordóñez** — `Francisco_Fernández_Ordóñez_en_la_rueda_de_prensa_posterior_al_Consejo_de_Ministros_(15_de_enero_de_1988).jpg` · Ministerio de la Presidencia. Gobierno de España (Pool Moncloa/José María Cuadrado) · Attribution
+- **Francisco Giner de los Ríos** — `Francisco_Giner_de_los_Ríos_(1881).jpg` · Unknown authorUnknown author · Public domain
+- **Francisco Martínez de la Rosa** — `MartinezRosa-1-.jpg` · Unidentified painter · Public domain
+- **Francisco Silvela** — `Francisco_Silvela_por_Kaulak.jpg` · Kaulak · Public domain
+- **Francisco Suárez** — `Suarez_LOC_hec.13754_(cropped).jpg` · Harris &amp; Ewing Collection · Public domain
+- **Fray Luis de León** — `Pacheco,_Francisco_-_Description_book_of_real_Portraits,_of_Illustrious_and_Memorable_men._-_Google_Art_Project.jpg` · Pacheco, Francisco (1564 - 1644) – Painter (Spanish) Born in Sanlúcar de Barrameda, Cádiz, Spain. Died in Sevilla, Spain · Public domain
+- **Calcolítico: Los Millares** — `Los_Millares_recreacion_cuadro.jpg` · Jose Mª Yuste, de la fotografía (Tuor123). Miguel Salvatierra Cuenca, autor de la ilustración · CC BY-SA 4.0
+- **Desembarco romano en Ampurias** — `Paleochristian_Basilica_-_Empúries_-_2005-03-27.JPG` · autor no indicado · CC BY 2.0
+- **Caída de Numancia** — `Numancia_(2).jpg` · dr_zoidberg · CC BY-SA 2.0
+- **Fin de las guerras cántabras** — `Iberia_29-19BC-es.svg` · Iberia 29-19BC.svg: Alcides Pinto
+derivative work: Rowanwindwhistler · CC BY-SA 4.0
+- **Derecho latino de Vespasiano** — `Antica_roma,_testa_di_vespasiano,_in_marmo,_da_napoli,_70_dc_ca.,_IN_2585.jpg` · Francesco Bini · CC BY-SA 4.0
+- **Suevos, vándalos y alanos entran en Hispania** — `Heinrich_Leutemann,_Plünderung_Roms_durch_die_Vandalen_(c._1860–1880).jpg` · Heinrich Leutemann · Public domain
+- **III Concilio de Toledo** — `Concil_Toled.jpg` · Extract by NeVic · Public domain
+- **Covadonga (según la tradición)** — `El_rey_Don_Pelayo_en_Covadonga_(Museo_del_Prado).jpg` · Luis de Madrazo · Public domain
+- **Comienza Madinat al-Zahra** — `Puerta_del_primer_ministro.JPG` · Wwal · CC BY-SA 3.0
+- **Escuela de Traductores de Toledo (mediados del XII)** — `Las_Siete_Partidas.jpg` · Alfonso X el Sabio (1221 —  1284) · Public domain
+- **Cortes de León** — `20060626-León_San_Isidoro.jpg` · autor no indicado · CC BY-SA 3.0
+- **Muere Averroes** — `Statue_of_Averroes_in_Córdoba,_Spain.jpg` · Saleemzohaib · CC BY 3.0
+- **Inquisición en Castilla** — `Inquisición_española.svg` · User:Di (they-them) · Public domain
+- **Batalla de Lepanto** — `Spanish_School_-_Battle_of_Lepanto_Victorious_ships_entering_the_Port_of_Messina_(oil_on_canvas)_-_(MeisterDrucke-1423651).jpg` · Luca Cambiaso (1527-1585). · Public domain
+- **Primera parte del Quijote** — `Title_page_first_edition_Don_Quijote.jpg` · Juan de la Cuesta · Public domain
+- **Expulsión de los moriscos** — `Embarco_moriscos_en_el_Grao_de_valencia.jpg` · Pere Oromig · Public domain
+- **Paz de los Pirineos** — `Traite-Pyrenees.jpg` · Jacques Laumosnier · Public domain
+- **Virreinato de Nueva Granada** — `Virreinato de Nueva Granada (1800).png` · Floppa Historico · CC BY 4.0
+- **Expulsión de los jesuitas** — `Retrato_de_Carlos_III_de_España.jpg` · Anton Raphael Mengs · Public domain
+- **Virreinato del Río de la Plata** — `Mapa del Virreinato del Río de la Plata en 1783.png` · Floppa Historico · CC BY 4.0
+- **Tratado de Fontainebleau** — `Treaty_of_Fontainebleau_1807_es.svg` · Furfur · CC BY-SA 4.0
+- **Cien Mil Hijos de San Luis** — `Attaque_et_prise_des_retranchements_devant_La_Corogne_par_la_division_Bourke,_15_juillet_1823_(cropped).jpg` · Hippolyte Lecomte · Public domain
+- **Batalla de Ayacucho** — `Batalla_de_Ayacucho_by_Martín_Tovar_y_Tovar_(1827_-_1902).jpg` · Martín Tovar y Tovar · Public domain
+- **Pragmática Sanción** — `Fernando VII - Vicente López.jpg` · Vicente López Portaña · Public domain
+- **Estatuto Real** — `Estatuto_Real_1834-Gaceta_de_Madrid.jpg` · This work is in the public domain according to Spanish Royal Act 1/1996, on April 12, about Intellectual Property, artic · Public domain
+- **Desamortización de Mendizábal** — `Juan_Alvarez_Mendizábal.png` · Unknown 19th century Spanish portrait painter · Public domain
+- **Constitución de 1837** — `ConstitucionEspana1837.jpg` · autor no indicado · Public domain
+- **Constitución de 1845** — `Constitución_de_1845.png` · Ricarne · Public domain
+- **Grito de Baire** — `Cuba_troop_yellow.png` · Unknown authorUnknown author · Public domain
+- **Desamortización de Madoz y ley de ferrocarriles** — `Pascual Madoz, de José Nin y Tudó (1873), Congreso de los Diputados (2).jpg` · José Nin y Tudó · Public domain
+- **Semana Trágica** — `TragicWeekroundup.jpg` · autor no indicado · Public domain
+- **Mancomunitat de Cataluña** — `Presidents_diputacions_mancomunitat.jpg` · unkwown, edited by myself · Public domain
+- **Crisis de 1917** — `1917-08-14,_La_Mañana,_Grupo_de_huelguistas_que_intentaron_asaltar_la_fábrica_de_cervezas_de_los_Hijos_de_C._Mahou,_Pío_(cropped).jpg` · José Pío Alonso · Public domain
+- **Pacto de San Sebastián** — `Escenas_en_la_playa_de_la_Concha_(76_de_95)_-_Fondo_Car-Kutxa_Fototeka.jpg` · Ricardo Martín · Public domain
+- **Proclamación de la Segunda República (14 de abril)** — `Fitxer_Proclamació_de_la_República_Plaça_Sant_Jaume._Fotògraf_Josep_Maria_Sagarra,_1931.jpg` · Banda Municipal de Barcelona · Public domain
+- **Estatuto de Cataluña y Reforma Agraria** — `Estatuto_de_Nuria.jpg` · Unknown authorUnknown author · Public domain
+- **Revolución de Asturias** — `Arrested_workers_during_the_Asturian_Revolution,_1934.jpg` · Concern Illustrated Daily Courier - Illustration Archive · Public domain
+- **Bombardeo de Guernica** — `Bundesarchiv_Bild_183-H25224,_Guernica,_Ruinen.jpg` · Unknown authorUnknown author · CC BY-SA 3.0 de
+- **Plan de Estabilización** — `Franco_eisenhower_1959_madrid.jpg` · Image Credit: US National Archives · Public domain
+- **Estatutos de Cataluña y País Vasco** — `1979 Basque Statute referendum vote.jpg` · Photo published by EAJ-PNV Beasain · CC BY-SA 2.0
+- **Intento de golpe del 23-F** — `Antonio_Tejero.jpg` · Diario Región (Oviedo), Agencia EFE. · CC BY 4.0
+- **Pacto de Ajuria Enea** — `Vitoria_-_Ajuria_Enea_01_retouched.jpg` · Basotxerri · CC BY-SA 4.0
+- **Atentados del 11-M** — `Atentado_11M.jpg` · Ramón Peco (desdetasmania) · CC BY 2.0
+- **Matrimonio entre personas del mismo sexo** — `Gay_March_celebrating_2005_Pride_Day_and_Same-Sex_Marriage_Law_in_Spain.jpg` · (Original uploader= Raystorm) · CC BY-SA 3.0
+- **ETA anuncia su disolución** — `ETA_Symbol.svg` · Barbudo Barbudo · CC0
+- **Ingreso en la CEE** — `Signature_of_the_Act_of_accession_of_Spain_in_the_EC_(11).tif` · European Communities - Christian Lambiotte · CC BY 4.0
+- **Entrada del euro** — `Euro_coins_line.jpg` · Vander · CC0
+- **Hernando de Soto** — `Hernando_de_Soto.jpg` · Lillian C. Buttre (1858-1881) · Public domain
+- **Hernando de Talavera** — `Juan_de_Valdés_Leal_-_Fray_Hernando_de_Talavera.jpg` · Juan de Valdés Leal · Public domain
+- **Ibn Hazm** — `Statue_of_Abén_Házam_(Ibn_Hazm)_in_Córdoba,_2021.jpg` · Xosema · CC BY-SA 4.0
+- **José Antonio Aguirre** — `Agirre_Lekube_lehendakaria_(cropped).jpg` · Jesus Elosegi Irazusta · CC BY-SA 3.0
+- **José de Espronceda** — `José_de_Espronceda_(detalle).jpg` · Antonio María Esquivel · Public domain
+- **José de Ribera** — `Ribera_-_Self-portrait.jpg` · Jusepe de Ribera · Public domain
+- **José Díaz** — `José_Díaz.jpg` · Unknown author · Public domain
+- **Josep Borrell** — `Josep_Borrell_(49468484246).jpg` · Unión Europea en Perú from Lima, Perú · CC BY 2.0
+- **Juan Bautista Topete** — `JuanBatistaTopeteYCarballoPorRafaelMonleón.jpg` · Rafael Monleón · Public domain
+- **Juan de Villanueva** — `Francisco_de_Goya_-_Retrato_de_Juan_de_Villanueva_-_Google_Art_Project.jpg` · Francisco Goya · Public domain
+- **Juan Díaz Porlier** — `1853,_Los_mártires_de_la_libertad_española,_vol_II,_Juan_Díaz_Porlier_(cropped).jpg` · Lit. de J. Donon · Public domain
+- **Juan Luis Vives** — `LuisVives.jpg` · Unknown artistUnknown artist · Public domain
+- **Konrad Adenauer** — `Adenauer_Bouserath2_(cropped).jpg` · Peter Bouserath · CC BY-SA 3.0 de
+- **Leandro de Sevilla** — `San_Leandro.jpg` · Bartolomé Esteban Murillo · Public domain
+- **Leandro Fernández de Moratín** — `Francisco_de_Goya_-_Retrato_de_Leandro_Fernández_Moratín_-_Google_Art_Project.jpg` · Francisco Goya · Public domain
+- **Leopoldo Alas «Clarín»** — `LeopoldoAlasClarin.jpg` · autor no indicado · Public domain
+- **Luis de Lacy** — `Luis de Lacy.jpg` · Unknown authorUnknown author · Public domain
+- **Manuel Ruiz Zorrilla** — `Ruiz_Zorrilla,_de_Laurent_(cropped).jpg` · Jean Laurent · Public domain
+- **Mariano José de Larra** — `Mariano_José_de_Larra,_por_José_Gutierrez_de_la_Vega.jpg` · José Gutiérrez de la Vega · Public domain
+- **Pedro de Valdivia** — `Pedro_de_Valdivia.jpg` · Federico de Madrazo y Kuntz · Public domain
+- **Pedro IV el Ceremonioso** — `Jaume_Mateu_-_Peter_IV_the_Ceremonious_-_Google_Art_Project.jpg` · Jaume Mateu (Before 1402 - After 1452)   Born in Documented in Valencia. Details on Google Art Project · Public domain
+- **Salustiano Olózaga** — `Salustiano_de_Olózaga_Armandoz_1872_Antonio_Gisbert_Pérez.jpg` · Antonio Gisbert · Public domain
+- **Samuel ibn Nagrela** — `שמואל הנגיד.jpg` · ערוך101 · Public domain
+- **San Juan de la Cruz** — `Johncross5.jpg` · Anonymous artist 17C · Public domain
+- **Santiago Ramón y Cajal** — `Santiago-Ramon-y-Cajal-(cropped).jpg` · Original:  Kaulak · CC BY 4.0
+- **Segismundo Moret** — `Segismundo_Moret,_de_Kaulak_(cropped).jpg` · Kaulak · Public domain
+- **Sertorio** — `Léon_Pallière_-_Sertório_e_sua_corça,_1849.jpg` · Juan León Pallière · Public domain
+- **Teodosio I el Grande** — `Bust_of_Theodosius_I.jpg` · www.livius.org · CC BY-SA 4.0
+- **Xabier Arzalluz** — `Xabier_arzalluz.jpg` · Jkarteaga · CC BY-SA 3.0
+- **Yusuf ibn Tasufin** — `Yusuf_Ben_Tasfin_dinar_22562.jpg` · Numismática Pliego · CC BY-SA 3.0
