@@ -1179,7 +1179,7 @@ dialog#pk::backdrop{background:#0e0b08}
 <dialog id="vw" aria-label="Visor de imagen"><div class="vwin"><div class="vtop"><div class="vtitle" id="vt"></div><div class="vtools"><span id="vcount"></span><button id="vprev" aria-label="Imagen anterior" hidden>‹</button><button id="vnext" aria-label="Imagen siguiente" hidden>›</button><button id="vzo" aria-label="Alejar">−</button><button id="vz1" aria-label="Tamaño real">100 %</button><button id="vzi" aria-label="Acercar">+</button><button id="vzf" aria-label="Ajustar a la pantalla">Ajustar</button><button id="vcl" aria-label="Cerrar">✕</button></div></div><div class="vstage" id="vs"><img id="vi" alt="" draggable="false"></div><div><div class="vcap" id="vc"></div><div class="vhint">Rueda o pellizco para el zoom · arrastra para moverte · doble clic para acercar · ←/→ para cambiar de imagen</div></div></div></dialog>
 <dialog id="sh" aria-label="Compartir"><div class="shb"><button class="btn small" id="shx" type="button" aria-label="Cerrar">✕</button><h2>Comparte la web</h2><p>Apunta con la cámara del móvil al código.</p><div class="qr" id="shq"></div><div class="url" id="shu"></div><div class="row"><button class="btn primary" id="shc" type="button">Copiar enlace</button><button class="btn" id="shn" type="button">Compartir…</button><button class="btn" id="shp" type="button">Cartel para el aula</button></div></div></dialog>
 <dialog id="gs" aria-label="Buscar"><div class="sdw"><input id="gsq" type="search" placeholder="Buscar textos, fuentes, personajes, hitos…" aria-label="Buscar" autocomplete="off"><div id="gsl" role="listbox"></div><div class="sdh">↑↓ moverse · Enter abrir · Esc cerrar</div></div></dialog>
-<dialog id="gm" aria-label="Juego"><div class="dwrap fcw"><button class="dx" id="gmx" aria-label="Cerrar">✕</button><div class="fchead"><span id="gmp"></span><div class="fcprog"><i id="gmbar"></i></div></div><div id="gmb"></div></div></dialog>
+<dialog id="gm" aria-label="Juego"><div class="dwrap fcw gmw"><button class="dx" id="gmx" aria-label="Cerrar">✕</button><div class="fchead"><span id="gmp"></span><div class="fcprog"><i id="gmbar"></i></div></div><div id="gmb"></div><div id="gmfoot" class="gfoot"></div></div></dialog>
 <dialog id="pk" aria-label="Sobre de cromos"><button class="pkx" id="pkx" type="button" aria-label="Cerrar">✕</button><div class="pkw"><div id="pkb"></div></div></dialog>
 <dialog id="fc" aria-label="Repaso de tarjetas"><div class="dwrap fcw"><button class="dx" id="fcx" aria-label="Cerrar">✕</button><div class="fchead"><span id="fcp"></span><div class="fcprog"><i id="fcbar"></i></div></div><div id="fcb"></div></div></dialog>
 
@@ -1905,21 +1905,22 @@ function gmDraw(keep){
   clearTimeout(GM.t);
   if(!keep){GM.answered=false;GM.qh=0}
   gmHead();$("#gmbar").style.width=(GM.i/GM.qs.length*100)+"%";
-  let h=`<div class="fcard gcard"><div class="ftag">${esc(q.tag)}</div><p class="gp">${esc(q.prompt)}</p>`;
+  let h=`<div class="fcard gcard"><div class="ftag">${esc(q.tag)}</div><p class="gp">${esc(q.prompt)}</p>`,ft="";
   if(q.type==="mc"){
     h+=q.media()+(q.extra.length?`<div class="ghints">${q.extra.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`:"")+`</div>`;
     h+=`<div class="gopts" role="group" aria-label="Respuestas">${q.opts.map((o,i)=>`<button type="button" data-o="${i}"><b>${optLetter(i)}</b><span>${esc(o.t)}</span></button>`).join("")}</div>`;
-    if(q.hints.length&&!GM.answered)h+=`<div class="row" style="margin-top:10px"><button class="btn small" id="gmh">Pista (−3 puntos)</button><span class="note">${GM.qh||0} usadas · ${q.hints.length} disponibles</span></div>`
+    ft=`<div class="gtx"><span class="gidle">Elige una respuesta · teclas 1–4 o A–D</span></div><div class="gbt">${q.hints.length?`<span class="note">${GM.qh||0} usadas</span><button class="btn small" id="gmh" type="button">Pista (−3)</button>`:""}</div>`
   }else{
-    h+=`<ol class="ordl" id="ordl">${q.items.map((e,i)=>`<li data-i="${i}" draggable="true"><span>${esc(e.t)}</span><button type="button" data-mv="-1" aria-label="Subir">↑</button><button type="button" data-mv="1" aria-label="Bajar">↓</button></li>`).join("")}</ol></div><div class="row" style="margin-top:10px"><button class="btn primary" id="ordok">Comprobar</button></div>`}
-  h+=`<div id="gmfb" aria-live="polite"></div>`;
+    h+=`<ol class="ordl" id="ordl">${q.items.map((e,i)=>`<li data-i="${i}" draggable="true"><span>${esc(e.t)}</span><button type="button" data-mv="-1" aria-label="Subir">↑</button><button type="button" data-mv="1" aria-label="Bajar">↓</button></li>`).join("")}</ol></div>`;
+    ft=`<div class="gtx"><span class="gidle">Arrastra los hitos o usa las flechas</span></div><div class="gbt"><button class="btn primary" id="ordok" type="button">Comprobar</button></div>`}
+  const fe=$("#gmfoot");fe.className="gfoot";fe.innerHTML=ft;
   box.innerHTML=h;wireGm(q);
   if(!keep){box.classList.remove("out","in");void box.offsetWidth;box.classList.add("in")}}
 function gmPts(q){return Math.max(1,q.pts-3*(GM.qh||0))}
 function wireGm(q){
   const box=$("#gmb");
   if(q.type==="mc"){
-    $$("[data-o]",box).forEach(b=>b.onclick=()=>{if(GM.answered)return;GM.answered=true;const i=+b.dataset.o,ok=!!q.opts[i].ok;const hr=$("#gmh");if(hr)hr.closest(".row").remove();
+    $$("[data-o]",box).forEach(b=>b.onclick=()=>{if(GM.answered)return;GM.answered=true;const i=+b.dataset.o,ok=!!q.opts[i].ok;
       $$("[data-o]",box).forEach((x,k)=>{x.classList.toggle("good",!!q.opts[k].ok);if(k===i&&!ok)x.classList.add("bad");if(k===i)x.classList.add(ok?"pop":"shake");x.disabled=true});
       const p=ok?gmPts(q):0;GM.pts+=p;GM.res.push(ok);gmFb(q,ok,p)});
     const hb=$("#gmh");if(hb)hb.onclick=()=>{const f=q.hints.shift();if(!f)return;f();GM.qh=(GM.qh||0)+1;gmDraw(true)}
@@ -1935,13 +1936,14 @@ function gmFb(q,ok,p,extra){
   try{statRec(q,ok)}catch(e){}
   GM.streak=ok?(GM.streak||0)+1:0;gmHead();
   const last=GM.i>=GM.qs.length-1,auto=gmAutoOn()&&ok;
-  $("#gmfb").innerHTML=`<div class="${ok?"info":"warn"} gfb" style="margin-top:12px"><b>${ok?"¡Correcto!":(q.type==="ord"?"Casi.":"No era esa.")} ${p?`+${p} puntos`:"0 puntos"}.</b> ${extra?esc(extra)+" ":""}${q.why||""}</div><div class="row" style="margin-top:8px">${q.open?`<button class="btn small" id="gmopen">Abrir la ficha</button>`:""}<button class="btn small gauto" id="gmauto" type="button" aria-pressed="${gmAutoOn()}" title="Pasar sola a la siguiente al acertar">Avance automático: ${gmAutoOn()?"sí":"no"}</button><button class="btn primary${auto?" counting":""}" id="gmnext" style="margin-left:auto">${last?"Ver resultado":"Siguiente"}</button></div>`;
+  const ft=$("#gmfoot");ft.className="gfoot "+(ok?"ok":"ko");
+  ft.innerHTML=`<span class="gic" aria-hidden="true">${ok?"✓":"✗"}</span><div class="gtx"><b>${ok?"¡Correcto!":(q.type==="ord"?"Casi.":"No era esa.")} <em>${p?`+${p}`:"0"} pts</em></b><span class="gwhy">${extra?esc(extra)+" ":""}${q.why||""}</span></div><div class="gbt">${q.open?`<button class="btn small" id="gmopen" type="button">Ficha</button>`:""}<button class="btn small gauto" id="gmauto" type="button" aria-pressed="${gmAutoOn()}" title="Pasar sola a la siguiente al acertar">Auto: ${gmAutoOn()?"sí":"no"}</button><button class="btn primary gnext${auto?" counting":""}" id="gmnext" type="button">${last?"Ver resultado":"Siguiente"} →</button></div>`;
   const nb=$("#gmnext"),box=$("#gmb");
   const go=()=>{clearTimeout(GM.t);if(GM.leaving)return;GM.leaving=true;box.classList.add("out");setTimeout(()=>{GM.leaving=false;GM.i++;gmDraw()},gmQuick()?0:170)};
   nb.focus({preventScroll:true});nb.onclick=go;
   if(auto){const ms=1300+Math.min(2400,String(q.why||"").replace(/<[^>]+>/g,"").length*14);nb.style.setProperty("--ms",ms+"ms");GM.t=setTimeout(go,ms);
-    $("#gmfb").addEventListener("pointerdown",e=>{if(e.target.closest("#gmnext"))return;clearTimeout(GM.t);nb.classList.remove("counting")},{once:true})}
-  const ab=$("#gmauto");ab.onclick=()=>{const v=!gmAutoOn();try{localStorage.setItem("hde2_autonext",v?"1":"0")}catch(e){}ab.textContent="Avance automático: "+(v?"sí":"no");ab.setAttribute("aria-pressed",v);if(!v){clearTimeout(GM.t);nb.classList.remove("counting")}};
+    $("#gmfoot .gwhy").addEventListener("pointerdown",e=>{clearTimeout(GM.t);nb.classList.remove("counting")},{once:true})}
+  const ab=$("#gmauto");ab.onclick=()=>{const v=!gmAutoOn();try{localStorage.setItem("hde2_autonext",v?"1":"0")}catch(e){}ab.textContent="Auto: "+(v?"sí":"no");ab.setAttribute("aria-pressed",v);if(!v){clearTimeout(GM.t);nb.classList.remove("counting")}};
   const ob=$("#gmopen");if(ob)ob.onclick=()=>{clearTimeout(GM.t);$("#gm").close();openDoc(q.open)}}
 function gmEnd(){
   const g=G(),m=GM.mode,pts=GM.pts,ts=Date.now();
@@ -2566,7 +2568,6 @@ function readCode(c){try{c=String(c||"").trim();if(!c.startsWith("HE1-"))return 
 
 function initV7(){
   $("#gmx").onclick=()=>$("#gm").close();
-  $("#gm").addEventListener("keydown",e=>{if(!GM||GM.answered)return;const q=GM.qs[GM.i];if(q&&q.type==="mc"&&/^[1-4]$/.test(e.key)){const b=$$("[data-o]",$("#gmb"))[+e.key-1];if(b)b.click()}});
   $("#gm").addEventListener("click",e=>{if(e.target===$("#gm"))$("#gm").close()});
   $("#dlg").addEventListener("close",stopSpeak);
   $("#xcodeb").onclick=()=>{const o=readCode($("#xcode").value);if(!o){toast("Ese código no es válido.");return}$("#xseed").value=o.seed;XSEL=new Set(o.temas);XLAST=null;$$(".std").forEach(b=>b.classList.toggle("on",b.dataset.std===o.std));genAndShow(o)};

@@ -773,3 +773,40 @@ html.legible .cback em b,html.legible .cro .tx h4{font-style:italic}
 @keyframes gcount{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .gauto{opacity:.85}
 @media(prefers-reduced-motion:reduce){#gmb.in,#gmb.out,.gopts button.pop,.gopts button.shake,.gfb,.gstreak{animation:none}#gmnext.counting:after{animation:none;display:none}}
+
+/* juegos v2: sin desplazamiento, pie fijo con la respuesta y el botón siempre en el mismo sitio */
+dialog#gm{max-width:min(1000px,96vw)}
+#gm .dwrap.gmw{display:flex;flex-direction:column;overflow:hidden;padding:0;height:min(90vh,800px);min-height:0}
+#gm .fchead{flex:none;margin:0;padding:18px 70px 12px 26px;font-size:.9rem}
+#gm #gmb{flex:1 1 auto;min-height:0;overflow:auto;padding:2px 26px 16px;display:flex;flex-direction:column;gap:12px}
+#gm .gcard{min-height:0;margin:0;padding:18px 22px}
+#gm .gcard .fig img,#gm .gcard img{max-height:30vh;width:auto;max-width:100%;object-fit:contain}
+#gm .gopts{grid-template-columns:1fr 1fr;gap:12px;margin:0}
+#gm .gopts button{min-height:68px;align-items:center;font-size:1.05rem;padding:12px 18px;transition:transform .12s,border-color .12s,box-shadow .12s}
+#gm .gopts button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+#gm .gopts button b{font-size:1.1rem;opacity:.55;flex:none}
+#gm .ordl{margin:0}
+.gfoot{flex:none;display:flex;align-items:center;gap:14px;padding:12px 22px;min-height:84px;border-top:1px solid var(--line);background:var(--surface2);transition:background .2s}
+.gfoot.ok{background:color-mix(in srgb,#2f8a52 17%,var(--surface))}
+.gfoot.ko{background:color-mix(in srgb,#b24a33 15%,var(--surface))}
+.gfoot .gic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.2rem;color:#fff;animation:gpop .4s cubic-bezier(.3,1.6,.5,1)}
+.gfoot.ok .gic{background:#2f8a52}.gfoot.ko .gic{background:#b24a33}
+.gfoot .gtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:.92rem}
+.gfoot .gtx b{font-size:1.02rem}.gfoot .gtx em{font-style:normal;opacity:.75;font-weight:600}
+.gfoot .gwhy{max-height:3.9em;overflow:auto;line-height:1.3}
+.gfoot .gidle{color:var(--muted)}
+.gfoot .gbt{flex:none;display:flex;align-items:center;gap:8px}
+.gfoot .gnext{min-width:150px;font-size:1rem;padding:12px 18px}
+#gmnext.counting:after{height:5px}
+@media(max-width:700px){
+  dialog#gm{max-width:100vw;width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
+  #gm .dwrap.gmw{height:100dvh}
+  #gm .fchead{padding:14px 56px 8px 16px}#gm #gmb{padding:2px 14px 12px}
+  #gm .gopts{grid-template-columns:1fr;gap:9px}#gm .gopts button{min-height:56px;font-size:1rem;padding:10px 14px}
+  .gfoot{flex-wrap:wrap;padding:10px 14px;gap:8px;min-height:96px}.gfoot .gtx{flex:1 1 100%;order:1}.gfoot .gic{display:none}.gfoot .gbt{order:2;width:100%;justify-content:flex-end}.gfoot .gnext{flex:1}
+}
+@media(max-height:620px){#gm .dwrap.gmw{height:96vh}#gm .gcard{padding:12px 16px}}
+#gm .gcard{flex:0 0 auto}
+#gm .gopts{flex:1 1 auto;grid-auto-rows:minmax(64px,1fr);max-height:280px}
+#gm .fcard.gcard{flex:0 0 auto;min-height:0;justify-content:flex-start}
+#gm .dwrap.gmw{max-height:none}
