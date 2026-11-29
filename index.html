@@ -1986,8 +1986,8 @@ function renderJuegos(){
 
 /* ---------- v12: Álbum de la Historia (cromos de personajes y sobres) ---------- */
 const AL_XP=30;
-/* sobres de 3 cromos; con 5 o más sobres se pueden abrir 5 de golpe (15 cromos, mejores probabilidades); las repetidas dan polvo, que se canjea por un cromo que falta */
-const PK_N=3,PK_LOTE=5,PK_MIN=3,DUST={1:5,2:20,3:60},COST={1:30,2:100,3:300};
+/* sobres de 3 cromos; con 5 o más sobres se pueden abrir 5 de golpe: siguen siendo 3 cromos, pero con las probabilidades muy mejoradas; las repetidas dan polvo, que se canjea por un cromo que falta */
+const PK_N=3,PK_LOTE=5,PK_MIN=2,DUST={1:5,2:20,3:60},COST={1:30,2:100,3:300};
 function AL(){const g=G();const a=g.album&&typeof g.album==="object"?g.album:(g.album={});if(!a.own||typeof a.own!=="object")a.own={};a.opened=a.opened||0;a.bonus=a.bonus==null?1:a.bonus;a.xp=a.xp||0;a.dust=a.dust||0;a.day=a.day||"";return a}
 const alCount=()=>{try{return Object.keys(AL().own).length}catch(e){return 0}};
 let ALC=null,ALO=null;
@@ -2003,13 +2003,14 @@ function cromo(p,o={}){
   const art=p.img?`<span class="cv"><img src="${p.img}" alt="" loading="lazy" data-ini="${p.t==="h"?esc(String(Math.abs(Math.floor(p.nac)))):esc(ini(p.nombre))}"></span>`:`<span class="cv fb"><i class="ibm"></i><b>${p.t==="h"?esc(String(Math.abs(Math.floor(p.nac)))):esc(ini(p.nombre))}</b></span>`;
   return `<${T} class="cro r${r}${p.t==="h"?" hc":""}"${at} style="--cc:${cc}">${art}<span class="fr" aria-hidden="true"></span><span class="cn">Nº ${n}</span><span class="cr" aria-label="${["","común","rara","legendaria"][r]}">${"★".repeat(r)}</span><span class="tx"><h4>${esc(clean(p.nombre))}</h4><span class="yr">${esc(life(p))}</span><span class="cg">${esc(p.cargo)}</span><span class="nt">${esc(p.nota||"")}</span></span><span class="ft"><span>${esc(cn)}</span><span>Tema ${p.tema}</span></span><span class="sh" aria-hidden="true"></span></${T}>`}
 
-/* sacar sobres: 3 cromos por sobre; en un lote de 5 sobres (15 cromos) suben las probabilidades y salen al menos 3 raras o mejores.
+/* sacar sobres: siempre 3 cromos. Abrir un lote de 5 sobres de golpe gasta los 5 y da también 3 cromos, pero con las probabilidades mejoradas
+   (40 % legendaria, 45 % rara, 15 % común) y garantizando al menos 1 legendaria y 2 raras o mejores.
    Se guarda al instante (no se puede repetir la tirada recargando) */
 function alOpen(np){
-  np=np||1;const lote=np>=PK_LOTE,N=PK_N*np,a=AL(),out=[];
-  const pl=lote?.15:.10,pr=lote?.55:.38;
+  np=np||1;const lote=np>=PK_LOTE,N=PK_N,a=AL(),out=[];
+  const pl=lote?.40:.10,pr=lote?.85:.38;
   let wants=[];for(let k=0;k<N;k++){const roll=Math.random();wants.push(roll<pl?3:(roll<pr?2:1))}
-  if(lote){let hi=wants.filter(w=>w>1).length;for(let k=0;k<N&&hi<PK_MIN;k++)if(wants[k]===1){wants[k]=2;hi++}
+  if(lote){if(!wants.includes(3))wants[wants.indexOf(Math.min(...wants))]=3;let hi=wants.filter(w=>w>1).length;for(let k=0;k<N&&hi<PK_MIN;k++)if(wants[k]===1){wants[k]=2;hi++}
     wants.sort((x,y)=>x-y)}
   const ok=p=>!out.some(o=>o.p.id===p.id);
   wants.forEach(want=>{
@@ -2018,7 +2019,7 @@ function alOpen(np){
     const from=(un.length&&Math.random()<.85)?un:cand;
     out.push({p:from[Math.floor(Math.random()*from.length)]})});
   out.forEach(o=>{if(a.own[o.p.id]){o.isNew=false;o.dust=DUST[alRar(o.p)];a.dust+=o.dust}else{o.isNew=true;o.dust=0;a.own[o.p.id]=Date.now()}});
-  a.opened+=np;saveST();
+  out.lote=lote;a.opened+=np;saveST();
   if(window.PULSO){PULSO.add("pk",np);const nw=out.filter(o=>o.isNew),lg=nw.filter(o=>alRar(o.p)===3).length;if(nw.length)PULSO.add("nw",nw.length);if(lg)PULSO.add("lg",lg)}
   return out}
 
@@ -2038,7 +2039,7 @@ function pkShow(np){if(!$("#pk").open)$("#pk").showModal();pkSealed();if(np>1&&a
 function pkSealed(){
   pkPanelClose();const n=alPacks(),a=AL();
   $("#pkb").innerHTML=n>0
-   ?`<div class="pkh"><span>Sobre nº ${a.opened+1}</span><small>${n} ${n===1?"sobre":"sobres"} por abrir</small></div><button class="sobre" id="pkgo" type="button" aria-label="Abrir el sobre"><span class="sb"><span class="flap"></span><span class="sl"><i class="rose"></i><i class="ibm"></i><i class="co a"></i><i class="co b"></i><i class="co c"></i><i class="co d"></i><small class="ctp">Colección · PAU</small><em><b>Historia</b><span>de España</span></em><u></u></span></span></button><p class="pkn">Toca el sobre para abrirlo (${PK_N} cromos).</p>${n>=PK_LOTE?`<div class="row pkact" style="margin-top:14px"><button class="btn gift" id="pk5" type="button">Abrir ${PK_LOTE} de golpe (${PK_N*PK_LOTE} cromos)</button></div><p class="pkn" style="margin-top:8px">Más probabilidades de raras y legendarias, y al menos ${PK_MIN} raras o mejores.</p>`:""}`
+   ?`<div class="pkh"><span>Sobre nº ${a.opened+1}</span><small>${n} ${n===1?"sobre":"sobres"} por abrir</small></div><button class="sobre" id="pkgo" type="button" aria-label="Abrir el sobre"><span class="sb"><span class="flap"></span><span class="sl"><i class="rose"></i><i class="ibm"></i><i class="co a"></i><i class="co b"></i><i class="co c"></i><i class="co d"></i><small class="ctp">Colección · PAU</small><em><b>Historia</b><span>de España</span></em><u></u></span></span></button><p class="pkn">Toca el sobre para abrirlo (${PK_N} cromos).</p>${n>=PK_LOTE?`<div class="row pkact" style="margin-top:14px"><button class="btn gift" id="pk5" type="button">Abrir ${PK_LOTE} de golpe (${PK_N} cromos mejorados)</button></div><p class="pkn" style="margin-top:8px">Gastas ${PK_LOTE} sobres y salen ${PK_N} cromos, con muchas más probabilidades de raras y legendarias: al menos 1 legendaria y ${PK_MIN} raras o mejores.</p>`:""}`
    :`<div class="pkh"><span>No te quedan sobres</span><small>${alCount()} de ${CARDS.length} cromos</small></div><p class="pkn">Ganas un sobre por cada ${AL_XP} puntos de experiencia: lee textos, repasa tarjetas, juega o haz un comentario. Y cada día hay un sobre de regalo.</p><div class="row pkact" style="margin-top:20px"><button class="btn primary" id="pkclose" type="button">Volver al álbum</button></div>`;
   const g=$("#pkgo");if(g){g.onclick=()=>pkTear(1);g.focus({preventScroll:true})}const g5=$("#pk5");if(g5)g5.onclick=()=>pkTear(PK_LOTE)
   const c=$("#pkclose");if(c)c.onclick=()=>$("#pk").close()}
@@ -2049,7 +2050,7 @@ function pkTear(np){
   setTimeout(()=>pkDeal(res),quick?60:980)}
 function pkDeal(res){
   PK={res,n:0,sel:-1};pkPanelClose();
-  $("#pkb").innerHTML=`<div class="pkstage" id="pkst"><div class="pkrow${res.length>PK_N?" lote":""}">${res.map((r,i)=>`<div class="pkc g${alRar(r.p)}" style="--i:${i}"><div class="fl" data-i="${i}" role="button" tabindex="0" aria-label="Voltear el cromo ${i+1}"><div class="in"><div class="face back"><div class="cback"><i class="rose"></i><i class="ibm"></i><i class="co a"></i><i class="co b"></i><i class="co c"></i><i class="co d"></i><small class="ctp">Colección · PAU</small><em><b>Historia</b><span>de España</span></em><u></u></div></div><div class="face front">${cromo(r.p,{owned:1,tag:"div"})}<span class="up"></span><span class="holo"></span></div></div>${r.isNew?`<span class="nw">¡Nuevo!</span>`:`<span class="nw rp">Repetido · +${r.dust} polvo</span>`}</div><span class="gl" aria-hidden="true"></span></div>`).join("")}</div><aside class="pkpanel" id="pkpanel" aria-label="Información del cromo" hidden></aside></div><div id="pkfb" aria-live="polite">Toca cada cromo para darle la vuelta.</div><div class="row pkact"><button class="btn" id="pkall" type="button">Voltear todos</button></div>`;
+  $("#pkb").innerHTML=`<div class="pkstage" id="pkst"><div class="pkrow${res.lote?" boost":""}">${res.map((r,i)=>`<div class="pkc g${alRar(r.p)}" style="--i:${i}"><div class="fl" data-i="${i}" role="button" tabindex="0" aria-label="Voltear el cromo ${i+1}"><div class="in"><div class="face back"><div class="cback"><i class="rose"></i><i class="ibm"></i><i class="co a"></i><i class="co b"></i><i class="co c"></i><i class="co d"></i><small class="ctp">Colección · PAU</small><em><b>Historia</b><span>de España</span></em><u></u></div></div><div class="face front">${cromo(r.p,{owned:1,tag:"div"})}<span class="up"></span><span class="holo"></span></div></div>${r.isNew?`<span class="nw">¡Nuevo!</span>`:`<span class="nw rp">Repetido · +${r.dust} polvo</span>`}</div><span class="gl" aria-hidden="true"></span></div>`).join("")}</div><aside class="pkpanel" id="pkpanel" aria-label="Información del cromo" hidden></aside></div><div id="pkfb" aria-live="polite">Toca cada cromo para darle la vuelta.</div><div class="row pkact"><button class="btn" id="pkall" type="button">Voltear todos</button></div>`;
   const flip=el=>{if(el.classList.contains("on"))return;el.classList.add("on");PK.n++;const r=PK.res[+el.dataset.i],rr=alRar(r.p),pc=el.parentElement;
     el.setAttribute("aria-label","Ver información de "+clean(r.p.nombre));
     setTimeout(()=>pc.classList.add("lit"),[0,900,1200,1800][rr]);
@@ -2057,7 +2058,7 @@ function pkDeal(res){
     if(PK.n>=PK.res.length)setTimeout(pkDone,650)};
   const act=el=>{if(!el.classList.contains("on"))flip(el);else pkPanelOpen(+el.dataset.i)};
   $$(".fl",$("#pkb")).forEach(el=>{el.onclick=()=>act(el);el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act(el)}}});
-  $("#pkall").onclick=()=>{$$(".fl",$("#pkb")).forEach((el,i)=>setTimeout(()=>flip(el),i*(PK.res.length>PK_N?150:260)))};
+  $("#pkall").onclick=()=>{$$(".fl",$("#pkb")).forEach((el,i)=>setTimeout(()=>flip(el),i*260))};
   const f=$(".fl",$("#pkb"));if(f)f.focus({preventScroll:true})}
 function pkPanelClose(){const pn=$("#pkpanel");if(pn)pn.hidden=true;const st=$("#pkst");if(st)st.classList.remove("has-panel");$("#pk").classList.remove("pnl");$$("#pkb .pkc.sel").forEach(c=>c.classList.remove("sel"));if(PK)PK.sel=-1}
 function pkPanelOpen(i){
@@ -2094,7 +2095,7 @@ function renderAlbum(){
    <label>Categoría<select id="alc"><option value="">Todas</option>${Object.entries(ACATS).map(([c,v])=>`<option value="${c}">${esc(v[0])}</option>`).join("")}</select></label>
    <span class="note">${L.length} cromos a la vista</span></div>
   ${groups.map(g=>`<div class="alt"><span class="n">${g.t.n}</span><h2>${esc(g.t.nombre)}</h2><span class="k${g.got===g.all?" full":""}">${g.got} / ${g.all}${g.got===g.all?" · completo":""}</span></div><div class="algrid">${g.sh.map(p=>cromo(p,{owned:!!own[p.id]})).join("")}</div>`).join("")||`<p class="muted" style="margin-top:24px">Ningún cromo con esos filtros.</p>`}
-  <p class="alleg"><b>Sobres y polvo.</b> Cada sobre trae ${PK_N} cromos. Con ${PK_LOTE} sobres o más puedes abrir ${PK_LOTE} de golpe: ${PK_N*PK_LOTE} cromos, con más probabilidades de raras y legendarias y al menos ${PK_MIN} raras o mejores. Un cromo repetido se convierte en polvo (${DUST[1]} si es común, ${DUST[2]} si es rara, ${DUST[3]} si es legendaria). Con polvo puedes canjear cualquier cromo que te falte: pulsa su casilla en gris (${COST[1]} común, ${COST[2]} rara, ${COST[3]} legendaria).</p>
+  <p class="alleg"><b>Sobres y polvo.</b> Cada sobre trae ${PK_N} cromos. Con ${PK_LOTE} sobres o más puedes abrirlos de golpe: se gastan los ${PK_LOTE} y salen también ${PK_N} cromos, pero con muchas más probabilidades de raras y legendarias (al menos 1 legendaria y ${PK_MIN} raras o mejores). Un cromo repetido se convierte en polvo (${DUST[1]} si es común, ${DUST[2]} si es rara, ${DUST[3]} si es legendaria). Con polvo puedes canjear cualquier cromo que te falte: pulsa su casilla en gris (${COST[1]} común, ${COST[2]} rara, ${COST[3]} legendaria).</p>
   <p class="alleg"><b>Cómo se reparten las rarezas.</b> ★★★ legendaria: personaje que protagoniza varios epígrafes del temario. ★★ rara: pertenece a una categoría poco numerosa (cultura, pensamiento, religiosos, exploradores, movimiento obrero o extranjeros). ★ común: el resto. Los cromos siguen el orden cronológico de nacimiento.</p>`;
   $("#ale").value=ALF.e;$("#alr").value=ALF.r;$("#alc").value=ALF.c;
   ["ale","alr","alc"].forEach(i=>$("#"+i).onchange=()=>{ALF.e=$("#ale").value;ALF.r=$("#alr").value;ALF.c=$("#alc").value;renderAlbum()});
