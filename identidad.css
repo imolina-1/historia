@@ -810,3 +810,32 @@ dialog#gm{max-width:min(1000px,96vw)}
 #gm .gopts{flex:1 1 auto;grid-auto-rows:minmax(64px,1fr);max-height:280px}
 #gm .fcard.gcard{flex:0 0 auto;min-height:0;justify-content:flex-start}
 #gm .dwrap.gmw{max-height:none}
+
+/* la burbuja «Hoy en clase» no debe cortar el texto cuando ocupa dos líneas */
+a.pu-tick,.pu-tick{border-radius:22px;max-width:100%;box-sizing:border-box;padding:12px 18px}
+/* juegos: pie vacío al terminar y compactación para que todo quepa en el móvil */
+.gfoot:empty{display:none}
+@media(max-width:700px){
+  #gm .fchead{padding:10px 52px 6px 14px;font-size:.8rem}
+  #gm #gmb{padding:2px 12px 8px;gap:8px}
+  #gm .fcard.gcard{padding:12px 14px;gap:6px}
+  #gm .gp{font-size:.98rem;margin:0}
+  #gm .gcard .ftag{font-size:.64rem}
+  #gm .gcard blockquote,#gm .gcard .q,#gm .gcard p:not(.gp){font-size:clamp(.86rem,2vh,.98rem);line-height:1.35}
+  #gm .gcard blockquote{padding:8px 12px;margin:2px 0}
+  #gm .gopts{gap:7px;grid-auto-rows:minmax(44px,auto);max-height:none;flex:0 0 auto}
+  #gm .gopts button{min-height:44px;padding:8px 12px;font-size:clamp(.88rem,2vh,.98rem);line-height:1.25}
+  .gfoot{min-height:104px;padding:8px 12px;gap:6px;align-content:center}
+  .gfoot .gtx{font-size:.84rem}.gfoot .gtx b{font-size:.94rem}
+  .gfoot .gwhy{max-height:2.7em}
+  .gfoot .gbt .btn{padding:9px 12px}
+  .gfoot .gnext{min-width:0;padding:11px 14px}
+  .gfoot .gidle{font-size:.82rem}
+}
+@media(max-width:700px) and (max-height:700px){
+  #gm .fcard.gcard{padding:9px 12px}#gm .gopts button{min-height:40px;padding:6px 12px}.gfoot{min-height:92px}
+}
+@media(max-width:700px){.gfoot{min-height:118px}}
+@media(max-width:700px) and (max-height:700px){.gfoot{min-height:112px}}
+.pu-tick>span:nth-child(2){flex:1 1 220px;min-width:0}
+.pu-tick .go{flex:0 0 auto}

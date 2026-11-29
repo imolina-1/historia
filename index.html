@@ -1901,7 +1901,7 @@ function gmWire(){if(GMW)return;GMW=true;const dl=$("#gm");
 function gmHead(){const q=GM.qs[GM.i];$("#gmp").innerHTML=`${esc(GM.title)} · ${Math.min(GM.i+1,GM.qs.length)} / ${GM.qs.length}${GM.streak>=2?` <span class="gstreak" aria-label="racha de ${GM.streak} aciertos">🔥 ×${GM.streak}</span>`:""}`}
 function gmDraw(keep){
   const box=$("#gmb"),q=GM.qs[GM.i];
-  if(!q)return gmEnd();
+  if(!q){box.classList.remove("out","in");return gmEnd()}
   clearTimeout(GM.t);
   if(!keep){GM.answered=false;GM.qh=0}
   gmHead();$("#gmbar").style.width=(GM.i/GM.qs.length*100)+"%";
@@ -1951,7 +1951,7 @@ function gmEnd(){
   else{g.log.unshift({ts,k:m.kind,pts,max:GM.max});g.log=g.log.slice(0,500)}
   saveST();checkBadges();
   const r=rank();
-  $("#gmbar").style.width="100%";
+  $("#gmbar").style.width="100%";const fe=$("#gmfoot");fe.className="gfoot";fe.innerHTML="";
   $("#gmb").innerHTML=`<div class="fend"><h2>${pts>=GM.max*.8?"Gran partida":(pts>=GM.max*.5?"Buena partida":"A seguir practicando")}</h2><div class="fres"><div><b>${pts}</b>de ${GM.max} puntos</div><div><b>${GM.res.filter(Boolean).length}</b>aciertos de ${GM.res.length}</div><div><b>${r.name}</b>${r.xp} XP</div></div>
    ${m.kind==="daily"||m.kind==="weekly"?`<p class="note">Mismas preguntas para toda la clase.</p>`:""}
    <div class="row" style="justify-content:center">${m.kind==="daily"||m.kind==="weekly"?"":`<button class="btn primary" id="gmagain">Otra partida</button>`}<button class="btn" id="gmdone">Cerrar</button></div></div>`;
