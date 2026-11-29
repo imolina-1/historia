@@ -13,10 +13,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pillow
-      - run: python tools/fetch_cand.py
+      - run: python tools/fetch_cand3.py
       - run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add img tools/cand.json
+          git add img tools/cand3.json
           git commit -m "Fotos descargadas (automático)" || exit 0
           git push
