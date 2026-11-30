@@ -896,11 +896,12 @@ dialog.rku::backdrop{background:rgba(20,14,8,.62);backdrop-filter:blur(2px)}
 .tpicks{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px}
 .tpick{display:flex;gap:8px;align-items:baseline;text-align:left;padding:9px 12px;border:1.5px solid var(--line);border-left:5px solid var(--bc);border-radius:var(--r);background:var(--surface);color:var(--muted);cursor:pointer;font:400 .86rem/1.25 var(--sans)}
 .tpick b{font:700 .78rem var(--sans);color:var(--bc);letter-spacing:.04em;flex:none}
-.tpick span{flex:1;min-width:0}
+.tpick span{flex:1;min-width:0;overflow-wrap:anywhere}
 .tpick:hover{border-color:var(--ink);border-left-color:var(--bc)}
 .tpick[aria-pressed=true]{border-color:var(--ink);border-left-color:var(--bc);background:color-mix(in srgb,var(--bc) 12%,var(--surface));color:var(--ink)}
 .tpick[aria-pressed=true]:after{content:"✓";font-weight:700;color:var(--bc);flex:none}
 .tpick:focus-visible,.plpre .chip:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
+@media(max-width:400px){.tpicks{grid-template-columns:1fr}}
 @media(max-width:520px){.tpicks{grid-template-columns:1fr 1fr}.tpick{padding:8px 9px;font-size:.8rem;flex-wrap:wrap;gap:2px 6px}}
 details.clave,.ta,textarea,#xcode,.sheetwrap{border-radius:var(--r)}
 #v-taller .sech{flex-wrap:wrap;gap:4px 14px}
@@ -1166,6 +1167,7 @@ dialog.pzi::backdrop{background:rgba(10,8,5,.6)}
   .pz-t{flex-basis:122px}
   .pz-arr{display:none}
   .fj-g{grid-template-columns:minmax(0,1fr);gap:16px}
+  .fj-r{grid-template-columns:1fr;gap:8px}.fj-b{flex-direction:row;align-items:center;gap:10px;min-height:46px;padding:8px 12px}.fj-b .fj-s{min-width:34px}.fj-b .fj-rn{flex:1}.fj-c{margin:0}.fj-b small{order:3}
   .fj-rate span{padding:0 14px}
   .alseg{gap:8px}.alseg .tabs{max-width:100%}.alseg button{padding:0 12px;font-size:.82rem;min-height:40px}.alseg button svg{display:none}
   .alseg .alds{margin-left:0;flex-basis:100%}
@@ -1179,3 +1181,80 @@ dialog.pzi::backdrop{background:rgba(10,8,5,.6)}
 .alsum .al2 .btn.gift .gdot:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,217,106,.8);animation:gring 2s ease-out infinite}
 @keyframes gring{from{transform:scale(1);opacity:.9}to{transform:scale(2.6);opacity:0}}
 dialog[open]~* .gdot:after,body:has(dialog[open]) .gdot:after{animation-play-state:paused}
+
+/* ===== cuenta atrás del examen: una línea pequeña, solo si hay fecha ===== */
+.excp{display:inline-flex;align-items:center;gap:8px;max-width:100%;margin:14px 0 0;padding:6px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--surface);color:var(--ink);font:600 .8rem var(--sans);cursor:pointer;box-shadow:2px 2px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.excp b{font:800 .95rem var(--serif);font-stretch:85%;white-space:nowrap}
+.excp span{color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.excp:hover{background:var(--hl);color:#1a1410;transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.excp:hover span{color:#1a1410}
+
+/* ===== cartas v5: bisel metálico, ventana hundida, placa de texto y reverso con medallón =====
+   Todo estático (sin animaciones ni mezclas continuas): el volumen sale de degradados y sombras. */
+.cro:not(.lock){--gd:#e6c06a;--bz:linear-gradient(145deg,#f3d490 0,#b98a3e 28%,#7a5220 50%,#d9ae5e 76%,#8a5e24 100%);--tint:#e6c06a;
+  background:var(--bz);border-radius:4.2%/3%;overflow:hidden;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.4),0 3px 0 -1px rgba(0,0,0,.5),0 14px 18px -10px rgba(15,8,0,.75)}
+.cro.r2:not(.lock){--gd:#d3deec;--tint:#c5d3e6;--bz:linear-gradient(145deg,#fff 0,#bac6d6 28%,#6f7d90 50%,#e2e9f2 76%,#8793a5 100%)}
+.cro.r3:not(.lock){--gd:#ffe58f;--tint:#ffd35a;--bz:linear-gradient(145deg,#fff7c9 0,#f2c94e 26%,#a87414 50%,#ffe47e 74%,#b8820f 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(0,0,0,.4),0 3px 0 -1px rgba(0,0,0,.5),0 14px 18px -10px rgba(15,8,0,.75),0 0 22px -4px rgba(255,200,80,.35)}
+/* placa inferior (el texto va sobre papel oscuro, no sobre la imagen) */
+.cro:not(.lock):before{content:"";position:absolute;left:3.6cqw;right:3.6cqw;top:74cqw;bottom:3.6cqw;z-index:1;border-radius:0 0 2.4cqw 2.4cqw;
+  background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--cc) 38%,transparent),transparent 72%),linear-gradient(180deg,#241a12 0,#120c08 100%);
+  box-shadow:inset 0 0 0 .45cqw rgba(0,0,0,.65),inset 0 .6cqw 0 rgba(255,255,255,.05)}
+.cro.r3:not(.lock):before{box-shadow:inset 0 0 0 .45cqw rgba(0,0,0,.65),inset 0 0 0 .9cqw rgba(255,214,110,.1),inset 0 .6cqw 0 rgba(255,255,255,.06)}
+/* remaches en las cuatro esquinas del bisel */
+.cro:not(.lock):after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;border-radius:inherit;opacity:1;mix-blend-mode:normal;animation:none;
+  background:radial-gradient(circle at 1.6cqw 1.6cqw,#fff8dc 0 .3cqw,rgba(60,35,5,.8) .36cqw .64cqw,transparent .72cqw),
+   radial-gradient(circle at calc(100% - 1.6cqw) 1.6cqw,#fff8dc 0 .3cqw,rgba(60,35,5,.8) .36cqw .64cqw,transparent .72cqw),
+   radial-gradient(circle at 1.6cqw calc(100% - 1.6cqw),#fff8dc 0 .3cqw,rgba(60,35,5,.8) .36cqw .64cqw,transparent .72cqw),
+   radial-gradient(circle at calc(100% - 1.6cqw) calc(100% - 1.6cqw),#fff8dc 0 .3cqw,rgba(60,35,5,.8) .36cqw .64cqw,transparent .72cqw)}
+.cro.r2:hover:after,.pkc:hover .cro.r2:after,.fl.on .cro.r2:after{opacity:1}
+/* ranura que separa bisel y contenido */
+.cro .fr,.cro.r2 .fr,.cro.r3 .fr{inset:3cqw;border:0;border-radius:3cqw;padding:0;background:none;-webkit-mask:none;mask:none;animation:none;
+  box-shadow:0 0 0 .5cqw rgba(35,20,5,.75),0 .55cqw 0 .55cqw rgba(255,255,255,.38)}
+.cro .fr:before,.cro .fr:after,.cro.r3 .fr:before,.cro.r3 .fr:after{content:none;display:none}
+/* ventana de la imagen */
+.cro:not(.lock) .cv{inset:3.6cqw 3.6cqw auto 3.6cqw;height:78cqw;z-index:2;border-radius:2.4cqw;background:radial-gradient(circle at 50% 34%,color-mix(in srgb,var(--cc) 62%,#f3e6c4),color-mix(in srgb,var(--cc) 72%,#0b0705) 78%)}
+.cro .cv img{filter:none;object-position:50% 16%}
+.cro .cv:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.2) 0,rgba(255,255,255,0) 30%),linear-gradient(to top,rgba(0,0,0,.4) 0,transparent 26%);box-shadow:inset 0 1.2cqw 3cqw rgba(0,0,0,.5),inset 0 -.6cqw 1.6cqw rgba(0,0,0,.35),inset 0 0 0 .4cqw rgba(0,0,0,.55)}
+.cro.r2 .cv:after{background:linear-gradient(125deg,rgba(255,255,255,.34) 0,rgba(255,255,255,0) 34%,rgba(210,225,255,.16) 52%,rgba(255,255,255,0) 66%),linear-gradient(to top,rgba(0,0,0,.4) 0,transparent 26%)}
+.cro.r3 .cv:after{background:linear-gradient(125deg,rgba(255,248,210,.42) 0,rgba(255,248,210,0) 34%,rgba(255,214,110,.2) 54%,rgba(255,214,110,0) 68%),linear-gradient(to top,rgba(0,0,0,.4) 0,transparent 26%)}
+.cro .cv.art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cro .cv.fb:before{background:var(--lac) 0 0/9cqw 9cqw;opacity:.16}
+.cro .cv.fb b{top:26%;font:800 34cqw/1 var(--serif);font-stretch:80%}
+.cro .cv.fb .ibm{top:10%;height:56%}
+/* número y rareza */
+.cro:not(.lock) .cn{z-index:5;left:6.2cqw;top:6.2cqw;padding:1.3cqw 2.1cqw;border-radius:1.2cqw;background:rgba(12,8,4,.58);font:700 3cqw/1 var(--sans);letter-spacing:.14em;color:#fff3d6;text-shadow:none}
+.cro:not(.lock) .cr{z-index:6;left:50%;right:auto;top:78.4cqw;transform:translateX(-50%);padding:1.5cqw 3.6cqw;border-radius:999px;background:linear-gradient(180deg,#2e2016,#120b07);border:.5cqw solid var(--gd);box-shadow:0 .9cqw 1.8cqw rgba(0,0,0,.6),inset 0 .3cqw 0 rgba(255,255,255,.16);font:400 4.2cqw/1 var(--sans);letter-spacing:.12em;color:var(--gd);text-shadow:none;white-space:nowrap}
+.cro.r3:not(.lock) .cr{box-shadow:0 .9cqw 1.8cqw rgba(0,0,0,.6),0 0 3cqw rgba(255,214,110,.55),inset 0 .3cqw 0 rgba(255,255,255,.2)}
+/* texto en la placa */
+.cro:not(.lock) .tx{z-index:4;left:7cqw;right:7cqw;top:87.4cqw;bottom:13.4cqw;justify-content:flex-start}
+.cro:not(.lock) h4{font:700 7.4cqw/1.04 var(--serif);font-stretch:86%;letter-spacing:-.012em;color:#fff6e4;text-shadow:none}
+.cro.r3:not(.lock) h4{text-shadow:none;color:#fff3c8}
+.cro:not(.lock) .yr{margin-top:1.8cqw;font:700 3.2cqw/1.2 var(--sans);letter-spacing:.16em;color:var(--gd)}
+.cro:not(.lock) .cg{margin-top:1.4cqw;font:500 4.4cqw/1.2 var(--sans);font-style:normal;color:rgba(255,246,226,.86);-webkit-line-clamp:1}
+.cro:not(.lock) .nt{margin-top:1.4cqw;font:400 3.5cqw/1.3 var(--sans);color:rgba(255,246,226,.6);-webkit-line-clamp:2;padding:0}
+.cro:not(.lock) .ft{z-index:4;left:7cqw;right:7cqw;bottom:5.6cqw;height:6cqw;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--gd) 45%,transparent);font:700 3cqw/1 var(--sans);letter-spacing:.16em;color:rgba(255,246,226,.78)}
+.cro .sh{z-index:5;mix-blend-mode:normal;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.22),transparent 52%)}
+.cro.r3 .sh{mix-blend-mode:normal;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,244,200,.3),transparent 52%)}
+
+/* ---- reverso: bisel de oro, panel carmesí con rayos y medallón con la península ---- */
+.cback{background:linear-gradient(145deg,#fff1b8 0,#e8bc54 26%,#a06f18 50%,#f3d172 74%,#b8820f 100%);border:0;border-radius:inherit;overflow:hidden;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(0,0,0,.4)}
+.cback:before{content:"";position:absolute;inset:3.6cqw;border-radius:2.6cqw;opacity:1;animation:none;
+  background:repeating-conic-gradient(from 0deg at 50% 41.5%,rgba(255,214,120,.1) 0 3deg,transparent 3deg 9deg),radial-gradient(ellipse at 50% 38%,#6a2218 0,#37100b 52%,#140503 100%);
+  box-shadow:0 0 0 .5cqw rgba(35,20,5,.75),0 .55cqw 0 .55cqw rgba(255,255,255,.38),inset 0 1.4cqw 3.4cqw rgba(0,0,0,.55)}
+.cback:after{content:"";position:absolute;left:18cqw;top:26.5cqw;width:64cqw;aspect-ratio:1;inset:auto;border-radius:50%;box-sizing:border-box;
+  background:radial-gradient(circle at 36% 30%,#8a3322,#3a110b 62%,#1a0705);border:.9cqw solid #e8bc54;box-shadow:0 0 0 .5cqw rgba(35,20,5,.8),0 1.4cqw 2.6cqw rgba(0,0,0,.6),inset 0 .8cqw 2.4cqw rgba(0,0,0,.6)}
+.cback .rose{left:50%;top:58.4cqw;width:76cqw;border:0;background:repeating-conic-gradient(from 0deg,rgba(240,196,100,.85) 0 .7deg,transparent .7deg 6deg);-webkit-mask:radial-gradient(circle,transparent 68%,#000 69%,#000 73%,transparent 74%);mask:radial-gradient(circle,transparent 68%,#000 69%,#000 73%,transparent 74%);opacity:.9;transform:translate(-50%,-50%)}
+.cback .rose:after{display:none}
+.cback .ibm{left:24cqw;right:24cqw;top:40cqw;height:41cqw;z-index:2;animation:none;background:linear-gradient(150deg,#fff3b8,#e6b648 45%,#a8761a);background-size:auto;filter:none;
+  -webkit-mask:var(--ib) center/contain no-repeat;mask:var(--ib) center/contain no-repeat}
+.cback .co{z-index:3;width:3.2cqw;height:3.2cqw;background:linear-gradient(135deg,#fff3b8,#b8820f);box-shadow:0 0 0 .4cqw rgba(35,20,5,.7);animation:none}
+.cback .co.a{left:1.2cqw;top:1.2cqw}.cback .co.b{right:1.2cqw;top:1.2cqw}.cback .co.c{left:1.2cqw;bottom:1.2cqw}.cback .co.d{right:1.2cqw;bottom:1.2cqw}
+.cback .ctp{position:absolute;z-index:3;left:0;right:0;top:11.6cqw;text-align:center;font:700 2.9cqw/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:#f0cf7a}
+.cback em{left:0;right:0;bottom:11.6cqw;display:flex;flex-direction:column;align-items:center;gap:1cqw;z-index:3;animation:none;filter:none;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit;font-style:normal}
+.cback em b{font:800 11cqw/.9 var(--serif);font-stretch:78%;letter-spacing:-.01em;text-transform:uppercase;background:linear-gradient(180deg,#fff3b8,#e8bc54 55%,#b8820f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cback em span{font:700 3.8cqw/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:#f0cf7a;padding-left:.34em}
+.cback u{left:24cqw;right:24cqw;bottom:36cqw;z-index:3}
+.face.back:after{mix-blend-mode:normal;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,236,176,.3),transparent 46%),linear-gradient(115deg,transparent 30%,rgba(255,236,176,.14) 50%,transparent 70%)}

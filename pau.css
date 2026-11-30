@@ -15,6 +15,7 @@
 .zrchk{font-size:.82rem;color:var(--muted);display:inline-flex;gap:6px;align-items:center;cursor:pointer}
 .zrgrid{border-top:1px solid var(--ink)}
 .zrh,.zrr{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2.5fr) 44px 54px;align-items:center;column-gap:12px}
+.zrh>*{min-width:0}
 .zrh{padding:8px 0;border-bottom:1px solid var(--line);font:600 .66rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .zrh .zrt,.zrh .zrl,.zrr .zrt,.zrr .zrl{text-align:center}
 .zrc{display:grid;grid-template-columns:repeat(9,1fr) 1.9fr;gap:3px}
@@ -68,3 +69,5 @@
 .pauq .pq{margin:8px 0 6px;font:500 1.15rem/1.35 var(--serif);color:var(--ink)}
 .pauq .pm{margin:0 0 12px;font-size:.84rem;color:var(--muted)}
 .pauq .row{display:flex;gap:8px;flex-wrap:wrap}
+
+@media(max-width:380px){.zrh,.zrr{grid-template-columns:minmax(0,1.2fr) minmax(0,2.5fr) 40px 56px;column-gap:8px}.zrh{letter-spacing:.04em}}
