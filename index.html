@@ -1945,6 +1945,18 @@ function gmFb(q,ok,p,extra){
     $("#gmfoot .gwhy").addEventListener("pointerdown",e=>{clearTimeout(GM.t);nb.classList.remove("counting")},{once:true})}
   const ab=$("#gmauto");ab.onclick=()=>{const v=!gmAutoOn();try{localStorage.setItem("hde2_autonext",v?"1":"0")}catch(e){}ab.textContent="Auto: "+(v?"sí":"no");ab.setAttribute("aria-pressed",v);if(!v){clearTimeout(GM.t);nb.classList.remove("counting")}};
   const ob=$("#gmopen");if(ob)ob.onclick=()=>{clearTimeout(GM.t);$("#gm").close();openDoc(q.open)}}
+/* efectos de fin de partida: cuenta animada y confeti (se omiten con «reducir movimiento») */
+function fxCount(el,to){if(!el||!to||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const t0=performance.now(),D=Math.min(900,300+to*12);
+  const f=t=>{const k=Math.min(1,(t-t0)/D);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1&&el.isConnected)requestAnimationFrame(f)};el.textContent="0";requestAnimationFrame(f)}
+function fxConfetti(host){if(!host||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const cv=document.createElement("canvas"),W=host.clientWidth||innerWidth,H=host.clientHeight||innerHeight,dpr=Math.min(2,devicePixelRatio||1);
+  cv.width=W*dpr;cv.height=H*dpr;cv.setAttribute("aria-hidden","true");cv.style.cssText="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9";
+  host.appendChild(cv);const x=cv.getContext("2d");x.scale(dpr,dpr);
+  const col=["#ffc933","#1a1510","#a63a22","#3f8f86","#f0cf86"],P=[];
+  for(let i=0;i<90;i++){const a=(Math.random()-.5)*Math.PI*.9-Math.PI/2,v=7+Math.random()*9;P.push({x:W/2+(Math.random()-.5)*W*.3,y:H*.55,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:3+Math.random()*4,c:col[i%col.length],rot:Math.random()*6,vr:(Math.random()-.5)*.4})}
+  const t0=performance.now(),T=2200;
+  const f=t=>{const e=t-t0;x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.28;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.rot);x.globalAlpha=Math.max(0,1-e/T);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});
+    if(e<T&&cv.isConnected)requestAnimationFrame(f);else cv.remove()};requestAnimationFrame(f)}
 function gmEnd(){
   const g=G(),m=GM.mode,pts=GM.pts,ts=Date.now();
   if(m.kind==="daily")g.daily[m.key]=pts;else if(m.kind==="weekly")g.weekly[m.key]=pts;
@@ -1953,9 +1965,9 @@ function gmEnd(){
   const r=rank();
   $("#gmbar").style.width="100%";const fe=$("#gmfoot");fe.className="gfoot";fe.innerHTML="";
   $("#gmb").innerHTML=`<div class="fend"><h2>${pts>=GM.max*.8?"Gran partida":(pts>=GM.max*.5?"Buena partida":"A seguir practicando")}</h2><div class="fres"><div><b>${pts}</b>de ${GM.max} puntos</div><div><b>${GM.res.filter(Boolean).length}</b>aciertos de ${GM.res.length}</div><div><b>${r.name}</b>${r.xp} XP</div></div>
-   ${m.kind==="daily"||m.kind==="weekly"?`<p class="note">Mismas preguntas para toda la clase.</p>`:""}
    <div class="row" style="justify-content:center">${m.kind==="daily"||m.kind==="weekly"?"":`<button class="btn primary" id="gmagain">Otra partida</button>`}<button class="btn" id="gmdone">Cerrar</button></div></div>`;
   const a=$("#gmagain");if(a)a.onclick=()=>gmStart(m.kind);$("#gmdone").onclick=()=>$("#gm").close();
+  fxCount($("#gmb .fres b"),pts);if(pts>=GM.max*.8)fxConfetti($("#gm"));
   const v=(location.hash||"").slice(1);if(v==="juegos")renderJuegos();renderMyStrip()}
 
 /* ---------- v7: vista Juegos ---------- */
@@ -1972,7 +1984,7 @@ function renderJuegos(){
   ${lbBanner()}
   <a id="pulsoT" hidden></a>
   ${efeHTML()?`<div style="margin-top:14px" id="efj">${efeHTML()}</div>`:""}
-  <div class="sech"><h2>Retos para toda la clase</h2><span class="note">Mismas preguntas para toda la clase</span></div>
+  <div class="sech"><h2>Retos para toda la clase</h2></div>
   <div class="sgrid" style="margin-top:0">
    <div class="card"><h3 style="font-size:1.1rem">Fuente del día</h3><p class="note" style="margin:4px 0 10px">Una fuente nueva cada día, dos preguntas, hasta 20 puntos.</p>${dd!=null?`<p><b>Hoy: ${dd} / 20</b> ✓</p>`:`<button class="btn primary" data-gm="daily">Jugar ahora</button>`}</div>
    <div class="card"><h3 style="font-size:1.1rem">Reto semanal</h3><p class="note" style="margin:4px 0 10px">Diez preguntas mezcladas, hasta 100 puntos. Cambia cada lunes.</p>${ww!=null?`<p><b>Esta semana: ${ww} / 100</b> ✓</p>`:`<button class="btn primary" data-gm="weekly">Jugar ahora</button>`}</div></div>
@@ -2240,8 +2252,7 @@ function renderClasif(){
   <div class="lbf"><div class="tlseg" role="tablist" aria-label="Clasificación">${tabs.map(([k,n])=>`<button class="seg" role="tab" data-lt="${k}" aria-current="${tab===k}">${n}</button>`).join("")}</div>
    <button class="btn small" id="lbrf" style="margin-left:auto" type="button">${LBS.busy?"Cargando…":"Refrescar"}</button></div>
   ${me&&rk?`<p class="note" style="margin:10px 0 0">Tu puesto en esta lista: <b>${rk}</b>.</p>`:""}
-  ${list.length?`<ol class="lbk">${list.map((r,i)=>lbRow(r,i,tab,me,Math.max(1,...list.map(x=>({xpT:x.xp,wk:x.wxp,streak:x.streak,cards:x.cards}[tab])))) ).join("")}</ol>`:`<p class="muted" style="margin-top:18px">${LBS.busy?"Cargando…":(d?"Todavía no hay nadie en esta lista.":"")}</p>`}
-  <p class="alleg">Los puntos se calculan en tu dispositivo; el servidor limita las subidas anormales y el profesor puede retirar filas con cifras imposibles. La clasificación se actualiza cada vez que estudias y cuando pulsas «Actualizar».</p>`;
+  ${list.length?`<ol class="lbk">${list.map((r,i)=>lbRow(r,i,tab,me,Math.max(1,...list.map(x=>({xpT:x.xp,wk:x.wxp,streak:x.streak,cards:x.cards}[tab])))) ).join("")}</ol>`:`<p class="muted" style="margin-top:18px">${LBS.busy?"Cargando…":(d?"Todavía no hay nadie en esta lista.":"")}</p>`}`;
   if(window.PULSO)PULSO.render($("#pulso"));
   $$("[data-lt]",V).forEach(b=>b.onclick=()=>{LBS.tab=b.dataset.lt;renderClasif()});
   $("#lbrf").onclick=()=>lbLoad();

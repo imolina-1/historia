@@ -839,3 +839,5 @@ a.pu-tick,.pu-tick{border-radius:22px;max-width:100%;box-sizing:border-box;paddi
 @media(max-width:700px) and (max-height:700px){.gfoot{min-height:112px}}
 .pu-tick>span:nth-child(2){flex:1 1 220px;min-width:0}
 .pu-tick .go{flex:0 0 auto}
+/* resultado de la partida: centrado en vertical */
+#gm #gmb .fend{margin:auto 0;padding:12px 0}
