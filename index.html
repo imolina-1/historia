@@ -1753,7 +1753,7 @@ function gstats(){
   return{seen:P.filter(p=>p.n>0).length,dom:P.filter(p=>p.s===1).length,fav:P.filter(p=>p.f).length,notes:Object.values(ST.notes).filter(n=>n&&n.x).length,
    mast:Object.values(ST.srs).filter(v=>v[0]>=3).length,hist:ST.hist.length,hbest:ST.hist.reduce((m,x)=>Math.max(m,x.tot),0),ms:maxStreak(),temaOK,
    cm:Object.values(ST.cm||{}).filter(c=>c.r>=60).length,esq:Object.values(ST.esq||{}).filter(c=>c.r>=60).length,plan:!!(ST.plan&&ST.plan.f),
-   det:cnt("det").reduce((m,e)=>Math.max(m,e.pts),0),ordp:cnt("ord").filter(e=>e.pts>=e.max).length,quien:cnt("quien").length+cnt("lodijo").length,
+   det:cnt("det").reduce((m,e)=>Math.max(m,e.pts),0),ordp:cnt("ord").filter(e=>e.pts>=e.max).length,quien:cnt("quien").length+cnt("lodijo").length,lin:cnt("linea").reduce((m,e)=>Math.max(m,e.pts),0),caup:cnt("causa").filter(e=>e.pts>=e.max).length,
    daily:Object.keys(g.daily).length,weekly:Object.keys(g.weekly).length,exams:(ST.exams||[]).length,cards:alCount(),legs:alLegs(),cmp:Object.values(ST.cmp||{}).filter(c=>c.x&&Object.values(c.x).some(v=>v&&v.length>40)).length}}
 const BADGES=[
  ["first","🌱","Primer paso","Abre tu primer documento.",s=>[s.seen,1]],
@@ -1776,6 +1776,8 @@ const BADGES=[
  ["plan","📅","Planificador","Fija la fecha de tu examen en el plan.",s=>[s.plan?1:0,1]],
  ["det","🔎","Ojo de halcón","40 puntos o más en el Detective de fuentes.",s=>[s.det,40]],
  ["ord","⏳","Cronista","Completa 3 partidas perfectas de «Ordena la historia».",s=>[s.ordp,3]],
+ ["lin","📏","Pulso del tiempo","40 puntos o más en «Línea del tiempo».",s=>[s.lin,40]],
+ ["cau","🔗","Eslabón","Completa 3 partidas perfectas de «Causa → consecuencia».",s=>[s.caup,3]],
  ["quien","🎭","Biógrafo","Juega 5 partidas de personajes.",s=>[s.quien,5]],
  ["d7","📰","Lector de la prensa","Completa 7 fuentes del día.",s=>[s.daily,7]],
  ["wk","⚔","Retador","Completa un reto semanal.",s=>[s.weekly,1]],
@@ -1886,12 +1888,156 @@ function qOrdena(r,mixed){
   if(chosen.length<5)return qOrdena(r,true);
   const sorted=chosen.slice().sort((a,b)=>a.y-b.y);
   return{type:"ord",kind:"ord",tag:"Ordena la historia",prompt:"Ordena estos hitos del más antiguo al más reciente.",items:shuffle(sorted,r),sorted,pts:10,why:"",extra:[]}}
+/* ---------- v13: línea del tiempo contrarreloj y causa → consecuencia ---------- */
+const LN_G=[[1],[2],[3],[4],[5],[6,7],[8,9,10],[11],[12,13,14,15]],LN_T=25000;
+let LNW=null;
+function lnWins(){
+  if(LNW)return LNW;
+  LNW=LN_G.map(g=>{const es=EVS.filter(e=>g.includes(e.tema)&&e.y>-3500);if(!es.length)return null;
+    let lo=Math.min(...es.map(e=>e.y)),hi=Math.max(...es.map(e=>e.y));const pad=Math.max(5,(hi-lo)*.08);
+    lo=Math.floor((lo-pad)/5)*5;hi=Math.ceil((hi+pad)/5)*5;const span=hi-lo;
+    return{es,lo,hi,span,step:span>1500?10:1}}).filter(Boolean);
+  return LNW}
+function qLinea(r,gw){
+  const e=pick(gw.es,r),y=Math.floor(e.y),q={type:"line",kind:"linea",tag:"Línea del tiempo",prompt:"¿En qué año ocurrió?",ev:e,y,lo:gw.lo,hi:gw.hi,span:gw.span,step:gw.step,tema:e.tema,extra:[],pts:10,hints:[]};
+  q.val=Math.round((gw.lo+gw.hi)/2/gw.step)*gw.step;
+  if(e.img)q.hints.push(()=>{q.img=1;return"Imagen"});
+  q.hints.push(()=>{const w=gw.span*.3,a=Math.max(gw.lo,Math.min(gw.hi-w,y-w*(.2+.6*Math.random())));q.lo=Math.floor(a/gw.step)*gw.step;q.hi=Math.ceil((a+w)/gw.step)*gw.step;q.val=Math.round((q.lo+q.hi)/2/gw.step)*gw.step;return"Regla acortada"});
+  return q}
+function lnScore(q,g){const err=Math.abs(g-q.y),tol=Math.max(q.step,q.span*.02);
+  return{err,pts:err<=tol?10:Math.round(10*Math.max(0,1-(err-tol)/(q.span*.2)))}}
+/* parejas [tema, hecho, consecuencia] */
+const CAUS=[
+[1,"Búsqueda de metales (plata, estaño) por fenicios y griegos","Fundación de colonias costeras (Gadir, Emporion)"],
+[1,"Derrota de Cartago en la Segunda Guerra Púnica","Roma ocupa los territorios cartagineses de la Península"],
+[1,"Asedio y destrucción de Numancia (133 a. C.)","Fin de las guerras celtibéricas"],
+[1,"Edicto de Caracalla (212)","Ciudadanía romana para todos los hombres libres del Imperio"],
+[1,"Crisis del siglo III y declive de las ciudades","Ruralización: auge de las villae y del colonato"],
+[1,"Entrada de suevos, vándalos y alanos (409)","Roma recurre a los visigodos como federados"],
+[1,"Conversión de Recaredo al catolicismo (589)","Unidad religiosa entre visigodos e hispanorromanos"],
+[1,"Liber Iudiciorum de Recesvinto","Un mismo derecho para godos e hispanorromanos"],
+[2,"Batalla de Guadalete (711)","Fin del reino visigodo y conquista musulmana"],
+[2,"Victoria de Pelayo en Covadonga","Origen del reino de Asturias"],
+[2,"Abd al-Rahman III se proclama califa (929)","Máximo esplendor político y cultural de al-Ándalus"],
+[2,"Guerra civil tras la muerte de Almanzor","Desintegración del Califato en reinos de taifas"],
+[2,"Conquista de Toledo por Alfonso VI (1085)","Los taifas piden ayuda a los almorávides"],
+[2,"Victoria cristiana en las Navas de Tolosa (1212)","Hundimiento almohade y avance hacia el Guadalquivir"],
+[2,"Peste Negra (1348)","Fuerte descenso de la población y crisis agraria"],
+[2,"Boda de Petronila y Ramón Berenguer IV (1137)","Nace la Corona de Aragón"],
+[3,"Matrimonio de Isabel y Fernando (1469)","Unión dinástica de Castilla y Aragón"],
+[3,"Toma de Granada (1492)","Fin de la presencia política musulmana en la Península"],
+[3,"Búsqueda de una ruta atlántica a las Indias","Capitulaciones de Santa Fe y primer viaje de Colón"],
+[3,"Rivalidad hispano-portuguesa por las tierras descubiertas","Tratado de Tordesillas (1494)"],
+[3,"Gobierno de flamencos y nuevos impuestos con Carlos I","Guerra de las Comunidades de Castilla"],
+[3,"Expulsión de los moriscos (1609)","Despoblación en Valencia y Aragón"],
+[3,"Muerte sin hijos de Carlos II (1700)","Guerra de Sucesión entre Felipe de Anjou y el archiduque Carlos"],
+[3,"Victoria borbónica en la Guerra de Sucesión","Decretos de Nueva Planta: fin de los fueros de la Corona de Aragón"],
+[3,"Tratado de Utrecht (1713)","Gibraltar y Menorca a Gran Bretaña; pérdida de los dominios europeos"],
+[3,"Motín de Esquilache (1766)","Expulsión de los jesuitas (1767)"],
+[4,"Batalla de Trafalgar (1805)","Pérdida del dominio naval español"],
+[4,"Motín de Aranjuez (1808)","Abdicación de Carlos IV en su hijo Fernando VII"],
+[4,"Abdicaciones de Bayona (1808)","José Bonaparte, rey de España"],
+[4,"Levantamiento del 2 de mayo de 1808","Estalla la Guerra de la Independencia"],
+[4,"Ausencia del rey y vacío de poder","Juntas y Cortes de Cádiz"],
+[4,"Constitución de 1812","Soberanía nacional y división de poderes"],
+[4,"Regreso de Fernando VII (1814)","Decreto de Valencia: restauración del absolutismo"],
+[4,"Pronunciamiento de Riego (1820)","Comienza el Trienio Liberal"],
+[4,"Cien Mil Hijos de San Luis (1823)","Fin del Trienio y vuelta al absolutismo"],
+[4,"Batalla de Ayacucho (1824)","Pérdida de las colonias continentales de América"],
+[4,"Pragmática Sanción (1830)","Conflicto sucesorio entre Isabel y Carlos María Isidro"],
+[5,"Muerte de Fernando VII (1833)","Regencia de María Cristina y comienzo de la guerra carlista"],
+[5,"Desamortización de Mendizábal (1836)","Venta de bienes eclesiásticos para sanear la deuda y ganar apoyos"],
+[5,"Convenio de Vergara (1839)","Final de la guerra carlista en el Norte"],
+[5,"Moderados en el poder: Constitución de 1845","Soberanía compartida entre Cortes y Corona"],
+[5,"Vicalvarada y Manifiesto de Manzanares (1854)","Bienio Progresista"],
+[5,"Pacto de Ostende (1866)","Revolución Gloriosa y exilio de Isabel II (1868)"],
+[5,"Constitución de 1869","Sufragio universal masculino y libertad de culto"],
+[5,"Abdicación de Amadeo I (1873)","Proclamación de la Primera República"],
+[5,"Golpe del general Pavía (1874)","Dictadura de Serrano y camino a la Restauración"],
+[6,"Pronunciamiento de Martínez Campos en Sagunto (1874)","Restauración de los Borbones con Alfonso XII"],
+[6,"Constitución de 1876","Texto flexible que permitió el turno de partidos"],
+[6,"Pacto del Pardo (1885)","Turno pacífico tras la muerte de Alfonso XII"],
+[6,"Encasillado y caciquismo","Elecciones amañadas con resultado previsto"],
+[6,"Paz de Zanjón (1878)","Fin de la Guerra de los Diez Años en Cuba"],
+[6,"Grito de Baire (1895)","Nueva guerra de independencia en Cuba"],
+[6,"Guerra con Estados Unidos (1898)","Tratado de París: pérdida de Cuba, Puerto Rico y Filipinas"],
+[6,"Desastre del 98","Regeneracionismo y crítica al sistema"],
+[7,"Desamortizaciones sin reforma agraria","Los latifundios siguen en pocas manos"],
+[7,"Ley de Ferrocarriles (1855)","Red radial financiada con capital extranjero"],
+[7,"Arancel proteccionista (1891)","Protección de la industria catalana y del trigo castellano"],
+[7,"Industrialización textil catalana y siderúrgica vasca","Aparición del proletariado y del movimiento obrero"],
+[7,"Ley Moyano (1857)","Primaria obligatoria y sistema educativo centralizado"],
+[7,"Pobreza rural y falta de tierras","Emigración a América y a las ciudades"],
+[7,"Llegada de Fanelli (1868)","Difusión del anarquismo en España"],
+[8,"Envío de reservistas a Marruecos (1909)","Semana Trágica de Barcelona"],
+[8,"Neutralidad en la Gran Guerra","Beneficios de las exportaciones e inflación"],
+[8,"Crisis de 1917: Juntas, Asamblea y huelga general","Debilitamiento del sistema de la Restauración"],
+[8,"Desastre de Annual (1921)","Crisis política que facilita el golpe de Primo de Rivera"],
+[8,"Golpe de Primo de Rivera (1923)","Dictadura militar con apoyo de Alfonso XIII"],
+[8,"Desembarco de Alhucemas (1925)","Fin de la guerra del Rif"],
+[8,"Pacto de San Sebastián (1930)","Alianza de republicanos y socialistas contra la monarquía"],
+[8,"Elecciones municipales de abril de 1931","Proclamación de la Segunda República"],
+[9,"Latifundismo y jornaleros sin tierra","Ley de Reforma Agraria (1932)"],
+[9,"Reforma militar de Azaña","Descontento del Ejército y Sanjurjada (1932)"],
+[9,"Constitución de 1931","Sufragio femenino y Estado laico"],
+[9,"Victoria de la derecha en 1933","Bienio de gobiernos radical-cedistas"],
+[9,"Entrada de la CEDA en el gobierno (1934)","Revolución de octubre en Asturias"],
+[9,"Revolución de Asturias","Dura represión y radicalización de los dos bandos"],
+[9,"Pacto del Frente Popular","Victoria electoral de febrero de 1936"],
+[9,"Asesinato de Calvo Sotelo (1936)","Se precipita el golpe de julio"],
+[10,"Golpe fallido del 17-18 de julio de 1936","Guerra Civil y España dividida en dos zonas"],
+[10,"Pacto de No Intervención","Desventaja republicana frente a la ayuda de Alemania e Italia"],
+[10,"Bombardeo de Gernika (1937)","Condena internacional y símbolo de la guerra"],
+[10,"Batalla del Ebro (1938)","Desgaste del Ejército Popular y avance franquista sobre Cataluña"],
+[10,"Franco, Generalísimo (1936)","Mando único del bando sublevado"],
+[10,"Decreto de Unificación (1937)","Partido único: FET y de las JONS"],
+[10,"Golpe de Casado (marzo de 1939)","Negociación de paz que Franco rechaza: rendición incondicional"],
+[10,"Fracaso de la toma de Madrid (1936)","Guerra larga y de desgaste"],
+[11,"Aislamiento internacional tras 1945","Autarquía y racionamiento"],
+[11,"Pactos con EE. UU. y Concordato (1953)","Fin del aislamiento: ingreso en la ONU (1955)"],
+[11,"Ley de Sucesión (1947)","España, reino con Franco como jefe del Estado vitalicio"],
+[11,"Plan de Estabilización (1959)","Desarrollismo y crecimiento de los años sesenta"],
+[11,"Éxodo rural e industrialización","Emigración a las ciudades y a Europa"],
+[11,"Ley de Prensa (1966)","Fin de la censura previa"],
+[11,"Muerte de Carrero Blanco (1973)","Pérdida del sucesor político y crisis del régimen"],
+[12,"Muerte de Franco (1975)","Juan Carlos I, rey de España"],
+[12,"Ley para la Reforma Política (1976)","Las Cortes franquistas se disuelven y se convocan elecciones"],
+[12,"Legalización del PCE (abril de 1977)","Elecciones democráticas de junio de 1977"],
+[12,"Pactos de la Moncloa (1977)","Control de la inflación y reformas sociales"],
+[12,"Constitución de 1978","Estado de las autonomías"],
+[12,"Regreso de Tarradellas (1977)","Restablecimiento de la Generalitat"],
+[12,"Golpe del 23-F (1981)","Fracaso y refuerzo del apoyo a la democracia"],
+[12,"Victoria del PSOE (1982)","Alternancia pacífica: se consolida la democracia"],
+[13,"Ingreso en la CEE (1986)","Fondos estructurales y modernización"],
+[13,"Reconversión industrial","Cierres en siderurgia y astilleros, y paro"],
+[13,"Atentados del 11-M (2004)","Victoria del PSOE y retirada de Irak"],
+[13,"Estallido de la burbuja inmobiliaria (2008)","Crisis, paro y rescate bancario"],
+[13,"Protestas del 15-M (2011)","Irrupción de nuevos partidos y fin del bipartidismo"],
+[13,"Sentencia de la Gürtel (2018)","Moción de censura contra Rajoy"],
+[13,"Abdicación de Juan Carlos I (2014)","Felipe VI, rey de España"],
+[14,"Tratado de adhesión (1985)","Entrada en la CEE el 1 de enero de 1986"],
+[14,"Tratado de Maastricht (1992)","Criterios de convergencia para el euro"],
+[14,"Cumplir los criterios de convergencia","Adopción del euro (1999; monedas y billetes en 2002)"],
+[14,"Acuerdo de Schengen","Fin de los controles en las fronteras interiores"],
+[14,"Fondos estructurales y de cohesión","Mejora de infraestructuras y convergencia de renta"],
+[14,"Crisis de la deuda en la eurozona (2010-12)","Austeridad y rescate bancario de 2012"],
+[15,"Acuerdos con EE. UU. de 1953","Bases militares norteamericanas en España"],
+[15,"Marcha Verde (1975)","Acuerdos de Madrid y salida de España del Sáhara"],
+[15,"Independencia de Marruecos (1956)","Fin del Protectorado español, salvo Ceuta y Melilla"],
+[15,"Ingreso en la OTAN (1982)","Referéndum de 1986 sobre la permanencia"],
+[15,"Apoyo de Aznar a la guerra de Irak (2003)","Retirada de las tropas en 2004"],
+[15,"Conferencia de Paz de Madrid (1991)","Inicio de las negociaciones árabe-israelíes"]];
+function qCausa(r,tema){
+  const ps=shuffle(CAUS.filter(x=>x[0]===tema),r).slice(0,4).map((x,i)=>({i,c:x[1],e:x[2]}));
+  return{type:"match",kind:"causa",tag:"Causa → consecuencia",prompt:"Une cada hecho con su consecuencia.",tema,pairs:ps,R:shuffle(ps,r),pts:10,hints:[],extra:[],why:`Tema ${tema}.`}}
 const GAMES={
- det:{n:"Detective de fuentes",ic:"🔎",d:"Una imagen recortada y cuatro temas. Las pistas cuestan puntos.",make:r=>Array.from({length:5},()=>qDetective(r))},
- texto:{n:"Texto misterioso",ic:"📜",d:"Lee un fragmento y averigua de qué tema es.",make:r=>Array.from({length:5},()=>qTexto(r))},
- quien:{n:"¿Quién soy?",ic:"🎭",d:"Una semblanza sin nombre: adivina el personaje.",make:r=>Array.from({length:5},()=>qQuien(r))},
- lodijo:{n:"¿Quién lo dijo?",ic:"💬",d:"Un texto y cuatro personajes: ¿con cuál se relaciona?",make:r=>Array.from({length:5},()=>qLoDijo(r))},
- ord:{n:"Ordena la historia",ic:"⏳",d:"Cinco hitos desordenados: ponlos en su sitio.",make:r=>Array.from({length:3},()=>qOrdena(r))}};
+ det:{n:"Detective de fuentes",ic:"🔎",d:"Una imagen recortada y cuatro temas. Las pistas cuestan puntos.",mx:50,make:r=>Array.from({length:5},()=>qDetective(r))},
+ texto:{n:"Texto misterioso",ic:"📜",d:"Lee un fragmento y averigua de qué tema es.",mx:50,make:r=>Array.from({length:5},()=>qTexto(r))},
+ quien:{n:"¿Quién soy?",ic:"🎭",d:"Una semblanza sin nombre: adivina el personaje.",mx:50,make:r=>Array.from({length:5},()=>qQuien(r))},
+ lodijo:{n:"¿Quién lo dijo?",ic:"💬",d:"Un texto y cuatro personajes: ¿con cuál se relaciona?",mx:50,make:r=>Array.from({length:5},()=>qLoDijo(r))},
+ ord:{n:"Ordena la historia",ic:"⏳",d:"Cinco hitos desordenados: ponlos en su sitio.",mx:30,make:r=>Array.from({length:3},()=>qOrdena(r))},
+ linea:{n:"Línea del tiempo",ic:"📏",d:"Sitúa cada hecho en la regla antes de que se acabe el tiempo.",mx:50,make:r=>shuffle(lnWins(),r).slice(0,5).map(g=>qLinea(r,g))},
+ causa:{n:"Causa → consecuencia",ic:"🔗",d:"Une cada hecho con lo que provocó.",mx:30,make:r=>shuffle([...new Set(CAUS.map(x=>x[0]))],r).slice(0,3).map(t=>qCausa(r,t))}};
 function dailyDoc(n=dayNum()){const r=rng(n*7919+13);return pick(withImg(),r)}
 function dailyQs(n=dayNum()){const r=rng(n*7919+17),d=dailyDoc(n),q1=qDetective(r,true);q1.doc=d;
   const im=d.imgs[0];q1.media=()=>`<div class="fig" style="margin:6px 0"><img src="${im.f}" alt="" loading="lazy" decoding="async"></div>`;q1.opts=temaOpts(d.tema,r);q1.hints=[];q1.extra=[];q1.tag="Fuente del día";q1.why=`<b>${esc(d.id)} · ${esc(d.titulo)}</b>. Epígrafe ${esc(d.ep)}, tema ${d.tema}.`;q1.open=d.id;q1.full=true;
@@ -1911,7 +2057,7 @@ const gmAutoOn=()=>{try{const v=localStorage.getItem("hde2_autonext");return v==
 const gmQuick=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
 let GMW=false;
 function gmWire(){if(GMW)return;GMW=true;const dl=$("#gm");
-  dl.addEventListener("close",()=>{if(GM)clearTimeout(GM.t)});
+  dl.addEventListener("close",()=>{if(GM){clearTimeout(GM.t);clearTimeout(GM.tl)}});
   document.addEventListener("keydown",e=>{if(!GM||!dl.open||e.ctrlKey||e.metaKey||e.altKey||(e.target.matches&&e.target.matches("input,textarea,select")))return;const q=GM.qs[GM.i];if(!q)return;
     if(!GM.answered&&q.type==="mc"){const k=({"1":0,"2":1,"3":2,"4":3,a:0,b:1,c:2,d:3})[e.key.toLowerCase()];const b=k!=null&&$$("#gmb [data-o]")[k];if(b){e.preventDefault();b.click()}}
     else if(GM.answered&&(e.key==="ArrowRight"||e.key.toLowerCase()==="n")){const nb=$("#gmnext");if(nb){e.preventDefault();nb.click()}}})}
@@ -1919,7 +2065,7 @@ function gmHead(){const q=GM.qs[GM.i];$("#gmp").innerHTML=`${esc(GM.title)} · $
 function gmDraw(keep){
   const box=$("#gmb"),q=GM.qs[GM.i];
   if(!q){box.classList.remove("out","in");return gmEnd()}
-  clearTimeout(GM.t);
+  clearTimeout(GM.t);clearTimeout(GM.tl);
   if(!keep){GM.answered=false;GM.qh=0}
   gmHead();$("#gmbar").style.width=(GM.i/GM.qs.length*100)+"%";
   let h=`<div class="fcard gcard"><div class="ftag">${esc(q.tag)}</div><p class="gp">${esc(q.prompt)}</p>`,ft="";
@@ -1927,6 +2073,13 @@ function gmDraw(keep){
     h+=q.media()+(q.extra.length?`<div class="ghints">${q.extra.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`:"")+`</div>`;
     h+=`<div class="gopts" role="group" aria-label="Respuestas">${q.opts.map((o,i)=>`<button type="button" data-o="${i}"><b>${optLetter(i)}</b><span>${esc(o.t)}</span></button>`).join("")}</div>`;
     ft=`<div class="gtx"><span class="gidle">Elige una respuesta · teclas 1–4 o A–D</span></div><div class="gbt">${q.hints.length?`<span class="note">${GM.qh||0} usadas</span><button class="btn small" id="gmh" type="button">Pista (−3)</button>`:""}</div>`
+  }else if(q.type==="line"){
+    ft=`<div class="gtx"><span class="gidle">Mueve la regla y pulsa «Fijar año»</span></div><div class="gbt">${q.hints.length?`<span class="note">${GM.qh||0} usadas</span><button class="btn small" id="gmh" type="button">Pista (−3)</button>`:""}<button class="btn primary" id="lnok" type="button">Fijar año</button></div>`;
+    h=`<div class="fcard gcard"><div class="gtimer"><i></i></div><div class="ftag">${esc(q.tag)}</div><p class="gp">${esc(q.prompt)}</p><blockquote class="gq lq">${esc(q.ev.t)}</blockquote><div class="ghints"><span class="chip">Tema ${q.tema}: ${esc(TEMAS.find(t=>t.n===q.tema).nombre)}</span></div>${q.img&&q.ev.img?`<div class="fig lnf" style="margin:8px 0 0"><img src="${q.ev.img}" alt="" decoding="async"></div>`:""}</div>
+    <div class="lnw"><div class="lny" id="lny" aria-live="polite">${esc(fy(q.val))}</div><div class="lnr"><input type="range" id="lni" min="${q.lo}" max="${q.hi}" step="${q.step}" value="${q.val}" aria-label="Año"><span class="lnk" id="lnk" hidden></span></div><div class="lns"><span>${esc(fy(q.lo))}</span><span>${esc(fy(q.hi))}</span></div><div class="lnb">${[-10,-1,1,10].map(d=>`<button type="button" data-d="${d}">${d>0?"+":"−"}${Math.abs(d)*q.step}</button>`).join("")}</div></div>`
+  }else if(q.type==="match"){
+    h+=`</div><div class="mtc" id="mtc"><div class="mtcol"><small class="mtl">Hecho</small>${q.pairs.map(p=>`<button type="button" data-s="c" data-i="${p.i}"><span>${esc(p.c)}</span></button>`).join("")}</div><div class="mtcol"><small class="mtl">Consecuencia</small>${q.R.map(p=>`<button type="button" data-s="e" data-i="${p.i}"><span>${esc(p.e)}</span></button>`).join("")}</div></div>`;
+    ft=`<div class="gtx"><span class="gidle">Toca un hecho y después su consecuencia</span></div><div class="gbt"></div>`
   }else{
     h+=`<ol class="ordl" id="ordl">${q.items.map((e,i)=>`<li data-i="${i}" draggable="true"><span>${esc(e.t)}</span><button type="button" data-mv="-1" aria-label="Subir">↑</button><button type="button" data-mv="1" aria-label="Bajar">↓</button></li>`).join("")}</ol></div>`;
     ft=`<div class="gtx"><span class="gidle">Arrastra los hitos o usa las flechas</span></div><div class="gbt"><button class="btn primary" id="ordok" type="button">Comprobar</button></div>`}
@@ -1941,6 +2094,30 @@ function wireGm(q){
       $$("[data-o]",box).forEach((x,k)=>{x.classList.toggle("good",!!q.opts[k].ok);if(k===i&&!ok)x.classList.add("bad");if(k===i)x.classList.add(ok?"pop":"shake");x.disabled=true});
       const p=ok?gmPts(q):0;GM.pts+=p;GM.res.push(ok);gmFb(q,ok,p)});
     const hb=$("#gmh");if(hb)hb.onclick=()=>{const f=q.hints.shift();if(!f)return;f();GM.qh=(GM.qh||0)+1;gmDraw(true)}
+  }else if(q.type==="line"){
+    const inp=$("#lni",box),out=$("#lny",box),mk=$("#lnk",box),fine=()=>{out.textContent=fy(+inp.value)};
+    inp.oninput=fine;inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("#lnok").click()}};
+    $$(".lnb [data-d]",box).forEach(b=>b.onclick=()=>{if(GM.answered)return;inp.value=Math.max(+inp.min,Math.min(+inp.max,+inp.value+(+b.dataset.d)*q.step));fine()});
+    const hb=$("#gmh");if(hb)hb.onclick=()=>{if(GM.answered)return;const f=q.hints.shift();if(!f)return;f();GM.qh=(GM.qh||0)+1;gmDraw(true)};
+    const submit=late=>{if(GM.answered)return;GM.answered=true;clearTimeout(GM.tl);const g=+inp.value,sc=lnScore(q,g),p=sc.pts?Math.max(0,sc.pts-3*(GM.qh||0)):0,ok=sc.pts>=7;
+      inp.disabled=true;$$(".lnb button",box).forEach(b=>b.disabled=true);const fr=(q.y-q.lo)/(q.hi-q.lo);mk.hidden=false;mk.style.left=`calc(13px + (100% - 26px) * ${Math.max(0,Math.min(1,fr))})`;
+      if(q.y<q.lo||q.y>q.hi)mk.hidden=true;const bar=$(".gtimer i",box);if(bar){bar.style.transition="none"}
+      GM.pts+=p;GM.res.push(ok);gmFb(q,ok,p,`${late?"Se acabó el tiempo. ":""}Fue en ${fy(q.y)}; pusiste ${fy(g)} (${sc.err===0?"exacto":sc.err+(sc.err===1?" año":" años")+" de diferencia"}).`)};
+    $("#lnok").onclick=()=>submit(false);
+    q.t0=q.t0||Date.now();const rem=Math.max(0,LN_T-(Date.now()-q.t0)),bar=$(".gtimer i",box);
+    bar.style.transform=`scaleX(${rem/LN_T})`;void bar.offsetWidth;bar.style.transition=`transform ${rem}ms linear`;bar.style.transform="scaleX(0)";
+    clearTimeout(GM.tl);GM.tl=setTimeout(()=>{if(GM.qs[GM.i]===q)submit(true)},rem)
+  }else if(q.type==="match"){
+    const root=$("#mtc",box);let sel=null,n=0;const bad={};
+    const mark=(b,on)=>b.classList.toggle("sel",on);
+    $$("button",root).forEach(b=>b.onclick=()=>{
+      if(GM.answered||b.classList.contains("done"))return;
+      if(sel&&sel.dataset.s===b.dataset.s){mark(sel,false);if(sel===b){sel=null;return}sel=b;mark(b,true);return}
+      if(!sel){sel=b;mark(b,true);return}
+      const a=sel,c=a.dataset.s==="c"?a:b,e=a.dataset.s==="c"?b:a;mark(a,false);sel=null;
+      if(c.dataset.i===e.dataset.i){n++;[c,e].forEach(x=>{x.classList.add("done","m"+n);x.insertAdjacentHTML("afterbegin",`<b class="mn" aria-label="pareja ${n}">${n}</b>`)});
+        if(n===q.pairs.length){GM.answered=true;const k=q.pairs.length-Object.keys(bad).length,p=Math.round(k*10/q.pairs.length);GM.pts+=p;GM.res.push(k===q.pairs.length);gmFb(q,k===q.pairs.length,p,`${k} de ${q.pairs.length} a la primera.`)}}
+      else{bad[c.dataset.i]=1;[c,e].forEach(x=>{x.classList.remove("shake");void x.offsetWidth;x.classList.add("shake");x.addEventListener("animationend",()=>x.classList.remove("shake"),{once:true});setTimeout(()=>x.classList.remove("shake"),600)})}})
   }else{
     const ul=$("#ordl",box),mv=(li,d)=>{const s=d<0?li.previousElementSibling:li.nextElementSibling;if(!s)return;d<0?ul.insertBefore(li,s):ul.insertBefore(s,li)};
     $$("[data-mv]",ul).forEach(b=>b.onclick=()=>{if(GM.answered)return;mv(b.closest("li"),+b.dataset.mv)});
@@ -1954,7 +2131,7 @@ function gmFb(q,ok,p,extra){
   GM.streak=ok?(GM.streak||0)+1:0;gmHead();
   const last=GM.i>=GM.qs.length-1,auto=gmAutoOn()&&ok;
   const ft=$("#gmfoot");ft.className="gfoot "+(ok?"ok":"ko");
-  ft.innerHTML=`<span class="gic" aria-hidden="true">${ok?"✓":"✗"}</span><div class="gtx"><b>${ok?"¡Correcto!":(q.type==="ord"?"Casi.":"No era esa.")} <em>${p?`+${p}`:"0"} pts</em></b><span class="gwhy">${extra?esc(extra)+" ":""}${q.why||""}</span></div><div class="gbt">${q.open?`<button class="btn small" id="gmopen" type="button">Ficha</button>`:""}<button class="btn small gauto" id="gmauto" type="button" aria-pressed="${gmAutoOn()}" title="Pasar sola a la siguiente al acertar">Auto: ${gmAutoOn()?"sí":"no"}</button><button class="btn primary gnext${auto?" counting":""}" id="gmnext" type="button">${last?"Ver resultado":"Siguiente"} →</button></div>`;
+  ft.innerHTML=`<span class="gic" aria-hidden="true">${ok?"✓":"✗"}</span><div class="gtx"><b>${ok?"¡Correcto!":(q.type==="mc"?"No era esa.":"Casi.")} <em>${p?`+${p}`:"0"} pts</em></b><span class="gwhy">${extra?esc(extra)+" ":""}${q.why||""}</span></div><div class="gbt">${q.open?`<button class="btn small" id="gmopen" type="button">Ficha</button>`:""}<button class="btn small gauto" id="gmauto" type="button" aria-pressed="${gmAutoOn()}" title="Pasar sola a la siguiente al acertar">Auto: ${gmAutoOn()?"sí":"no"}</button><button class="btn primary gnext${auto?" counting":""}" id="gmnext" type="button">${last?"Ver resultado":"Siguiente"} →</button></div>`;
   const nb=$("#gmnext"),box=$("#gmb");
   const go=()=>{clearTimeout(GM.t);if(GM.leaving)return;GM.leaving=true;box.classList.add("out");setTimeout(()=>{GM.leaving=false;GM.i++;gmDraw()},gmQuick()?0:170)};
   nb.focus({preventScroll:true});nb.onclick=go;
@@ -2006,7 +2183,7 @@ function renderJuegos(){
    <div class="card"><h3 style="font-size:1.1rem">Fuente del día</h3><p class="note" style="margin:4px 0 10px">Una fuente nueva cada día, dos preguntas, hasta 20 puntos.</p>${dd!=null?`<p><b>Hoy: ${dd} / 20</b> ✓</p>`:`<button class="btn primary" data-gm="daily">Jugar ahora</button>`}</div>
    <div class="card"><h3 style="font-size:1.1rem">Reto semanal</h3><p class="note" style="margin:4px 0 10px">Diez preguntas mezcladas, hasta 100 puntos. Cambia cada lunes.</p>${ww!=null?`<p><b>Esta semana: ${ww} / 100</b> ✓</p>`:`<button class="btn primary" data-gm="weekly">Jugar ahora</button>`}</div></div>
   <div class="sech"><h2>Juegos libres</h2><span class="note">Sin límite de partidas</span></div>
-  <div class="actions2">${Object.entries(GAMES).map(([k,x],i)=>`<button class="act2 k${i+1}" data-gm="${k}"><div class="ic">${x.ic}</div><h3>${x.n}</h3><p>${x.d}</p><p class="note" style="margin:6px 0 0">Mejor: ${best(k)} / ${k==="ord"?30:50}</p></button>`).join("")}</div>
+  <div class="actions2">${Object.entries(GAMES).map(([k,x],i)=>`<button class="act2 k${i+1}" data-gm="${k}"><div class="ic">${x.ic}</div><h3>${x.n}</h3><p>${x.d}</p><p class="note" style="margin:6px 0 0">Mejor: ${best(k)} / ${x.mx}</p></button>`).join("")}</div>
   <div class="sech"><h2>Insignias</h2><span class="note">${got} de ${BADGES.length}</span></div>
   <div class="bdg">${BADGES.map(b=>{const[c,t]=b.f(s),on=!!g.badges[b.id];return `<div class="bd ${on?"":"lock"}" title="${esc(b.d)}"><span class="ic" aria-hidden="true">${b.ic}</span><b>${esc(b.n)}</b><span>${on?"✓ "+new Date(g.badges[b.id]).toLocaleDateString("es-ES"):Math.min(c,t)+" / "+t}</span><small>${esc(b.d)}</small></div>`}).join("")}</div>`;
   $$("[data-gm]",V).forEach(b=>b.onclick=()=>gmStart(b.dataset.gm));
@@ -2345,7 +2522,7 @@ function initAlbum(){setTimeout(passIntro,1800);
 
 /* ---------- v13: estadísticas personales ---------- */
 function ST_(){const g=G();const s=g.st&&typeof g.st==="object"?g.st:(g.st={});s.bt=s.bt||{};s.bg=s.bg||{};s.snap=s.snap||{};s.min=s.min||{};return s}
-const qTema=q=>(q.doc&&q.doc.tema)||(q.open&&DOCM[q.open]&&DOCM[q.open].tema)||(q.person&&CM[q.person]&&CM[q.person].tema)||null;
+const qTema=q=>q.tema||(q.doc&&q.doc.tema)||(q.open&&DOCM[q.open]&&DOCM[q.open].tema)||(q.person&&CM[q.person]&&CM[q.person].tema)||null;
 function statRec(q,ok){const s=ST_(),k=q.kind||"x",t=qTema(q);
   const a=s.bg[k]||(s.bg[k]=[0,0]);a[1]++;if(ok)a[0]++;
   if(t){const b=s.bt[t]||(s.bt[t]=[0,0]);b[1]++;if(ok)b[0]++}
