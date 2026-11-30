@@ -1235,7 +1235,7 @@ function route(){
 function routeNow(){
   let v=(location.hash||"#inicio").slice(1);const qi=v.indexOf("?"),qs=qi<0?"":v.slice(qi+1);if(qi>=0)v=v.slice(0,qi);if(!$("#v-"+v))v="inicio";
   if(v==="linea"&&qs&&window.lineaPend){const q=new URLSearchParams(qs),o={};if(q.get("k"))o.k=q.get("k");else if(q.get("t"))o.t=+q.get("t");else if(q.get("y")!=null&&q.get("y")!==""&&!isNaN(+q.get("y")))o.y=+q.get("y");lineaPend(o)}
-  $$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  $$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));if(v==="inicio"&&window.renderExc)renderExc();
   $$("nav.mainnav [data-v]").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));navSync(v);
   if(v==="linea")renderLinea();else if(window.lineaStop)lineaStop();
   if(v==="anyo"&&window.renderAnyo){const q=new URLSearchParams(qs);renderAnyo({y:q.get("y")})}
@@ -1811,9 +1811,16 @@ function efeToday(){const d=new Date(),dd=d.getDate(),mm=d.getMonth()+1;const hi
   return{hoy:false,list:best?[best]:[],en:bd}}
 const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const efeTxt=e=>`${e[0]} de ${MESES[e[1]-1]} de ${e[2]}`;
+function examCountHTML(){
+  const pl=ST.plan||{},tgt=parseDay(pl.f);
+  if(tgt==null)return`<button class="lnk examset" data-go-plan="1">Fijar la fecha del examen y elegir temario</button>`;
+  const left=tgt-dayNum();if(left<0)return"";
+  const sel=planSel(),ds=DOCS.filter(d=>sel.has(d.tema)),dom=ds.filter(d=>pgOf(d.id).s===1).length,dp=ds.length?Math.round(dom/ds.length*100):0;
+  return`<div class="exc"><div class="exn"><b>${left===0?"Hoy":left}</b>${left===0?"":`<span>${left===1?"día":"días"}</span>`}</div><div class="exi"><span class="exl">Tu examen</span><p><b>${esc(planSelLbl(sel))}</b> · ${dp} % dominado</p><button class="lnk" data-go-plan="1">Ver el plan</button></div></div>`}
 function efeHTML(max){const r=efeToday();if(!r.list.length||(max&&!r.hoy&&r.en>max))return"";
   return `<div class="efe"><div class="ef1"><span class="eyebrow" style="margin:0">${r.hoy?"Tal día como hoy":"Próxima efeméride · en "+r.en+(r.en===1?" día":" días")}</span>${r.list.slice(0,1).map(e=>`<p><b>${efeTxt(e)}.</b> ${esc(e[3])}</p>`).join("")}<button class="lnk" data-go-efe="1">${r.list.length>1?"+"+(r.list.length-1)+" más · ":""}Todas las efemérides</button></div></div>`}
-function renderEf(){const el=$("#efx");if(!el)return;el.innerHTML=efeHTML(14);$$("[data-go-efe]",el).forEach(b=>b.onclick=()=>go("efemerides"))}
+function renderExc(){const ex=$("#exx");if(!ex)return;ex.innerHTML=examCountHTML();$$("[data-go-plan]",ex).forEach(b=>b.onclick=()=>openTaller("plan"))}
+function renderEf(){renderExc();const el=$("#efx");if(!el)return;el.innerHTML=efeHTML(14);$$("[data-go-efe]",el).forEach(b=>b.onclick=()=>go("efemerides"))}
 
 /* ---------- v7: motor de juegos ---------- */
 let GM=null;
@@ -2677,7 +2684,7 @@ function renderInicio(){
   $("#v-inicio").innerHTML=`
   <div class="hero2">
    <div class="hcol"><span class="eyebrow">2.º de Bachillerato · PAU Madrid 2026-27</span><h1>Historia de <em>España</em></h1>
-    <div id="efx"></div>
+    <div id="efx"></div><div id="exx"></div>
     <div class="cta"><button class="btn primary big" data-go="examenes">Generar un examen</button><button class="btn big" data-go="fuentes">Explorar las fuentes</button></div></div>
    <div class="hcar" id="hcar">${car.map((d,i)=>`<button class="hs ${i?"":"on"}" data-id="${d.id}" aria-label="${esc(d.titulo)}"><div class="hbg"${i?` data-f="${d.imgs[0].f}"`:` style="background-image:url('${d.imgs[0].f}')"`}></div><img ${i?`data-f="${d.imgs[0].f}"`:`src="${d.imgs[0].f}" fetchpriority="high"`} alt="${esc(d.imgs[0].cap||d.titulo)}" decoding="async"><div class="hcap"><b>${esc(d.titulo.length>74?d.titulo.slice(0,72)+"…":d.titulo)}</b><span>${d.tipo} · Epígrafe ${d.ep}${d.year!=null?" · "+fy(d.year):""}</span></div></button>`).join("")}<div class="hdots">${car.map((d,i)=>`<i data-i="${i}" class="${i?"":"on"}"></i>`).join("")}</div></div>
   </div>
@@ -2688,6 +2695,7 @@ function renderInicio(){
     return `<div class="ev ${c}"><h3>${n}</h3><div class="sub">${sub}</div><div class="evt">${ts.length>1?"Temas "+ts[0]+" a "+ts[ts.length-1]:""}</div><p class="note" style="margin:0 0 12px">${a} textos · ${f} fuentes · ${np} personajes · ${eps.length} epígrafes</p><div class="row"><button class="btn primary small" data-std="${s}">Generar examen</button><button class="btn small" data-pool="textos" data-b="${b}">Textos</button><button class="btn small" data-pool="fuentes" data-b="${b}">Fuentes</button></div></div>`}).join("")}</div>
   <div class="route rv">${TEMAS.map(t=>`<button class="rt ${t.bloque}" data-tm="${t.n}" title="${esc(t.n+". "+t.nombre)}">${t.n}</button>`).join("")}</div>`;
   const V=$("#v-inicio");
+  renderExc();
   $$("[data-go]",V).forEach(b=>b.onclick=()=>go(b.dataset.go));
   $$("[data-std]",V).forEach(b=>b.onclick=()=>{go("examenes");runStd(b.dataset.std)});
   $$("[data-pool]",V).forEach(b=>b.onclick=()=>openPool(b.dataset.pool,{b:b.dataset.b}));
