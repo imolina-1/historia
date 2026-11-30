@@ -82,6 +82,60 @@ async function compartir(id,btn){
   finally{if(btn){btn.disabled=false;btn.textContent=btn.dataset.t||"Compartir cromo"}}
 }
 window.hdeCompartir=compartir;
+
+/* ---------- compartir mi perfil (rango, racha, álbum y legendarias) ---------- */
+async function perfilCanvas(){
+  try{await Promise.all([document.fonts.load('italic 500 70px Newsreader'),document.fonts.load('700 30px Inter'),document.fonts.load('600 30px Inter')])}catch(e){}
+  const W=1080,H=1350,r=rank(),A=AL(),own=A.own||{},tot=CARDS.length,got=alCount(),g=G();
+  const leg=CARDS.filter(p=>own[p.id]&&alRar(p)===3).sort((a,b)=>own[b.id]-own[a.id]).slice(0,4);
+  const nLeg=CARDS.filter(p=>own[p.id]&&alRar(p)===3).length,bd=BADGES.filter(b=>g.badges[b.id]).length;
+  const cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+  const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#241a10");bg.addColorStop(1,"#0c0805");x.fillStyle=bg;rr(x,0,0,W,H,56);x.fill();
+  const go=x.createLinearGradient(0,0,W,H);go.addColorStop(0,"#fff0b8");go.addColorStop(.5,"#d9a653");go.addColorStop(1,"#fff0b8");
+  x.strokeStyle=go;x.lineWidth=10;rr(x,10,10,W-20,H-20,50);x.stroke();x.globalAlpha=.45;x.lineWidth=2;rr(x,34,34,W-68,H-68,36);x.stroke();x.globalAlpha=1;
+  const sp=(t,px)=>{if("letterSpacing" in x)x.letterSpacing=px+"px";return t};
+  x.textAlign="center";x.textBaseline="alphabetic";
+  x.font='600 26px Inter, system-ui, sans-serif';x.fillStyle="#d9a653";x.fillText(sp("HISTORIA DE ESPAÑA · PAU",6),W/2,104);sp("",0);
+  // sello de rango
+  const cx=W/2,cy=270;const rg=x.createRadialGradient(cx-30,cy-30,10,cx,cy,120);rg.addColorStop(0,"#3a2a12");rg.addColorStop(1,"#120c05");
+  x.shadowColor="rgba(240,194,79,.6)";x.shadowBlur=50;x.fillStyle=rg;x.beginPath();x.arc(cx,cy,118,0,7);x.fill();x.shadowBlur=0;
+  x.strokeStyle=go;x.lineWidth=8;x.beginPath();x.arc(cx,cy,118,0,7);x.stroke();
+  x.font='110px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.fillStyle="#fff";x.fillText(["🪶","📜","🗄","🧭","🔍","🏺","🎓","🏛"][r.i],cx,cy+38);
+  // rango
+  let fs=118;const nm=r.name;x.font=`italic 500 ${fs}px Newsreader, Georgia, serif`;while(x.measureText(nm).width>W-160&&fs>56){fs-=4;x.font=`italic 500 ${fs}px Newsreader, Georgia, serif`}
+  x.fillStyle="#fff";x.fillText(nm,cx,500);
+  x.font='700 30px Inter, system-ui, sans-serif';x.fillStyle="#f2dc9c";x.fillText(sp(r.xp.toLocaleString("es-ES")+" XP",4),cx,552);sp("",0);
+  // cifras
+  const cols=[[String(streak()),"días seguidos"],[got+" / "+tot,"cromos"],[String(bd),"insignias"]];
+  cols.forEach((c,i)=>{const px=W/2+(i-1)*300;x.font='700 66px Inter, system-ui, sans-serif';x.fillStyle="#fff";x.fillText(c[0],px,690);x.font='600 22px Inter, system-ui, sans-serif';x.fillStyle="#d9a653";x.fillText(sp(c[1].toUpperCase(),3),px,730);sp("",0)});
+  // barra del álbum
+  const bx=120,bw=W-240,by=790;x.fillStyle="rgba(255,255,255,.12)";rr(x,bx,by,bw,16,8);x.fill();x.fillStyle=go;rr(x,bx,by,Math.max(16,bw*got/Math.max(1,tot)),16,8);x.fill();
+  // legendarias
+  x.font='700 24px Inter, system-ui, sans-serif';x.fillStyle="#f0c24f";x.fillText(sp(nLeg?`★★★ MIS LEGENDARIAS · ${nLeg}`:"★★★ LEGENDARIAS",5),cx,886);sp("",0);
+  const cw=216,chh=290,gap=24,x0=(W-(4*cw+3*gap))/2,y0=920;
+  for(let i=0;i<4;i++){const p=leg[i],ax=x0+i*(cw+gap);
+    x.save();rr(x,ax,y0,cw,chh,18);x.clip();
+    if(p){const im=await loadImg(p.img);
+      if(im){const s=Math.max(cw/im.width,chh/im.height),w=im.width*s,h=im.height*s;x.drawImage(im,ax+(cw-w)/2,y0,w,h)}
+      else{const f=x.createLinearGradient(0,y0,0,y0+chh);f.addColorStop(0,"#3a2a18");f.addColorStop(1,"#120c07");x.fillStyle=f;x.fillRect(ax,y0,cw,chh);x.fillStyle="#f0c24f";x.font='italic 500 90px Newsreader, Georgia, serif';x.fillText((clean(p.nombre).match(/[A-ZÁÉÍÓÚÑ]/g)||["H"]).slice(0,2).join(""),ax+cw/2,y0+chh/2+26)}
+      const sh=x.createLinearGradient(0,y0+chh*.55,0,y0+chh);sh.addColorStop(0,"rgba(0,0,0,0)");sh.addColorStop(1,"rgba(8,5,3,.92)");x.fillStyle=sh;x.fillRect(ax,y0+chh*.45,cw,chh*.55);
+      x.fillStyle="#fff";x.font='italic 500 25px Newsreader, Georgia, serif';wrap(x,clean(p.nombre),cw-24,2).forEach((s,k,a)=>x.fillText(s,ax+cw/2,y0+chh-16-(a.length-1-k)*28))}
+    else{x.fillStyle="rgba(255,255,255,.05)";x.fillRect(ax,y0,cw,chh);x.fillStyle="rgba(240,194,79,.35)";x.font='700 44px Inter, system-ui, sans-serif';x.fillText("★",ax+cw/2,y0+chh/2+14)}
+    x.restore();x.strokeStyle=p?go:"rgba(240,194,79,.3)";x.lineWidth=p?5:2;if(!p)x.setLineDash([8,8]);rr(x,ax,y0,cw,chh,18);x.stroke();x.setLineDash([])}
+  x.font='600 24px Inter, system-ui, sans-serif';x.fillStyle="#d9a653";x.fillText(sp("HISTORIAPAU.PAGES.DEV",5),W/2,H-62);sp("",0);
+  return cv}
+async function compartirPerfil(btn){
+  if(btn){btn.disabled=true;btn.dataset.t=btn.textContent;btn.textContent="Preparando…"}
+  try{const cv=await perfilCanvas(),r=rank();
+    const blob=await new Promise(res=>cv.toBlob(res,"image/png"));if(!blob)throw 0;
+    const f=new File([blob],"mi-perfil-historia.png",{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"Historia de España · PAU",text:"Soy "+r.name+" en Historia de España · PAU"});return}catch(e){if(e&&e.name==="AbortError")return}}
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+    if(typeof toast==="function")toast("Perfil guardado como imagen");
+  }catch(e){if(typeof toast==="function")toast("No se ha podido crear la imagen.")}
+  finally{if(btn){btn.disabled=false;btn.textContent=btn.dataset.t||"Compartir mi perfil"}}}
+window.hdeCompartirPerfil=compartirPerfil;window.hdePerfilCanvas=perfilCanvas;
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sharep]");if(b){e.preventDefault();compartirPerfil(b)}});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-share]");if(b){e.preventDefault();compartir(b.dataset.share,b)}});
 
 /* ---------- ajustes ---------- */

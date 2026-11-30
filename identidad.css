@@ -841,3 +841,33 @@ a.pu-tick,.pu-tick{border-radius:22px;max-width:100%;box-sizing:border-box;paddi
 .pu-tick .go{flex:0 0 auto}
 /* resultado de la partida: centrado en vertical */
 #gm #gmb .fend{margin:auto 0;padding:12px 0}
+
+/* podio de la clasificación */
+.podio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:end;margin:22px 0 6px;max-width:640px}
+.pd{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;min-width:0}
+.pd .pdm{font-size:2.1rem;line-height:1}
+.pd b{font:700 1.02rem var(--sans,system-ui);overflow-wrap:anywhere}
+.pd small{color:var(--muted);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
+.pd .pdb{display:flex;align-items:flex-start;justify-content:center;width:100%;margin-top:8px;border-radius:12px 12px 0 0;padding-top:6px;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 2px 0 var(--ink);transform-origin:bottom}
+.pd .pdb i{font:300 2.4rem/1 var(--serif,Georgia,serif);font-style:normal;color:#2a1d08}
+.pd.p1 .pdb{height:116px;background:linear-gradient(#f6d77a,#c98f1f)}
+.pd.p2 .pdb{height:86px;background:linear-gradient(#eef2f7,#a9b3c2)}
+.pd.p3 .pdb{height:64px;background:linear-gradient(#e8b685,#a8672f)}
+.pd.me b,.pd.me small{color:var(--ink)}.pd.me .pdb{outline:3px solid var(--ink);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){.pd .pdb{animation:pdup .7s cubic-bezier(.2,.9,.3,1) both}.pd.p2 .pdb{animation-delay:.1s}.pd.p3 .pdb{animation-delay:.2s}.pd .pdm{animation:pdm .5s .5s both}
+@keyframes pdup{from{transform:scaleY(.05)}}@keyframes pdm{from{opacity:0;transform:translateY(8px) scale(.8)}}}
+.lbk[start]{margin-top:14px}
+/* subida de rango */
+dialog.rku{border:2px solid var(--ink);border-radius:20px;padding:0;width:min(400px,92vw);background:var(--surface,#fffdf8);color:var(--ink);box-shadow:8px 8px 0 var(--gold,#ffc933);overflow:hidden}
+dialog.rku::backdrop{background:rgba(20,14,8,.62);backdrop-filter:blur(2px)}
+.rku .rkw{padding:30px 24px 24px;text-align:center}
+.rku .rkr{width:116px;height:116px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;font-size:3.4rem;background:radial-gradient(circle at 35% 30%,#3a2a12,#120c05);box-shadow:0 0 0 5px #c98f1f,0 0 0 9px rgba(240,194,79,.35),0 0 44px rgba(240,194,79,.55)}
+.rku h2{font:400 2.3rem/1.05 var(--serif,Georgia,serif);margin:4px 0 6px}
+.rku .rkf{margin:0 0 6px;color:var(--muted)}.rku .rkf b{color:var(--ink)}
+.rku .row{margin-top:16px;gap:10px}
+@media(prefers-reduced-motion:no-preference){.rku[open] .rkr{animation:rkpop .8s cubic-bezier(.2,1.5,.4,1) both}.rku[open] h2{animation:rkup .5s .35s both}@keyframes rkpop{from{transform:scale(.2) rotate(-25deg);opacity:0}}@keyframes rkup{from{opacity:0;transform:translateY(10px)}}}
+/* época completa en el álbum */
+.alt.done{border-top:3px solid #c98f1f;border-image:linear-gradient(90deg,#9a6a14,#f6d77a,#c98f1f,#f6d77a,#9a6a14) 1;background:linear-gradient(90deg,rgba(240,194,79,.16),transparent 60%)}
+.alt.done .n{color:#e8b53a;-webkit-text-stroke:0}
+.alt.done h2{background:linear-gradient(100deg,#8a5d10,#e8b53a 40%,#8a5d10 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.alt.done .k.full{color:#2a1d08;background:linear-gradient(100deg,#f6d77a,#e0a92f);padding:5px 10px;border-radius:99px;letter-spacing:.1em}

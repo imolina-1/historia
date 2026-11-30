@@ -1786,8 +1786,18 @@ const BADGES=[
  ["cl","✨","Cromo legendario","Consigue un cromo legendario.",s=>[s.legs,1]]
 ].map(b=>({id:b[0],ic:b[1],n:b[2],d:b[3],f:b[4]}));
 let BTM=null;
+const RK_IC=["🪶","📜","🗄","🧭","🔍","🏺","🎓","🏛"];
+function rankUp(){const g=G(),r=rank();if(g.rk==null){g.rk=r.i;LS.set("state",ST);return}if(r.i<=g.rk)return;
+  const prev=RANKS[g.rk][1];g.rk=r.i;LS.set("state",ST);rkShow(r,prev)}
+function rkShow(r,prev){
+  let dl=$("#rku");if(!dl){dl=document.createElement("dialog");dl.id="rku";dl.className="rku";dl.setAttribute("aria-label","Nuevo rango");document.body.appendChild(dl)}
+  dl.innerHTML=`<div class="rkw"><div class="rkr" aria-hidden="true"><span>${RK_IC[r.i]}</span></div><p class="eyebrow" style="margin:0">Nuevo rango</p><h2>${esc(r.name)}</h2>${prev?`<p class="rkf">${esc(prev)} <span aria-hidden="true">→</span> <b>${esc(r.name)}</b></p>`:""}<p class="note">${r.xp} XP${r.next?` · faltan ${r.next-r.xp} para «${esc(r.nname)}»`:" · rango máximo"}</p><div class="row" style="justify-content:center"><button class="btn primary" id="rkok" type="button">Seguir</button><button class="btn" type="button" data-sharep>Compartir</button></div></div>`;
+  dl.onclose=()=>{if((location.hash||"").slice(1)==="juegos")renderJuegos()};
+  $("#rkok").onclick=()=>dl.close();if(!dl.open)dl.showModal();$("#rkok").focus({preventScroll:true});
+  fxConfetti(dl);try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}
 function checkBadges(){
   clearTimeout(BTM);BTM=setTimeout(()=>{
+    try{rankUp()}catch(e){}
     try{const g=G(),s=gstats(),fresh=[];
       for(const b of BADGES){if(g.badges[b.id])continue;const[c,t]=b.f(s);if(c>=t){g.badges[b.id]=Date.now();fresh.push(b)}}
       if(fresh.length){if(g.init)toast("Nueva insignia: "+fresh.map(b=>b.n).join(", "));g.init=1;LS.set("state",ST);if(typeof pushRemote==="function")setTimeout(pushRemote,1500);const v=(location.hash||"").slice(1);if(v==="juegos")renderJuegos()}
@@ -1979,7 +1989,7 @@ function renderJuegos(){
   const best=k=>g.log.filter(e=>e.k===k).reduce((m,e)=>Math.max(m,e.pts),0);
   V.innerHTML=`<div class="vh"><h1>Juegos</h1><p>Retos diarios, partidas libres, insignias y rangos.</p></div>
   <div class="card rank"><div class="rb2" aria-hidden="true">${["🪶","📜","🗄","🧭","🔍","🏺","🎓","🏛"][r.i]}</div><div style="flex:1;min-width:220px"><div class="eyebrow" style="margin:0">Tu rango</div><h2 style="font-size:1.5rem;margin:2px 0 6px">${esc(r.name)}</h2><div class="pbar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div><p class="note" style="margin:6px 0 0">${r.xp} XP${r.next?` · faltan ${r.next-r.xp} para «${esc(r.nname)}»`:" · rango máximo"}</p></div>
-   <div class="stats4" style="margin:0;flex:1;min-width:240px"><div class="stt"><b>${streak()}</b><span>días seguidos</span></div><div class="stt"><b>${got}<small style="font-size:.9rem;color:var(--muted)"> / ${BADGES.length}</small></b><span>insignias</span></div></div></div>
+   <div class="stats4" style="margin:0;flex:1;min-width:240px"><div class="stt"><b>${streak()}</b><span>días seguidos</span></div><div class="stt"><b>${got}<small style="font-size:.9rem;color:var(--muted)"> / ${BADGES.length}</small></b><span>insignias</span></div></div><button class="btn small" type="button" data-sharep style="align-self:flex-end">Compartir mi perfil</button></div>
   ${albumBanner()}
   ${lbBanner()}
   <a id="pulsoT" hidden></a>
@@ -2106,7 +2116,7 @@ function renderAlbum(){
    <label>Rareza<select id="alr"><option value="">Todas</option><option value="1">★ Común</option><option value="2">★★ Rara</option><option value="3">★★★ Legendaria</option></select></label>
    <label>Categoría<select id="alc"><option value="">Todas</option>${Object.entries(ACATS).map(([c,v])=>`<option value="${c}">${esc(v[0])}</option>`).join("")}</select></label>
    <span class="note">${L.length} cromos a la vista</span></div>
-  ${groups.map(g=>`<div class="alt"><span class="n">${g.t.n}</span><h2>${esc(g.t.nombre)}</h2><span class="k${g.got===g.all?" full":""}">${g.got} / ${g.all}${g.got===g.all?" · completo":""}</span></div><div class="algrid">${g.sh.map(p=>cromo(p,{owned:!!own[p.id]})).join("")}</div>`).join("")||`<p class="muted" style="margin-top:24px">Ningún cromo con esos filtros.</p>`}
+  ${groups.map(g=>`<div class="alt${g.got===g.all?" done":""}"><span class="n">${g.t.n}</span><h2>${esc(g.t.nombre)}</h2><span class="k${g.got===g.all?" full":""}">${g.got===g.all?`✓ Completa · ${g.all}`:`${g.got} / ${g.all}`}</span></div><div class="algrid">${g.sh.map(p=>cromo(p,{owned:!!own[p.id]})).join("")}</div>`).join("")||`<p class="muted" style="margin-top:24px">Ningún cromo con esos filtros.</p>`}
   <p class="alleg"><b>Sobres y polvo.</b> Cada sobre trae ${PK_N} cromos. Con ${PK_LOTE} sobres o más puedes abrirlos de golpe: se gastan los ${PK_LOTE} y salen también ${PK_N} cromos, pero con muchas más probabilidades de raras y legendarias (al menos 1 legendaria y ${PK_MIN} raras o mejores). Un cromo repetido se convierte en polvo (${DUST[1]} si es común, ${DUST[2]} si es rara, ${DUST[3]} si es legendaria). Con polvo puedes canjear cualquier cromo que te falte: pulsa su casilla en gris (${COST[1]} común, ${COST[2]} rara, ${COST[3]} legendaria).</p>
   <p class="alleg"><b>Cómo se reparten las rarezas.</b> ★★★ legendaria: personaje que protagoniza varios epígrafes del temario. ★★ rara: pertenece a una categoría poco numerosa (cultura, pensamiento, religiosos, exploradores, movimiento obrero o extranjeros). ★ común: el resto. Los cromos siguen el orden cronológico de nacimiento.</p>`;
   $("#ale").value=ALF.e;$("#alr").value=ALF.r;$("#alc").value=ALF.c;
@@ -2236,6 +2246,10 @@ function lbRow(r,i,tab,me,mx){
    main={xpT:`${nf(r.xp)} XP`,wk:`+${nf(r.wxp)} esta semana`,streak:`${r.streak} ${r.streak===1?"día":"días"}`,cards:`${r.cards} cromos`}[tab],
    sub={xpT:`racha ${r.streak} · ${r.cards} cromos`,wk:`${nf(r.xp)} XP en total`,streak:`${nf(r.xp)} XP`,cards:`${nf(r.xp)} XP`}[tab];
   return `<li class="lbr${mine?" me":""}${i<3?" top":""}"><span class="lbn">${i+1}</span><span class="lba"><span class="lbb" aria-hidden="true"><i style="width:${mx?Math.max(3,Math.round(100*v/mx)):3}%"></i></span><small>${mine?"<b>Tú</b> · ":""}${sub}</small></span><span class="lbv">${main}</span></li>`}
+function lbMine(r,me){return !!(me&&r.xp===me.xp&&r.streak===me.streak&&r.cards===me.cards&&r.mins===me.mins&&r.wxp===me.wxp)}
+function lbPodium(list,tab,me){
+  const val=r=>({xpT:`${nf(r.xp)} XP`,wk:`+${nf(r.wxp)} XP`,streak:`${r.streak} ${r.streak===1?"día":"días"}`,cards:`${r.cards} cromos`}[tab]);
+  return `<div class="podio" role="list" aria-label="Los tres primeros">${[1,0,2].map(i=>{const r=list[i],m=lbMine(r,me);return `<div class="pd p${i+1}${m?" me":""}" role="listitem"><span class="pdm" aria-hidden="true">${["🥇","🥈","🥉"][i]}</span><b>${val(r)}</b><small>${m?"Tú":`${i+1}.º puesto`}</small><span class="pdb"><i>${i+1}</i></span></div>`}).join("")}</div>`}
 function renderClasif(){
   const V=$("#v-clasif");if(!V)return;
   const l=LBg(),on=!!(l&&l.on),d=LBS.d,tab=LBS.tab;
@@ -2252,7 +2266,7 @@ function renderClasif(){
   <div class="lbf"><div class="tlseg" role="tablist" aria-label="Clasificación">${tabs.map(([k,n])=>`<button class="seg" role="tab" data-lt="${k}" aria-current="${tab===k}">${n}</button>`).join("")}</div>
    <button class="btn small" id="lbrf" style="margin-left:auto" type="button">${LBS.busy?"Cargando…":"Refrescar"}</button></div>
   ${me&&rk?`<p class="note" style="margin:10px 0 0">Tu puesto en esta lista: <b>${rk}</b>.</p>`:""}
-  ${list.length?`<ol class="lbk">${list.map((r,i)=>lbRow(r,i,tab,me,Math.max(1,...list.map(x=>({xpT:x.xp,wk:x.wxp,streak:x.streak,cards:x.cards}[tab])))) ).join("")}</ol>`:`<p class="muted" style="margin-top:18px">${LBS.busy?"Cargando…":(d?"Todavía no hay nadie en esta lista.":"")}</p>`}`;
+  ${list.length?`${list.length>=3?lbPodium(list,tab,me):""}${list.length>3||list.length<3?`<ol class="lbk"${list.length>3?' start="4"':''}>${list.slice(list.length>=3?3:0).map((r,i)=>lbRow(r,i+(list.length>=3?3:0),tab,me,Math.max(1,...list.map(x=>({xpT:x.xp,wk:x.wxp,streak:x.streak,cards:x.cards}[tab])))) ).join("")}</ol>`:""}`:`<p class="muted" style="margin-top:18px">${LBS.busy?"Cargando…":(d?"Todavía no hay nadie en esta lista.":"")}</p>`}`;
   if(window.PULSO)PULSO.render($("#pulso"));
   $$("[data-lt]",V).forEach(b=>b.onclick=()=>{LBS.tab=b.dataset.lt;renderClasif()});
   $("#lbrf").onclick=()=>lbLoad();
