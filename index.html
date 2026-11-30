@@ -1060,7 +1060,7 @@ dialog#pk::backdrop{background:#0e0b08}
     <div class="nv-i"><button type="button" class="nv nv-g" aria-haspopup="true" aria-expanded="false">Estudiar<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m2 3.5 3 3 3-3"/></svg></button><div class="nv-m" role="menu">
       <button type="button" role="menuitem" data-v="textos"><i>I</i><b>Textos</b><span>Comentarios con clave de corrección</span></button><button type="button" role="menuitem" data-v="fuentes"><i>II</i><b>Fuentes históricas</b><span>Mapas, cuadros, carteles y fotografías</span></button><button type="button" role="menuitem" data-v="personajes"><i>III</i><b>Personajes</b><span>Semblanzas con fechas y enlaces</span></button><button type="button" role="menuitem" data-v="tiempo"><i>IV</i><b>Cronología</b><span>Hitos por tema y epígrafe</span></button><button type="button" role="menuitem" data-v="linea"><i>V</i><b>Línea del tiempo</b><span>Año a año, con hitos, personajes y mundo</span></button><button type="button" role="menuitem" data-v="anyo"><i>VI</i><b>Un año</b><span>Mapa, España, mundo y arte en una pantalla</span></button><button type="button" role="menuitem" data-v="efemerides"><i>VII</i><b>Efemérides</b><span>Qué pasó cada día del año</span></button><button type="button" role="menuitem" data-v="radar"><i>VIII</i><b>Radar PAU</b><span>Qué ha caído en la PAU, epígrafe a epígrafe</span></button></div></div>
     <div class="nv-i"><button type="button" class="nv nv-g" aria-haspopup="true" aria-expanded="false">Practicar<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m2 3.5 3 3 3-3"/></svg></button><div class="nv-m" role="menu">
-      <button type="button" role="menuitem" data-v="examenes"><i>I</i><b>Exámenes</b><span>Evaluaciones y ordinario, con solucionario</span></button><button type="button" role="menuitem" data-v="simulacro"><i>II</i><b>Comentario cronometrado</b><span>Comenta un documento con cronómetro</span></button><button type="button" role="menuitem" data-v="juegos"><i>III</i><b>Juegos</b><span>Retos diarios, insignias y rangos</span></button><button type="button" role="menuitem" data-v="taller"><i>IV</i><b>Taller</b><span>Plan, comentario, esquemas y chuleta</span></button><button type="button" role="menuitem" data-v="album"><i>V</i><b>Álbum</b><span>Cromos de personajes y sobres</span></button><button type="button" role="menuitem" data-v="clasif"><i>VI</i><b>Clasificación</b><span>Compite con tu clase, de forma anónima</span></button></div></div>
+      <button type="button" role="menuitem" data-v="examenes"><i>I</i><b>Exámenes</b><span>Evaluaciones y ordinario, con solucionario</span></button><button type="button" role="menuitem" data-v="simulacro"><i>II</i><b>Comentario cronometrado</b><span>Comenta un documento con cronómetro</span></button><button type="button" role="menuitem" data-v="juegos"><i>III</i><b>Juegos</b><span>Retos diarios, insignias y rangos</span></button><button type="button" role="menuitem" data-v="taller"><i>IV</i><b>Taller</b><span>Plan, comentario, esquemas y hoja de repaso</span></button><button type="button" role="menuitem" data-v="album"><i>V</i><b>Álbum</b><span>Cromos de personajes y sobres</span></button><button type="button" role="menuitem" data-v="clasif"><i>VI</i><b>Clasificación</b><span>Compite con tu clase, de forma anónima</span></button></div></div>
     <button type="button" class="nv" data-v="estudio">Mi estudio</button>
   </nav>
   <div class="tools">
@@ -1571,7 +1571,7 @@ function initViewer(){
 /* ---------- v6: tarjetas de repaso espaciado ---------- */
 const SRSI=[0,1,3,7,16,35];
 function deckItems(o){
-  const ts=o.ev?new Set(D.presets["Evaluación "+o.ev]):null,ok=t=>!ts||ts.has(t),out=[];
+  const ts=o.ts?new Set(o.ts):(o.ev?new Set(D.presets["Evaluación "+o.ev]):null),ok=t=>!ts||ts.has(t),out=[];
   if(o.p)PEOPLE.filter(p=>ok(p.tema)).forEach(p=>out.push({key:"p:"+p.id,type:"p",p}));
   if(o.e)EVS.forEach(e=>{if(ok(e.tema))out.push({key:"e:"+e.tema+":"+e.y+":"+nrm(e.t).replace(/\W+/g,"").slice(0,24),type:"e",e})});
   if(o.f)DOCS.filter(d=>d.kind==="fuente"&&d.imgs.length&&ok(d.tema)).forEach(d=>out.push({key:"f:"+d.id,type:"f",d}));
@@ -2367,12 +2367,12 @@ function speakDoc(id,btn){speakText(docVoice(DOCM[id]),btn)}
 
 /* ---------- v7: Taller ---------- */
 let TKTAB=LS.get("tktab","plan");
-const TKT=[["plan","Plan hasta el examen"],["com","Comentario"],["esq","Esquemas"],["cmp","Comparador"],["chu","Chuleta"],["nota","Nota PAU"]];
+const TKT=[["plan","Plan hasta el examen"],["com","Comentario"],["esq","Esquemas"],["cmp","Comparador"],["chu","Hoja de repaso"],["nota","Nota PAU"]];
 function openTaller(tab){TKTAB=tab;LS.set("tktab",tab);if((location.hash||"#inicio")==="#taller")renderTaller();else go("taller")}
 function renderTaller(){
   const V=$("#v-taller");if(!V)return;
   stopSpeak();
-  V.innerHTML=`<div class="vh"><h1>Taller</h1><p>Planifica, comenta, esquematiza, compara y prepara tu chuleta.</p></div>
+  V.innerHTML=`<div class="vh"><h1>Taller</h1><p>Planifica, comenta, esquematiza, compara y prepara tu hoja de repaso.</p></div>
   <div class="tkseg" role="tablist" aria-label="Herramientas">${TKT.map(([k,n])=>`<button role="tab" data-tk="${k}" aria-selected="${k===TKTAB}">${n}</button>`).join("")}</div><div id="tkb"></div>`;
   $$("[data-tk]",V).forEach(b=>b.onclick=()=>{TKTAB=b.dataset.tk;LS.set("tktab",TKTAB);renderTaller()});
   ({plan:tkPlan,com:tkCom,esq:tkEsq,cmp:tkCmp,chu:tkChu,nota:window.tkNota}[TKTAB]||tkPlan)($("#tkb"))}
@@ -2381,48 +2381,72 @@ const taSave=(ta,fn,ms=700)=>{let tm=null;ta.addEventListener("input",()=>{clear
 
 /* --- plan --- */
 const parseDay=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?Math.round(Date.UTC(+m[1],+m[2]-1,+m[3])/864e5):null};
+const PLPRE=[["Evaluación 1","1.ª evaluación"],["Evaluación 2","2.ª evaluación"],["Evaluación 3","3.ª evaluación"],["Todo el temario","Todo el temario"]];
+function planSel(){const a=(ST.plan||{}).tm;return new Set(Array.isArray(a)?a.filter(n=>TEMAS.some(t=>t.n===n)):TEMAS.map(t=>t.n))}
+const sameSet=(a,b)=>a.size===b.size&&[...a].every(x=>b.has(x));
+function planSelLbl(sel){
+  if(!sel.size)return"Ningún tema";
+  const p=PLPRE.find(([k])=>D.presets[k]&&sameSet(new Set(D.presets[k]),sel));if(p)return p[1];
+  const a=[...sel].sort((x,y)=>x-y),runs=[];a.forEach(n=>{const r=runs[runs.length-1];if(r&&r[1]===n-1)r[1]=n;else runs.push([n,n])});
+  const parts=[];runs.forEach(([x,y])=>{if(x===y)parts.push("T"+x);else if(y===x+1)parts.push("T"+x,"T"+y);else parts.push("T"+x+"–T"+y)});
+  return parts.length>1?parts.slice(0,-1).join(", ")+" y "+parts[parts.length-1]:parts[0]}
 function planCalc(){
   const pl=ST.plan||{},tgt=parseDay(pl.f),today=dayNum();if(tgt==null)return null;
+  const sel=planSel();if(!sel.size)return{empty:true,sel};
   const left=tgt-today;if(left<=0)return{past:true,left};
   const res=left>28?10:(left>14?5:Math.min(3,left-1)),start=today,end=tgt-res,len=Math.max(0,end-start),W=Math.max(1,Math.ceil(len/7)),n=Math.min(7,Math.max(2,+pl.n||5));
-  const need=TEMAS.map(t=>{const ds=DOCS.filter(d=>d.tema===t.n);let w=0;ds.forEach(d=>{const p=pgOf(d.id);w+=p.s===1?.1:(p.s===2?1.3:(p.n>0?.6:1))});return{n:t.n,w:Math.max(w,1.5),total:ds.length,dom:ds.filter(d=>pgOf(d.id).s===1).length}});
+  const need=TEMAS.filter(t=>sel.has(t.n)).map(t=>{const ds=DOCS.filter(d=>d.tema===t.n);let w=0;ds.forEach(d=>{const p=pgOf(d.id);w+=p.s===1?.1:(p.s===2?1.3:(p.n>0?.6:1))});return{n:t.n,w:Math.max(w,1.5),total:ds.length,dom:ds.filter(d=>pgOf(d.id).s===1).length}});
   const S=W*n,sumW=need.reduce((s,x)=>s+x.w,0);let sess=need.map(x=>{const f=S*x.w/sumW;return{n:x.n,k:Math.max(1,Math.floor(f)),fr:f-Math.floor(f)}});
   let tot=sess.reduce((s,x)=>s+x.k,0);
   const byFr=sess.slice().sort((a,b)=>b.fr-a.fr);let g=0;while(tot<S&&g++<500){byFr[g%byFr.length].k++;tot++}
   g=0;while(tot>S&&g++<500){const x=sess.slice().sort((a,b)=>b.k-a.k)[0];if(x.k>1){x.k--;tot--}else break}
   const slots=[];sess.forEach(x=>{for(let i=0;i<x.k;i++)slots.push(x.n)});
   const weeks=[];for(let w=0;w<W;w++){const sl=slots.slice(w*n,(w+1)*n),m=new Map();sl.forEach(t=>m.set(t,(m.get(t)||0)+1));weeks.push({w,from:start+w*7,temas:[...m.entries()]})}
-  return{left,res,W,n,weeks,need,tgt,end,today}}
+  return{left,res,W,n,weeks,need,tgt,end,today,sel}}
 function planToday(P){
   const out=[],cur=P.weeks[0];
-  const due=dueInfo({p:1,e:1,f:1}).due.length;
-  if(P.left<=P.res){out.push({t:`Fase final: faltan ${P.left} ${P.left===1?"día":"días"}. Haz un examen tipo PAU y repasa «Me cuesta».`,b:["Generar examen","examenes"]});if(due)out.push({t:`Tienes ${due} tarjetas por repasar.`,b:["Repasar","rep"]});return out}
-  const tm=cur&&cur.temas.length?cur.temas[(P.today%cur.temas.length)][0]:1;
+  const due=dueInfo({p:1,e:1,f:1,ts:[...P.sel]}).due.length;
+  if(P.left<=P.res){out.push({t:`Fase final: faltan ${P.left} ${P.left===1?"día":"días"}. Haz un examen con ${planSelLbl(P.sel).toLowerCase()} y repasa «Me cuesta».`,b:["Generar examen","examenes"]});if(due)out.push({t:`Tienes ${due} tarjetas por repasar.`,b:["Repasar","rep"]});return out}
+  const tm=cur&&cur.temas.length?cur.temas[(P.today%cur.temas.length)][0]:[...P.sel][0];
   const ds=DOCS.filter(d=>d.tema===tm).map(d=>({d,p:pgOf(d.id)})).filter(x=>x.p.s!==1).sort((a,b)=>(b.p.s===2)-(a.p.s===2)||(a.p.n||0)-(b.p.n||0)).slice(0,3);
   out.push({t:`Tema ${tm}: ${TEMAS.find(t=>t.n===tm).nombre}`,docs:ds.map(x=>x.d.id)});
   if(due)out.push({t:`Repasa ${Math.min(due,12)} tarjetas (hay ${due} vencidas).`,b:["Repasar","rep"]});
   if(P.today%3===0)out.push({t:"Escribe un comentario de texto en el Taller.",b:["Comentar","com"]});
   return out}
 function tkPlan(el){
-  const pl=ST.plan||{},P=planCalc(),tdy=dayKeyN(dayNum());
-  const dom=DOCS.filter(d=>pgOf(d.id).s===1).length;
-  el.innerHTML=`<div class="card"><h2 style="font-size:1.2rem">Tu plan hasta el examen</h2><p class="note" style="margin:4px 0 12px">Pon la fecha del examen y se reparten los temas por semanas según lo que dominas y lo que te cuesta.</p>
-   <div class="row" style="align-items:flex-end"><div class="field"><label for="plf">Fecha del examen</label><input type="date" id="plf" value="${esc(pl.f||"")}" min="${tdy}"></div><div class="field"><label for="pln">Días de estudio por semana</label><select id="pln">${[2,3,4,5,6,7].map(k=>opt(k,k,k===(+pl.n||5))).join("")}</select></div><button class="btn" id="plx"${pl.f?"":" hidden"}>Quitar fecha</button></div></div>
+  const pl=ST.plan||{},tdy=dayKeyN(dayNum());
+  const bc=t=>"var(--"+({A:"a",B:"b",C:"c",D:"d"}[t.bloque]||"a")+")";
+  el.innerHTML=`<div class="card"><h2 style="font-size:1.2rem">Tu plan hasta el examen</h2><p class="note" style="margin:4px 0 12px">Elige qué entra en el examen y su fecha. Los temas se reparten por semanas según lo que dominas y lo que te cuesta.</p>
+   <div class="plsel"><div class="pllb">Temario del examen</div><div class="row plpre" id="plpre">${PLPRE.map(([k,n])=>`<button type="button" class="chip" data-pp="${esc(k)}">${n}</button>`).join("")}</div>
+   <div class="tpicks" id="pltm">${TEMAS.map(t=>`<button type="button" class="tpick" data-t="${t.n}" style="--bc:${bc(t)}" title="${esc(t.nombre)}"><b>T${t.n}</b><span>${esc(t.nombre)}</span></button>`).join("")}</div><p class="note" id="plcnt" style="margin:8px 0 0"></p></div>
+   <div class="row" style="align-items:flex-end;margin-top:14px"><div class="field"><label for="plf">Fecha del examen</label><input type="date" id="plf" value="${esc(pl.f||"")}" min="${tdy}"></div><div class="field"><label for="pln">Días de estudio por semana</label><select id="pln">${[2,3,4,5,6,7].map(k=>opt(k,k,k===(+pl.n||5))).join("")}</select></div><button class="btn" id="plx"${pl.f?"":" hidden"}>Quitar fecha</button></div></div>
    <div id="plb"></div>`;
+  const save=o=>{ST.plan=Object.assign({f:"",n:5},ST.plan||{},o,{t:Date.now()});saveST()};
+  const drawSel=()=>{
+    const sel=planSel();
+    $$("#pltm .tpick").forEach(x=>x.setAttribute("aria-pressed",sel.has(+x.dataset.t)));
+    $$("#plpre [data-pp]").forEach(x=>x.setAttribute("aria-pressed",sameSet(new Set(D.presets[x.dataset.pp]),sel)));
+    const nd=DOCS.filter(d=>sel.has(d.tema)).length;
+    $("#plcnt").textContent=sel.size?`${planSelLbl(sel)} · ${sel.size} ${sel.size===1?"tema":"temas"} y ${nd} documentos para estudiar.`:"Marca al menos un tema."};
   const draw=()=>{
-    const P2=planCalc(),b=$("#plb");
+    drawSel();
+    const P2=planCalc(),b=$("#plb"),sel=planSel(),dsel=DOCS.filter(d=>sel.has(d.tema));
+    if(!sel.size){b.innerHTML=`<div class="warn">Marca al menos un tema para armar el plan.</div>`;return}
     if(!P2){b.innerHTML=`<div class="info">Elige la fecha de tu examen para ver tu plan.</div>`;return}
     if(P2.past){b.innerHTML=`<div class="warn">Esa fecha ya ha pasado. Elige otra.</div>`;return}
-    const tod=planToday(P2),dp=Math.round(dom/DOCS.length*100);
-    b.innerHTML=`<div class="stats4"><div class="stt"><b>${P2.left}</b><span>${P2.left===1?"día":"días"} para el examen</span></div><div class="stt"><b>${Math.ceil(P2.left/7)}</b><span>semanas</span></div><div class="stt"><b>${dp} %</b><span>documentos dominados</span></div><div class="stt"><b>${Math.max(0,Math.ceil((DOCS.length-dom)/Math.max(1,Math.ceil((P2.end-P2.today)/7))))}</b><span>por dominar cada semana</span></div></div>
+    const tod=planToday(P2),dom=dsel.filter(d=>pgOf(d.id).s===1).length,dp=dsel.length?Math.round(dom/dsel.length*100):0;
+    b.innerHTML=`<div class="stats4"><div class="stt"><b>${P2.left}</b><span>${P2.left===1?"día":"días"} para el examen</span></div><div class="stt"><b>${Math.ceil(P2.left/7)}</b><span>semanas</span></div><div class="stt"><b>${dp} %</b><span>documentos dominados</span></div><div class="stt"><b>${Math.max(0,Math.ceil((dsel.length-dom)/Math.max(1,Math.ceil((P2.end-P2.today)/7))))}</b><span>por dominar cada semana</span></div></div>
      <div class="card"><h3 style="font-size:1.1rem">Hoy toca</h3><ul class="plul">${tod.map(x=>`<li class="plt">${esc(x.t)}${x.b?` <button class="btn small" data-pa="${x.b[1]}">${x.b[0]}</button>`:""}${x.docs?`<div class="row" style="margin-top:6px">${x.docs.map(id=>`<button class="btn small" data-d="${id}">${esc(id)} · ${esc(DOCM[id].titulo.length>34?DOCM[id].titulo.slice(0,32)+"…":DOCM[id].titulo)}</button>`).join("")}</div>`:""}</li>`).join("")}</ul></div>
-     <div class="sech"><h2>Semana a semana</h2><span class="note">${P2.n} sesiones por semana · últimos ${P2.res} días de repaso final</span></div>
+     <div class="sech"><h2>Semana a semana</h2><span class="note">${esc(planSelLbl(sel))} · ${P2.n} sesiones por semana · últimos ${P2.res} días de repaso final</span></div>
      <div class="wkgrid">${P2.weeks.map((w,i)=>`<div class="week ${i===0?"now":""}"><b>Semana ${i+1}</b> <span class="note">· desde el ${new Date(w.from*864e5).toLocaleDateString("es-ES",{day:"numeric",month:"short",timeZone:"UTC"})}</span><div class="row" style="margin-top:6px">${w.temas.map(([t,k])=>`<button class="chip pbtn" data-tm="${t}" title="${esc(TEMAS.find(x=>x.n===t).nombre)}">Tema ${t}${k>1?" ×"+k:""} · ${esc(TEMAS.find(x=>x.n===t).nombre)}</button>`).join("")}</div></div>`).join("")}</div>
-     <div class="week fin"><b>Repaso final</b> <span class="note">· ${P2.res} días antes del examen</span><p class="note" style="margin:4px 0 0">Un examen tipo PAU completo, el simulacro de documentos y el repaso de «Me cuesta».</p></div>`;
-    $$("[data-pa]",b).forEach(x=>x.onclick=()=>{const a=x.dataset.pa;if(a==="rep")fcStart({n:12,ev:"",p:1,e:1,f:1});else if(a==="com")openTaller("com");else go(a)});
+     <div class="week fin"><b>Repaso final</b> <span class="note">· ${P2.res} días antes del examen</span><p class="note" style="margin:4px 0 8px">Un examen con los temas elegidos, el simulacro de documentos y el repaso de «Me cuesta».</p><button class="btn small" data-pa="examenes">Generar examen de estos temas</button></div>`;
+    $$("[data-pa]",b).forEach(x=>x.onclick=()=>{const a=x.dataset.pa;if(a==="rep")fcStart({n:12,ev:"",ts:[...sel],p:1,e:1,f:1});else if(a==="com")openTaller("com");else{if(a==="examenes")window.XPRE=[...sel];go(a)}});
     $$("[data-d]",b).forEach(x=>x.onclick=()=>openDoc(x.dataset.d));$$("[data-tm]",b).forEach(x=>x.onclick=()=>openTemaDocs(+x.dataset.tm))};
-  const set=()=>{const f=$("#plf").value;ST.plan={f,n:+$("#pln").value||5,t:Date.now()};$("#plx").hidden=!f;saveST();checkBadges();draw()};
-  $("#plf").onchange=set;$("#pln").onchange=set;$("#plx").onclick=()=>{ST.plan={f:"",n:5,t:Date.now()};saveST();renderTaller()};draw()}
+  const setTm=a=>{save({tm:a});checkBadges();draw()};
+  $$("#pltm .tpick").forEach(x=>x.onclick=()=>{const sel=planSel(),n=+x.dataset.t;sel.has(n)?sel.delete(n):sel.add(n);setTm([...sel].sort((p,q)=>p-q))});
+  $$("#plpre [data-pp]").forEach(x=>x.onclick=()=>setTm(D.presets[x.dataset.pp].slice()));
+  const set=()=>{const f=$("#plf").value;save({f,n:+$("#pln").value||5});$("#plx").hidden=!f;checkBadges();draw()};
+  $("#plf").onchange=set;$("#pln").onchange=set;$("#plx").onclick=()=>{save({f:""});renderTaller()};draw()}
 
 /* --- comentario --- */
 let CMID=null;
@@ -2531,12 +2555,12 @@ function tkCmp(el){
   $("#cpa").onchange=()=>set(+$("#cpa").value,CB);$("#cpb").onchange=()=>set(CA,+$("#cpb").value);
   $$("[data-cp]",el).forEach(b=>b.onclick=()=>{const[a,c]=b.dataset.cp.split("-").map(Number);set(a,c)});draw()}
 
-/* --- chuleta --- */
+/* --- hoja de repaso --- */
 let CHT=1;
 const CHU_CSS=`@page{size:A4;margin:14mm}body{font-family:Georgia,'Times New Roman',serif;font-size:10.5pt;line-height:1.35;color:#111;margin:0;padding:0 4mm}h1{font-size:17pt;margin:0 0 2mm}h2{font-size:12pt;margin:5mm 0 1.5mm;border-bottom:1px solid #999;padding-bottom:1mm}.sub{color:#555;font-size:9.5pt;margin:0 0 3mm}table{border-collapse:collapse;width:100%}td{border-bottom:1px solid #ddd;padding:1.2mm 2mm;vertical-align:top}td.y{width:22mm;font-weight:bold;white-space:nowrap}ul{margin:0;padding-left:5mm}li{margin:.6mm 0}.ln{height:9mm;border-bottom:1px solid #888}.box{border:1px solid #888;height:40mm;margin:2mm 0}.pg{page-break-before:always}small{color:#555}`;
 function chuHTML(n,o){
   const t=TEMAS.find(x=>x.n===n),evs=EVS.filter(e=>e.tema===n).sort((a,b)=>a.y-b.y),ps=PEOPLE.filter(p=>p.tema===n).sort((a,b)=>(a.nac??1e9)-(b.nac??1e9)),eps=EPS.filter(e=>e.tema===n),ds=DOCS.filter(d=>d.tema===n);
-  let h=`<h1>Tema ${n}. ${esc(t.nombre)}</h1><p class="sub">Bloque ${t.bloque} · Historia de España, 2.º de Bachillerato · Chuleta de repaso</p>`;
+  let h=`<h1>Tema ${n}. ${esc(t.nombre)}</h1><p class="sub">Bloque ${t.bloque} · Historia de España, 2.º de Bachillerato · Hoja de repaso</p>`;
   h+=`<h2>Epígrafes</h2><ul>${eps.map(e=>`<li><b>${esc(e.id)}</b> ${esc(e.nombre)}</li>`).join("")}</ul>`;
   if(o.ev&&evs.length)h+=`<h2>Cronología</h2><table>${evs.map(e=>`<tr><td class="y">${esc(fy(Math.floor(e.y)))}</td><td>${esc(e.t)} <small>(${esc(e.ep)})</small></td></tr>`).join("")}</table>`;
   if(o.pp&&ps.length)h+=`<h2>Personajes</h2><table>${ps.map(p=>`<tr><td class="y">${esc(life(p))}</td><td><b>${esc(clean(p.nombre))}</b>, ${esc(p.cargo)}. ${esc(p.nota||"")}</td></tr>`).join("")}</table>`;
@@ -2547,15 +2571,15 @@ const wrapChu=(body,t)=>`<!DOCTYPE html><html lang="es"><head><meta charset="utf
 function printHTML(html){
   const f=document.createElement("iframe");f.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast("No se pudo abrir la impresión. Usa «Descargar» y ábrelo en el navegador.")}setTimeout(()=>f.remove(),60000)};f.srcdoc=html;document.body.appendChild(f)}
 function tkChu(el){
-  el.innerHTML=`<div class="card"><h2 style="font-size:1.2rem">Chuleta imprimible</h2><p class="note" style="margin:4px 0 10px">Una hoja A4 por tema, con espacio para tus notas.</p>
+  el.innerHTML=`<div class="card"><h2 style="font-size:1.2rem">Hoja de repaso imprimible</h2><p class="note" style="margin:4px 0 10px">Una hoja A4 por tema, con espacio para tus notas.</p>
    <div class="row" style="align-items:flex-end"><div class="field"><label for="cht">Tema</label><select id="cht">${TEMAS.map(t=>opt(t.n,temaLbl(t.n).slice(0,50),t.n===CHT)).join("")}</select></div>
    <label class="check"><input type="checkbox" id="cho1" checked> Cronología</label><label class="check"><input type="checkbox" id="cho2" checked> Personajes</label><label class="check"><input type="checkbox" id="cho3" checked> Documentos</label><label class="check"><input type="checkbox" id="cho4" checked> Espacio para notas</label></div>
    <div class="row" style="margin-top:6px"><button class="btn primary" id="chd">Descargar</button><button class="btn" id="chp">Imprimir</button><button class="btn" data-spk>Escuchar</button><span class="note" id="chn"></span></div></div><div class="sheetwrap" style="margin-top:14px"><div class="exam" id="csheet"></div></div>`;
   const opts=()=>({ev:$("#cho1").checked,pp:$("#cho2").checked,fu:$("#cho3").checked,no:$("#cho4").checked});
   const draw=()=>{CHT=+$("#cht").value;$("#csheet").innerHTML=chuHTML(CHT,opts());stopSpeak()};
   $("#cht").onchange=draw;["#cho1","#cho2","#cho3","#cho4"].forEach(s=>$(s).onchange=draw);
-  $("#chd").onclick=async()=>{const ok=await dlFile(`chuleta-tema-${CHT}.html`,wrapChu(chuHTML(CHT,opts()),"Chuleta tema "+CHT),"text/html;charset=utf-8");$("#chn").textContent=ok?"Archivo listo. Ábrelo en el navegador e imprime (o guárdalo como PDF).":"No se pudo descargar. Prueba «Imprimir»."};
-  $("#chp").onclick=()=>printHTML(wrapChu(chuHTML(CHT,opts()),"Chuleta tema "+CHT));
+  $("#chd").onclick=async()=>{const ok=await dlFile(`hoja-repaso-tema-${CHT}.html`,wrapChu(chuHTML(CHT,opts()),"Hoja de repaso del tema "+CHT),"text/html;charset=utf-8");$("#chn").textContent=ok?"Archivo listo. Ábrelo en el navegador e imprime (o guárdalo como PDF).":"No se pudo descargar. Prueba «Imprimir»."};
+  $("#chp").onclick=()=>printHTML(wrapChu(chuHTML(CHT,opts()),"Hoja de repaso del tema "+CHT));
   $("[data-spk]",el).onclick=function(){const t=TEMAS.find(x=>x.n===CHT),evs=EVS.filter(e=>e.tema===CHT).sort((a,b)=>a.y-b.y);speakText(`Tema ${CHT}. ${t.nombre}. Cronología. `+evs.map(e=>`${fy(Math.floor(e.y))}: ${e.t}.`).join(" "),this)};
   draw()}
 
@@ -2866,7 +2890,7 @@ let XSEL=new Set(),XEX=null,XLAST=null;
 const MODENOTE={eval:"Usa solo los temas marcados. Si no incluyen el Bloque A, las cortas salen de esos temas; si la selección es de un solo periodo, la Parte 3 se toma de ese mismo periodo.",pau:"Aplica las reglas del modelo: cortas del Bloque A, documento del siglo XIX o XX-XXI y Parte 3 de otro periodo. Avisa cuando la selección no lo permite."};
 const STD={ev1:{n:"1.ª Evaluación",pre:"Evaluación 1"},ev2:{n:"2.ª Evaluación",pre:"Evaluación 2",p1:"Evaluación 1"},ev3:{n:"3.ª Evaluación",pre:"Evaluación 3",p1:"Evaluación 1"},pau:{n:"Ordinario tipo PAU",pre:"Todo el temario"}};
 function initExamenes(){
-  XSEL=new Set(D.presets["Evaluación 1"]);
+  XSEL=new Set(window.XPRE&&window.XPRE.length?window.XPRE:D.presets["Evaluación 1"]);window.XPRE=null;
   $("#presets").innerHTML=Object.keys(D.presets).map(k=>`<button class="btn small" data-p="${k}">${k}</button>`).join("");
   $$("#presets button").forEach(b=>b.onclick=()=>{XSEL=new Set(D.presets[b.dataset.p]);$("#xtit").value="Examen de Historia de España · "+b.dataset.p;if(b.dataset.p==="Todo el temario")$("#xm").value="pau";drawTemas();$("#xmodenote").textContent=MODENOTE[$("#xm").value]});
   $("#xm").onchange=()=>$("#xmodenote").textContent=MODENOTE[$("#xm").value];$("#xmodenote").textContent=MODENOTE.eval;
