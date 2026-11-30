@@ -1376,7 +1376,7 @@ let ST=(()=>{
   return b})();
 const SYNC={db:null,uid:null,state:"local",last:0,busy:false,again:false};
 let ST_TIMER=null;
-function saveST(){try{statSnap()}catch(e){}try{hoyCheck()}catch(e){}if(typeof checkBadges==="function")checkBadges();LS.set("state",ST);clearTimeout(ST_TIMER);ST_TIMER=setTimeout(pushRemote,2500);if(SYNC.busy)SYNC.again=true;renderSyncPill()}
+function saveST(){try{statSnap()}catch(e){}try{hoyCheck()}catch(e){}try{passSync()}catch(e){}if(typeof checkBadges==="function")checkBadges();LS.set("state",ST);clearTimeout(ST_TIMER);ST_TIMER=setTimeout(pushRemote,2500);if(SYNC.busy)SYNC.again=true;renderSyncPill()}
 const act=(n=1)=>{const k=dayKeyN(dayNum());ST.act[k]=(ST.act[k]||0)+n};
 function streak(){let n=0,d=dayNum();const has=x=>(ST.act[dayKeyN(x)]||0)>0;if(!has(d))d--;while(has(d)){n++;d--}return n}
 const PG=id=>ST.prog[id]||(ST.prog[id]={s:0,f:0,n:0,p:0,v:0,t:0});
@@ -1819,7 +1819,7 @@ function examCountHTML(){
   return`<div class="exc"><div class="exn"><b>${left===0?"Hoy":left}</b>${left===0?"":`<span>${left===1?"día":"días"}</span>`}</div><div class="exi"><span class="exl">Tu examen</span><p><b>${esc(planSelLbl(sel))}</b> · ${dp} % dominado</p><button class="lnk" data-go-plan="1">Ver el plan</button></div></div>`}
 function efeHTML(max){const r=efeToday();if(!r.list.length||(max&&!r.hoy&&r.en>max))return"";
   return `<div class="efe"><div class="ef1"><span class="eyebrow" style="margin:0">${r.hoy?"Tal día como hoy":"Próxima efeméride · en "+r.en+(r.en===1?" día":" días")}</span>${r.list.slice(0,1).map(e=>`<p><b>${efeTxt(e)}.</b> ${esc(e[3])}</p>`).join("")}<button class="lnk" data-go-efe="1">${r.list.length>1?"+"+(r.list.length-1)+" más · ":""}Todas las efemérides</button></div></div>`}
-function renderExc(){const ex=$("#exx");if(!ex)return;ex.innerHTML=examCountHTML();$$("[data-go-plan]",ex).forEach(b=>b.onclick=()=>openTaller("plan"))}
+function renderExc(){try{renderPzs()}catch(e){}const ex=$("#exx");if(!ex)return;ex.innerHTML=examCountHTML();$$("[data-go-plan]",ex).forEach(b=>b.onclick=()=>openTaller("plan"))}
 function renderEf(){renderExc();const el=$("#efx");if(!el)return;el.innerHTML=efeHTML(14);$$("[data-go-efe]",el).forEach(b=>b.onclick=()=>go("efemerides"))}
 
 /* ---------- v7: motor de juegos ---------- */
@@ -2017,7 +2017,7 @@ function renderJuegos(){
 const AL_XP=30;
 /* sobres de 3 cromos; con 5 o más sobres se pueden abrir 5 de golpe: siguen siendo 3 cromos, pero con las probabilidades muy mejoradas; las repetidas dan polvo, que se canjea por un cromo que falta */
 const PK_N=3,PK_LOTE=5,PK_MIN=2,DUST={1:5,2:20,3:60},COST={1:30,2:100,3:300};
-function AL(){const g=G();const a=g.album&&typeof g.album==="object"?g.album:(g.album={});if(!a.own||typeof a.own!=="object")a.own={};a.opened=a.opened||0;a.bonus=a.bonus==null?1:a.bonus;a.xp=a.xp||0;a.dust=a.dust||0;a.day=a.day||"";if(!a.pass||typeof a.pass!=="object")a.pass={c:{}};if(!a.pass.c||typeof a.pass.c!=="object")a.pass.c={};return a}
+function AL(){const g=G();const a=g.album&&typeof g.album==="object"?g.album:(g.album={});if(!a.own||typeof a.own!=="object")a.own={};a.opened=a.opened||0;a.bonus=a.bonus==null?1:a.bonus;a.xp=a.xp||0;a.dust=a.dust||0;a.day=a.day||"";if(!a.pass||typeof a.pass!=="object")a.pass={c:{}};if(!a.pass.c||typeof a.pass.c!=="object")a.pass.c={};if(!Array.isArray(a.pass.pend))a.pass.pend=[];return a}
 const alCount=()=>{try{return Object.keys(AL().own).length}catch(e){return 0}};
 let ALC=null,ALO=null;
 function alCats(){if(!ALC){ALC={};CARDS.forEach(p=>ALC[p.cat]=(ALC[p.cat]||0)+1)}return ALC}
@@ -2026,10 +2026,13 @@ function alN(id){if(!ALO){ALO={};CARDS.slice().sort((a,b)=>(a.nac??(a.mue-25))-(
 const alLegs=()=>{try{return Object.keys(AL().own).filter(id=>CM[id]&&alRar(CM[id])===3).length}catch(e){return 0}};
 const alPacks=()=>{const a=AL();return Math.max(0,Math.floor(totalXP()/AL_XP)+a.bonus-a.opened)};
 const alPad=n=>String(n).padStart(3,"0");
+/* miniaturas de 520 px para los cromos con imagen grande (mapas, cuadros): se decodifican antes y no frenan el giro */
+const CTH=new Set(["A01a.webp", "A103.webp", "A110.webp", "A113.webp", "A116.webp", "A13a.webp", "A13b.webp", "A37.webp", "A41.webp", "A45.webp", "A46.webp", "A47.webp", "A48.webp", "A49.webp", "A52.webp", "A59.webp", "A60.webp", "A62.webp", "A66.webp", "A67.webp", "A68.webp", "A69.webp", "A71.webp", "A74.webp", "A76.webp", "A77.webp", "A78.webp", "A79.webp", "A82.webp", "A84.webp", "A85.webp", "A94.webp", "A96.webp", "A97.webp", "B26.webp", "B27.webp", "B30.webp", "B31.webp", "B46.webp", "B48.webp", "B53.webp", "B55.webp", "B64.webp", "B73.webp", "B81.webp", "C33.webp", "C37.webp", "C38.webp", "C39.webp", "C54.webp", "C60.webp", "C67.webp", "C71.webp", "C72.webp", "D28.webp", "D29.webp", "D30.webp", "D31.webp", "p-alberto-martin-artajo.webp", "p-julian-grimau.webp", "p-miguel-angel-blanco.webp", "p-rafael-casanova.webp"]);
+const cimg=u=>{if(!u||/^https?:/.test(u))return u;const n=u.slice(u.lastIndexOf("/")+1);return CTH.has(n)&&u.indexOf("img/")===0?"img/c/"+n:u};
 function cromo(p,o={}){
   const r=alRar(p),cc=ACATS[p.cat][1],cn=ACATS[p.cat][0],T=o.tag||"button",n=alPad(alN(p.id)),at=T==="button"?` type="button" data-id="${p.id}"`:"";
   if(!o.owned)return `<${T} class="cro lock r${r}"${at} style="--cc:${cc}" aria-label="Cromo ${n} por descubrir"><span class="cn">Nº ${n}</span><span class="cq" aria-hidden="true">?</span><span class="cx">Por descubrir<small>${esc(cn)}</small></span></${T}>`;
-  const art=p.img?`<span class="cv"><img src="${p.img}" alt="" loading="lazy" data-ini="${p.t==="h"?esc(String(Math.abs(Math.floor(p.nac)))):esc(ini(p.nombre))}"></span>`:`<span class="cv fb"><i class="ibm"></i><b>${p.t==="h"?esc(String(Math.abs(Math.floor(p.nac)))):esc(ini(p.nombre))}</b></span>`;
+  const art=p.img?`<span class="cv"><img src="${cimg(p.img)}" alt="" decoding="async"${o.eager?"":` loading="lazy"`} data-ini="${p.t==="h"?esc(String(Math.abs(Math.floor(p.nac)))):esc(ini(p.nombre))}"></span>`:`<span class="cv fb"><i class="ibm"></i><b>${p.t==="h"?esc(String(Math.abs(Math.floor(p.nac)))):esc(ini(p.nombre))}</b></span>`;
   return `<${T} class="cro r${r}${p.t==="h"?" hc":""}"${at} style="--cc:${cc}">${art}<span class="fr" aria-hidden="true"></span><span class="cn">Nº ${n}</span><span class="cr" aria-label="${["","común","rara","legendaria"][r]}">${"★".repeat(r)}</span><span class="tx"><h4>${esc(clean(p.nombre))}</h4><span class="yr">${esc(life(p))}</span><span class="cg">${esc(p.cargo)}</span><span class="nt">${esc(p.nota||"")}</span></span><span class="ft"><span>${esc(cn)}</span><span>Tema ${p.tema}</span></span><span class="sh" aria-hidden="true"></span></${T}>`}
 
 /* sacar sobres: siempre 3 cromos. Abrir un lote de 5 sobres de golpe gasta los 5 y da también 3 cromos, pero con las probabilidades mejoradas
@@ -2054,12 +2057,33 @@ function alOpen(np){
 
 /* ---------- polvo: forja y pase de batalla ---------- */
 const FORJA={elegir:COST,azar:{1:20,2:70,3:200},sobre:80},RARN=["","común","rara","legendaria"];
-const PASS_XP=50,PASS_N=30;
-/* un nivel cada 50 XP; sobres cada 5 niveles; cromos a elegir en el 8, 18 (rara), 24 y 30 (legendaria); el resto, polvo */
-const PASS=(()=>{const t=[],S={5:1,10:1,15:2,20:1,25:1},P={8:2,18:2,24:3,30:3};
-  for(let n=1;n<=PASS_N;n++)t.push(P[n]?{n,k:"pick",r:P[n]}:S[n]?{n,k:"pack",q:S[n]}:{n,k:"dust",q:10+5*Math.floor((n-1)/6)});return t})();
-const passLvl=()=>Math.min(PASS_N,Math.floor(totalXP()/PASS_XP));
-const passRdy=()=>{try{const c=AL().pass.c,l=passLvl();return PASS.filter(t=>t.n<=l&&!c[t.n]).length}catch(e){return 0}};
+const PASS_XP=40,PASS_N=25,ROM=["","I","II","III"];
+/* temporadas del pase: cada una empieza de cero; paquetes cada pocos niveles y cromos a elegir en el 8, 15, 22 y 25 */
+const SEASONS=[{id:1,ini:"2026-11-30",fin:"2027-01-31"},{id:2,ini:"2027-02-01",fin:"2027-03-31"},{id:3,ini:"2027-04-01",fin:"2027-05-31"}];
+const PASS=(()=>{const t=[],S={3:1,6:1,10:2,13:1,17:1,20:2},P={8:2,15:2,22:3,25:3};
+  for(let n=1;n<=PASS_N;n++)t.push(P[n]?{n,k:"pick",r:P[n]}:S[n]?{n,k:"pack",q:S[n]}:{n,k:"dust",q:10+5*Math.floor((n-1)/7)});return t})();
+const pDate=(s,end)=>{const [y,m,d]=s.split("-").map(Number);return end?new Date(y,m-1,d,23,59,59):new Date(y,m-1,d)};
+const pFmt=s=>{const [,m,d]=s.split("-").map(Number);return d+" "+MESES[m-1].slice(0,3)};
+function passPhase(){const now=Date.now();
+  for(const S of SEASONS)if(now>=pDate(S.ini)&&now<=pDate(S.fin,1))return{k:"on",S};
+  const nx=SEASONS.find(S=>now<pDate(S.ini));return nx?{k:"before",S:nx}:{k:"after",S:SEASONS[SEASONS.length-1]}}
+const passDays=S=>Math.max(1,Math.ceil((pDate(S.fin,1)-Date.now())/864e5));
+const passFrac=S=>Math.min(1,Math.max(0,(Date.now()-pDate(S.ini))/(pDate(S.fin,1)-pDate(S.ini))));
+const passLbl=t=>t.k==="dust"?`${t.q} de polvo`:t.k==="pack"?`${t.q} ${t.q===1?"sobre":"sobres"}`:`${RARN[t.r][0].toUpperCase()+RARN[t.r].slice(1)} a elegir`;
+/* al cambiar de temporada se entregan solos los premios que quedaron sin reclamar (los cromos a elegir quedan pendientes) */
+function passSync(){
+  try{const ph=passPhase();if(ph.k!=="on")return null;const S=ph.S,a=AL(),p=a.pass,x=totalXP();
+    if(!Array.isArray(p.pend))p.pend=[];
+    if(p.s!==S.id){
+      if(p.s){const l=Math.min(PASS_N,Math.max(0,Math.floor(((p.last||p.x0||0)-(p.x0||0))/PASS_XP)));let d=0,sb=0,pk=0;
+        PASS.forEach(t=>{if(t.n>l||p.c[t.n])return;if(t.k==="pick"){p.pend.push(t.r);pk++}else if(t.k==="dust")d+=t.q;else sb+=t.q});
+        a.dust+=d;a.bonus+=sb;const bits=[d?`${d} de polvo`:"",sb?`${sb} ${sb===1?"sobre":"sobres"}`:"",pk?`${pk} ${pk===1?"cromo":"cromos"} a elegir`:""].filter(Boolean);
+        p.note=bits.length?"Los premios que dejaste sin reclamar te los hemos entregado: "+bits.join(", ")+".":""}
+      p.s=S.id;p.x0=x;p.c={};p.seen=0;LS.set("state",ST)}
+    p.last=x;return S}catch(e){return null}}
+const passXP=()=>{const p=AL().pass;return Math.max(0,totalXP()-(p.x0||0))};
+const passLvl=()=>passSync()?Math.min(PASS_N,Math.floor(passXP()/PASS_XP)):0;
+const passRdy=()=>{try{const l=passLvl(),p=AL().pass;return PASS.filter(t=>t.n<=l&&!p.c[t.n]).length+p.pend.length}catch(e){return 0}};
 const alMiss=r=>CARDS.filter(p=>alRar(p)===r&&!AL().own[p.id]);
 function alGrant(p){const b=AL();if(b.own[p.id])return false;b.own[p.id]=Date.now();if(window.PULSO){PULSO.add("nw",1);if(alRar(p)===3)PULSO.add("lg",1)}return true}
 
@@ -2096,14 +2120,20 @@ function alPicker(o){
   let dl=$("#alpk");if(!dl){dl=document.createElement("dialog");dl.id="alpk";dl.className="alpk";document.body.appendChild(dl)}
   let cat="";
   const paint=()=>{const L=pool.filter(p=>!cat||p.cat===cat);
-    dl.innerHTML=`<div class="alpkh"><div><h3>${esc(o.title)}</h3><p class="note">${esc(o.sub)}</p></div><button class="pkpx2" type="button" data-x aria-label="Cerrar">✕</button></div>
-    <label class="alpkf">Categoría<select id="alpkc"><option value="">Todas (${pool.length})</option>${Object.entries(ACATS).filter(([c])=>pool.some(p=>p.cat===c)).map(([c,v])=>`<option value="${c}"${cat===c?" selected":""}>${esc(v[0])} (${pool.filter(p=>p.cat===c).length})</option>`).join("")}</select></label>
+    dl.innerHTML=`<div class="alpkh"><div><span class="alpke">${"★".repeat(o.r)} ${RARN[o.r]}</span><h3>${esc(o.title)}</h3><p>${esc(o.sub)}</p></div><button class="pkpx2" type="button" data-x aria-label="Cerrar">✕</button></div>
+    <label class="alpkf"><span>Categoría</span><select id="alpkc"><option value="">Todas (${pool.length})</option>${Object.entries(ACATS).filter(([c])=>pool.some(p=>p.cat===c)).map(([c,v])=>`<option value="${c}"${cat===c?" selected":""}>${esc(v[0])} (${pool.filter(p=>p.cat===c).length})</option>`).join("")}</select></label>
     <div class="algrid alpkg">${L.map(p=>cromo(p,{owned:true})).join("")}</div>`;
     $("#alpkc",dl).onchange=e=>{cat=e.target.value;paint()};$("[data-x]",dl).onclick=()=>dl.close();
-    $$(".cro",dl).forEach(b=>b.onclick=()=>{const p=CM[b.dataset.id];if(!p)return;dl.close();alConfirm(esc(o.btn||"Elegir"),`<p><b>${esc(clean(p.nombre))}</b> · ${"★".repeat(alRar(p))} ${RARN[alRar(p)]}</p><p class="note">${o.ask}</p>`,o.btn||"Elegir",()=>o.onPick(p))})};
+    $$(".cro",dl).forEach(b=>b.onclick=()=>{const p=CM[b.dataset.id];if(!p)return;dl.close();alConfirm(esc(o.btn||"Elegir"),`<p class="alcn"><b>${esc(clean(p.nombre))}</b><span>${"★".repeat(alRar(p))} ${RARN[alRar(p)]}</span></p><p class="note">${o.ask}</p>`,o.btn||"Elegir",()=>o.onPick(p))})};
   paint();dl.showModal()}
-/* enseña un cromo conseguido (forja, pase) con el mismo giro que los sobres */
-function alReveal(cards){const res=cards.map(p=>({p,isNew:true,dust:0}));res.lote=false;const pk=$("#pk");if(!pk.open)pk.showModal();pkDeal(res)}
+/* decodifica los retratos antes de repartir: el giro no se frena cargando imágenes */
+const pkWarm=res=>Promise.all(res.map(r=>new Promise(ok=>{const u=cimg(r.p.img);if(!u){ok();return}const im=new Image();im.src=u;(im.decode?im.decode():Promise.reject()).then(ok,ok);setTimeout(ok,2200)})));
+/* forja: un crisol breve y el cromo se revela con el mismo giro que los sobres */
+function alReveal(cards){
+  const res=cards.map(p=>({p,isNew:true,dust:0}));res.lote=false;
+  const pk=$("#pk");if(!pk.open)pk.showModal();pkPanelClose();const q=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  $("#pkb").innerHTML=`<div class="crisol" aria-hidden="true"><i class="cg"></i>${Array.from({length:12},(_,i)=>`<i class="cm" style="--a:${i*30}deg;--d:${(i%4)*.09}s"></i>`).join("")}<i class="cf"></i></div><p class="pkn" style="margin-top:30px">Forjando…</p>`;
+  Promise.all([new Promise(ok=>setTimeout(ok,q?60:1300)),pkWarm(res)]).then(()=>{if(pk.open)pkDeal(res)})}
 
 /* canje desde una casilla gris del álbum */
 function alCraftAsk(p){
@@ -2117,23 +2147,45 @@ function forjaAzar(r){const a=AL(),c=FORJA.azar[r],pool=alMiss(r);if(!pool.lengt
 function forjaSobre(){const a=AL(),c=FORJA.sobre;if(a.dust<c){toast(`Te faltan ${c-a.dust} de polvo.`);return}
   alConfirm("Forjar un sobre",`<p>Un sobre de ${PK_N} cromos.</p><p class="note">Cuesta ${c} de polvo. Tienes ${a.dust} y te quedarán ${a.dust-c}.</p>`,"Forjar",()=>{const b=AL();if(b.dust<c)return;b.dust-=c;b.bonus++;b.crafted=(b.crafted||0)+1;saveST();toast("Sobre forjado");renderAlbum()})}
 
-/* pase de batalla */
+/* pase de batalla: reclamar */
+function passPick(r,done){
+  if(!alMiss(r).length){done(false);return}
+  alPicker({title:`Un cromo ${RARN[r]} a elegir`,sub:"Es el premio del pase: no gasta polvo.",r,ask:"Es un premio del pase.",onPick:p=>{if(AL().own[p.id])return;alGrant(p);done(true);saveST();alReveal([p])}})}
 function passClaim(n,src){
-  const a=AL(),t=PASS[n-1];if(!t||passLvl()<n||a.pass.c[n])return;
+  const a=AL(),t=PASS[n-1],p=a.pass;if(!t||passLvl()<n||p.c[n])return;
   if(t.k==="pick"){
-    if(!alMiss(t.r).length){a.pass.c[n]=Date.now();a.dust+=COST[t.r];saveST();toast(`Ya los tienes todos: ${COST[t.r]} de polvo`);renderAlbum();return}
-    alPicker({title:`Nivel ${n}: un cromo ${RARN[t.r]} a elegir`,sub:"Es el premio del pase: no gasta polvo.",r:t.r,ask:"Es el premio del nivel "+n+".",onPick:p=>{const b=AL();if(b.pass.c[n]||b.own[p.id])return;b.pass.c[n]=Date.now();alGrant(p);saveST();alReveal([p])}});return}
-  const r=src&&src.getBoundingClientRect?src.getBoundingClientRect():null,pt=r?{x:r.left+r.width/2,y:r.top+r.height/2}:null;
-  a.pass.c[n]=Date.now();
+    if(!alMiss(t.r).length){p.c[n]=Date.now();a.dust+=COST[t.r];saveST();toast(`Ya los tienes todos: ${COST[t.r]} de polvo`);renderAlbum();return}
+    passPick(t.r,ok=>{if(ok)p.c[n]=Date.now()});return}
+  const r=src&&src.getBoundingClientRect?src.getBoundingClientRect():null,pt=r?{x:r.left+r.width/2,y:r.top+r.height*.35}:null;
+  p.c[n]=Date.now();
   if(t.k==="dust"){a.dust+=t.q;saveST();ALD.v=a.dust-t.q;renderAlbum();dustFx(pt,t.q)}
-  else{a.bonus+=t.q;saveST();toast(`+${t.q} ${t.q===1?"sobre":"sobres"}`);renderAlbum();const e=$(`[data-pn="${n}"]`);if(e){e.classList.add("pop");setTimeout(()=>e.classList.remove("pop"),700)}}}
+  else{a.bonus+=t.q;saveST();renderAlbum();const e=$(`.pz-t[data-n="${n}"] .pz-c`);if(e){e.classList.add("pop");setTimeout(()=>e.classList.remove("pop"),800)}toast(`+${t.q} ${t.q===1?"sobre":"sobres"}`)}}
+function passPend(i){const a=AL(),r=a.pass.pend[i];if(!r)return;passPick(r,ok=>{if(ok){a.pass.pend.splice(i,1)}})}
 function passClaimAll(){
-  const a=AL(),l=passLvl();let d=0,sb=0,picks=0;
-  PASS.forEach(t=>{if(t.n>l||a.pass.c[t.n])return;if(t.k==="pick"){picks++;return}a.pass.c[t.n]=Date.now();if(t.k==="dust")d+=t.q;else sb+=t.q});
+  const a=AL(),p=a.pass,l=passLvl();let d=0,sb=0,picks=0;
+  PASS.forEach(t=>{if(t.n>l||p.c[t.n])return;if(t.k==="pick"){picks++;return}p.c[t.n]=Date.now();if(t.k==="dust")d+=t.q;else sb+=t.q});
   a.dust+=d;a.bonus+=sb;saveST();ALD.v=d?a.dust-d:null;renderAlbum();
   if(sb)toast(`+${sb} ${sb===1?"sobre":"sobres"}${d?` y ${d} de polvo`:""}`);
-  if(d){const g=$(".alds");dustFx(g?{x:innerWidth/2,y:g.getBoundingClientRect().bottom+120}:null,d)}
-  if(picks&&!d&&!sb)toast("Quedan cromos a elegir: pulsa su nivel")}
+  if(d){const g=$(".alds");const r=g&&g.getBoundingClientRect();dustFx(r?{x:innerWidth/2,y:r.bottom+160}:null,d)}
+  else if(picks&&!sb)toast("Quedan cromos a elegir: pulsa su nivel")}
+/* aviso de temporada nueva (una vez por temporada) */
+function passIntro(){
+  try{const ph=passPhase();if(ph.k!=="on"||!CARDS.length)return;const S=passSync(),p=AL().pass;if(!S||p.seen===S.id)return;
+    if(document.querySelector("dialog[open]")){setTimeout(passIntro,5000);return}
+    let dl=$("#pzi");if(!dl){dl=document.createElement("dialog");dl.id="pzi";dl.className="pzi";dl.setAttribute("aria-label","Pase de batalla");document.body.appendChild(dl)}
+    const d=passDays(S);
+    dl.innerHTML=`<form method="dialog"><p class="pz-eb">${S.id===1?"Empieza el":"Nueva temporada del"}</p><h2>Pase de batalla</h2><p class="pzi-d">Temporada ${S.id} · ${pFmt(S.ini)} – ${pFmt(S.fin)}</p><p class="pzi-c"><b>${d}</b> ${d===1?"día":"días"} para que acabe</p>
+    <ul><li>Subes un nivel cada <b>${PASS_XP} XP</b>: lee, repasa, juega o haz un comentario.</li><li><b>${PASS_N} niveles</b> con polvo, sobres y cuatro cromos a elegir.</li><li>Cada temporada empieza de cero. Al acabar, los premios sin reclamar se te entregan solos.</li></ul>${p.note?`<p class="pzi-x">${esc(p.note)}</p>`:""}
+    <div class="row"><button class="btn primary" value="go">Ver el pase</button><button class="btn" value="no">Luego</button></div></form>`;
+    dl.onclose=()=>{p.seen=S.id;p.note="";saveST();if(dl.returnValue==="go"){ALT="pass";go("album");if((location.hash||"").slice(1)==="album")renderAlbum()}};
+    dl.returnValue="";dl.showModal();fxConfetti(dl)}catch(e){}}
+/* entrada al pase desde Inicio */
+function passStrip(){
+  try{const ph=passPhase();if(ph.k==="after"||!CARDS.length)return"";
+    if(ph.k==="before")return`<div class="pzs off"><span class="pzs-n" aria-hidden="true">${ROM[ph.S.id]}</span><span class="pzs-t"><b>Pase de batalla</b><small>Empieza el ${pFmt(ph.S.ini)}</small></span></div>`;
+    const S=ph.S,l=passLvl(),rd=passRdy(),d=passDays(S);
+    return`<button type="button" class="pzs" data-go-pass="1"><span class="pzs-n" aria-hidden="true">${ROM[S.id]}</span><span class="pzs-t"><b>Pase de batalla · Temporada ${S.id}</b><small>Nivel ${l} de ${PASS_N} · ${d===1?"último día":"quedan "+d+" días"}</small></span>${rd?`<span class="pzs-b">${rd} por reclamar</span>`:`<span class="pzs-g">Ver</span>`}</button>`}catch(e){return""}}
+function renderPzs(){const el=$("#pzx");if(!el)return;el.innerHTML=passStrip();$$("[data-go-pass]",el).forEach(b=>b.onclick=()=>{ALT="pass";go("album");if((location.hash||"").slice(1)==="album")renderAlbum()})}
 
 let PK=null;
 function pkShow(np){if(!$("#pk").open)$("#pk").showModal();pkSealed();if(np>1&&alPacks()>=np)pkTear(np)}
@@ -2148,10 +2200,10 @@ function pkTear(np){
   const sb=$("#pkgo");if(!sb||sb.classList.contains("tear")||alPacks()<(np||1))return;
   const res=alOpen(np||1);sb.classList.add("tear");sb.disabled=true;const b5=$("#pk5");if(b5)b5.disabled=true;
   const quick=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  setTimeout(()=>pkDeal(res),quick?60:980)}
+  Promise.all([new Promise(ok=>setTimeout(ok,quick?60:980)),pkWarm(res)]).then(()=>pkDeal(res))}
 function pkDeal(res){
   PK={res,n:0,sel:-1,pend:res.filter(r=>r.dust>0).length};pkPanelClose();const gd0=res.reduce((t,r)=>t+(r.dust||0),0);ALD.act=0;ALD.v=gd0>0?AL().dust-gd0:null;
-  $("#pkb").innerHTML=`<div class="pkstage" id="pkst">${gd0>0?`<div class="pkdust" id="pkdust" aria-hidden="true">✦ <b data-dust>${ALD.v}</b> polvo</div>`:""}<div class="pkrow${res.lote?" boost":""}${res.length===1?" one":""}">${res.map((r,i)=>`<div class="pkc g${alRar(r.p)}" style="--i:${i}"><div class="fl" data-i="${i}" role="button" tabindex="0" aria-label="Voltear el cromo ${i+1}"><div class="in"><div class="face back"><div class="cback"><i class="rose"></i><i class="ibm"></i><i class="co a"></i><i class="co b"></i><i class="co c"></i><i class="co d"></i><small class="ctp">Colección · PAU</small><em><b>Historia</b><span>de España</span></em><u></u></div></div><div class="face front">${cromo(r.p,{owned:1,tag:"div"})}<span class="up"></span><span class="holo"></span></div></div></div><span class="gl" aria-hidden="true"></span></div>`).join("")}</div><aside class="pkpanel" id="pkpanel" aria-label="Información del cromo" hidden></aside></div><div id="pkfb" aria-live="polite">Toca cada cromo para darle la vuelta.</div><div class="row pkact"><button class="btn" id="pkall" type="button">Voltear todos</button></div>`;
+  $("#pkb").innerHTML=`<div class="pkstage" id="pkst">${gd0>0?`<div class="pkdust" id="pkdust" aria-hidden="true">✦ <b data-dust>${ALD.v}</b> polvo</div>`:""}<div class="pkrow${res.lote?" boost":""}${res.length===1?" one":""}">${res.map((r,i)=>`<div class="pkc g${alRar(r.p)}" style="--i:${i}"><div class="fl" data-i="${i}" role="button" tabindex="0" aria-label="Voltear el cromo ${i+1}"><div class="in"><div class="face back"><div class="cback"><i class="rose"></i><i class="ibm"></i><i class="co a"></i><i class="co b"></i><i class="co c"></i><i class="co d"></i><small class="ctp">Colección · PAU</small><em><b>Historia</b><span>de España</span></em><u></u></div></div><div class="face front">${cromo(r.p,{owned:1,tag:"div",eager:1})}<span class="up"></span><span class="holo"></span></div></div></div><span class="gl" aria-hidden="true"></span></div>`).join("")}</div><aside class="pkpanel" id="pkpanel" aria-label="Información del cromo" hidden></aside></div><div id="pkfb" aria-live="polite">Toca cada cromo para darle la vuelta.</div><div class="row pkact"><button class="btn" id="pkall" type="button">Voltear todos</button></div>`;
   const flip=el=>{if(el.classList.contains("on"))return;el.classList.add("on");PK.n++;const r=PK.res[+el.dataset.i],rr=alRar(r.p),pc=el.parentElement;
     el.setAttribute("aria-label","Ver información de "+clean(r.p.nombre));
     pc.classList.add("go");setTimeout(()=>pc.classList.add("lit"),[0,700,1000,1500][rr]);
@@ -2180,23 +2232,40 @@ function pkDone(){
 
 /* ---------- la página del álbum ---------- */
 let ALT="col";
-const PICO={dust:'<span class="pi d">✦</span>',pack:'<span class="pi"><i class="psb"></i></span>'};
+const SVG={ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9 12 2 2 4-4"/></svg>',
+ dice:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r=".9" fill="currentColor"/><circle cx="15" cy="15" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".9" fill="currentColor"/><circle cx="15" cy="9" r=".9" fill="currentColor"/><circle cx="9" cy="15" r=".9" fill="currentColor"/></svg>',
+ pk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="1.8"/><path d="M5 6.5h14M9 12h6"/></svg>',
+ pass:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 5h12l-2.5 3.5L17 12H5"/></svg>',
+ forja:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h11a4 4 0 0 0 4-4H8M6 9v3a3 3 0 0 0 3 3h2v3H8v3h8v-3h-3v-3"/></svg>',
+ col:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="11" height="15" rx="1.8"/><path d="M17 8.5 19.5 9l-2 11"/></svg>'};
+const passArt=t=>t.k==="dust"?`<span class="pz-a dust"><i>✦</i><em>+${t.q}</em></span>`:t.k==="pack"?`<span class="pz-a pack"><i class="pz-sb"></i>${t.q>1?`<em>×${t.q}</em>`:""}</span>`:`<span class="pz-a pick r${t.r}"><i class="pz-cb"><u>?</u></i><em>${"★".repeat(t.r)}</em></span>`;
+function passOff(ph){
+  const S=ph.S;
+  return `<section class="pz-hero pz-off"><span class="pz-num" aria-hidden="true">${S.id}</span><div class="pz-id"><p class="pz-eb">Pase de batalla</p><h2>${ph.k==="before"?`Empieza el ${pFmt(S.ini)}`:"La temporada ha terminado"}</h2><p class="pz-dt">${ph.k==="before"?`Temporada ${S.id} · hasta el ${pFmt(S.fin)}`:"No hay ninguna temporada abierta ahora mismo."}</p></div></section>`}
 function passHTML(){
-  const a=AL(),c=a.pass.c,l=passLvl(),x=totalXP(),into=x-l*PASS_XP,rd=passRdy(),full=l>=PASS_N;
-  const tile=t=>{const st=c[t.n]?"done":t.n<=l?"rdy":t.n===l+1?"nxt":"lock";
-    const ic=t.k==="pick"?`<span class="pi s">${"★".repeat(t.r)}</span>`:PICO[t.k],lb=t.k==="dust"?`${t.q} de polvo`:t.k==="pack"?`${t.q} ${t.q===1?"sobre":"sobres"}`:`Cromo ${RARN[t.r]} a elegir`;
-    const sm=st==="done"?"✓ Reclamado":st==="rdy"?"Reclamar":st==="nxt"?`Faltan ${(t.n*PASS_XP)-x} XP`:`${t.n*PASS_XP} XP`;
-    return `<button type="button" class="pt ${t.k}${t.k==="pick"?" r"+t.r:""} ${st}" data-pn="${t.n}"${st==="rdy"?"":" disabled"}><span class="pn">Nivel ${t.n}</span>${ic}<b>${lb}</b><small>${sm}</small></button>`};
-  return `<div class="pass-h"><div class="pass-l"><span class="pl">Nivel <b>${l}</b><small>/ ${PASS_N}</small></span><p>${full?"Pase completado.":`${into} de ${PASS_XP} XP para el nivel ${l+1}`}</p><div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="${PASS_XP}" aria-valuenow="${full?PASS_XP:into}"><i style="width:${full?100:(into/PASS_XP*100).toFixed(1)}%"></i></div></div>${rd?`<button class="btn primary" id="passall" type="button">Reclamar${rd>1?` todo (${rd})`:""}</button>`:""}</div>
-  <p class="alleg" style="margin-top:12px">Cada ${PASS_XP} XP subes un nivel. Los premios son polvo, sobres y cromos a elegir.</p>
-  <div class="pass-g">${PASS.map(tile).join("")}</div>`}
+  const ph=passPhase();if(ph.k!=="on")return passOff(ph);
+  const S=ph.S,a=AL(),p=a.pass,c=p.c,l=passLvl(),x=passXP(),into=x-l*PASS_XP,full=l>=PASS_N,rd=passRdy(),d=passDays(S),fr=full?1:into/PASS_XP,C=2*Math.PI*42,nx=PASS.find(t=>t.n>l);
+  const tile=t=>{const st=c[t.n]?"done":t.n<=l?"rdy":t.n===l+1?"nxt":"lock",lb=passLbl(t),
+    sm=st==="done"?"Reclamado":st==="rdy"?"Reclamar":`${t.n*PASS_XP-x} XP`;
+    return `<div class="pz-t ${st} k-${t.k}${t.k==="pick"?" r"+t.r:""}" data-n="${t.n}"${st==="nxt"?` style="--f:${fr.toFixed(3)}"`:""}><span class="pz-nd"><span>${t.n}</span></span><button type="button" class="pz-c" data-pn="${t.n}"${st==="rdy"?"":" disabled"} aria-label="Nivel ${t.n}: ${lb}. ${sm}">${passArt(t)}<b>${lb}</b><small>${st==="done"?"✓ ":""}${sm}</small></button></div>`};
+  return `<section class="pz-hero"><span class="pz-num" aria-hidden="true">${S.id}</span>
+   <div class="pz-id"><p class="pz-eb">Pase de batalla</p><h2>Temporada ${S.id}</h2><p class="pz-dt">${pFmt(S.ini)} – ${pFmt(S.fin)}</p></div>
+   <div class="pz-cd"><div class="pz-days"><b>${d}</b><span>${d===1?"día":"días"}</span></div><p>para que acabe</p><div class="pz-tb" aria-hidden="true"><i style="width:${(passFrac(S)*100).toFixed(1)}%"></i></div></div>
+   <div class="pz-lv"><div class="pz-ring" role="img" aria-label="Nivel ${l} de ${PASS_N}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" class="r0"/><circle cx="50" cy="50" r="42" class="r1" stroke-dasharray="${(C*fr).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/></svg><b>${l}</b><small>de ${PASS_N}</small></div>
+    <div class="pz-tx"><p class="pz-xp">${full?"Pase completado":`${into} de ${PASS_XP} XP para el nivel ${l+1}`}</p>${nx?`<p class="pz-nx">Siguiente premio · nivel ${nx.n}: <b>${passLbl(nx)}</b></p>`:""}${rd?`<button class="pz-claim" id="passall" type="button">Reclamar${rd>1?` ${rd} premios`:" premio"}</button>`:""}</div></div></section>
+  ${p.pend.length?`<div class="pz-pend"><b>Cromos a elegir pendientes</b>${p.pend.map((r,i)=>`<button type="button" class="pz-pb r${r}" data-pp="${i}">${"★".repeat(r)} ${RARN[r]}</button>`).join("")}</div>`:""}
+  <div class="pz-railw"><button class="pz-arr" type="button" data-ra="-1" aria-label="Niveles anteriores">‹</button><div class="pz-rail" id="pzrail">${PASS.map(tile).join("")}</div><button class="pz-arr" type="button" data-ra="1" aria-label="Niveles siguientes">›</button></div>
+  <p class="pz-ft">Cada temporada empieza de cero. Los premios que dejes sin reclamar al acabar se entregan solos; los cromos a elegir quedan pendientes.</p>`}
 function forjaHTML(){
-  const a=AL(),d=a.dust,btn=(at,r,cost,miss)=>{const no=!miss,low=d<cost;return `<button type="button" class="fjb r${r}" ${at}="${r}"${no||low?" disabled":""}><span class="s">${"★".repeat(r)}</span><b>${RARN[r][0].toUpperCase()+RARN[r].slice(1)}</b><span class="c">${cost} ✦</span><small>${no?"Completa":low?`Faltan ${cost-d}`:`${miss} sin conseguir`}</small></button>`};
-  const m=[0,1,2,3].map(r=>r?alMiss(r).length:0);
-  return `<div class="fj-h"><p>Los cromos repetidos se convierten en polvo: ${DUST[1]} si es común, ${DUST[2]} si es rara y ${DUST[3]} si es legendaria. Aquí lo gastas.</p></div>
-  <div class="fj-g"><section class="fj"><h3>Elegir un cromo</h3><p>Escoges exactamente el que te falta.</p><div class="fjr">${[1,2,3].map(r=>btn("data-fe",r,FORJA.elegir[r],m[r])).join("")}</div></section>
-  <section class="fj"><h3>Al azar</h3><p>Un cromo que te falte de esa rareza, más barato.</p><div class="fjr">${[1,2,3].map(r=>btn("data-fa",r,FORJA.azar[r],m[r])).join("")}</div></section>
-  <section class="fj"><h3>Sobre</h3><p>Un sobre más de ${PK_N} cromos.</p><div class="fjr"><button type="button" class="fjb sb1" id="fjs"${d<FORJA.sobre?" disabled":""}><span class="s"><i class="psb"></i></span><b>1 sobre</b><span class="c">${FORJA.sobre} ✦</span><small>${d<FORJA.sobre?`Faltan ${FORJA.sobre-d}`:"Disponible"}</small></button></div></section></div>`}
+  const a=AL(),d=a.dust,m=[0,1,2,3].map(r=>r?alMiss(r).length:0);
+  const gem=(at,r,cost)=>{const no=!m[r],low=d<cost;return `<button type="button" class="fj-b r${r}" ${at}="${r}"${no||low?" disabled":""}><span class="fj-gem" aria-hidden="true"></span><span class="fj-rn">${RARN[r][0].toUpperCase()+RARN[r].slice(1)}</span><span class="fj-c"><b>${cost}</b> ✦</span><small>${no?"Completa":low?`Faltan ${cost-d}`:`${m[r]} por conseguir`}</small></button>`};
+  const sb=d<FORJA.sobre;
+  return `<section class="pz-hero fj-hero"><span class="pz-num" aria-hidden="true">✦</span><div class="pz-id"><p class="pz-eb">Forja</p><div class="fj-pile"><b data-dust>${ALD.v!=null?ALD.v:d}</b><span>de polvo</span></div></div>
+   <p class="fj-t">Cada cromo repetido se convierte en polvo: <b>${DUST[1]}</b> si es común, <b>${DUST[2]}</b> si es rara y <b>${DUST[3]}</b> si es legendaria. Con él forjas lo que te falta.</p></section>
+  <div class="fj-g">
+   <section class="fj"><span class="fj-ic">${SVG.ok}</span><h3>Elegir</h3><p>Escoges el cromo exacto que te falta.</p><div class="fj-r">${[1,2,3].map(r=>gem("data-fe",r,FORJA.elegir[r])).join("")}</div></section>
+   <section class="fj"><span class="fj-ic">${SVG.dice}</span><h3>Al azar</h3><p>Un cromo que no tienes de esa rareza, más barato.</p><div class="fj-r">${[1,2,3].map(r=>gem("data-fa",r,FORJA.azar[r])).join("")}</div></section>
+   <section class="fj"><span class="fj-ic">${SVG.pk}</span><h3>Sobre</h3><p>Un sobre más, con sus ${PK_N} cromos.</p><div class="fj-r one"><button type="button" class="fj-b sb1" id="fjs"${sb?" disabled":""}><span class="fj-gem pk" aria-hidden="true"></span><span class="fj-rn">1 sobre</span><span class="fj-c"><b>${FORJA.sobre}</b> ✦</span><small>${sb?`Faltan ${FORJA.sobre-d}`:"Disponible"}</small></button></div></section></div>`}
 const ALF={e:"",r:"",c:""};
 function renderAlbum(){
   const V=$("#v-album");if(!V||!CARDS.length)return;
@@ -2210,7 +2279,7 @@ function renderAlbum(){
     <div class="rars"><span><b>${c1}/${t1}</b><span class="s">★</span> comunes</span><span><b>${c2}/${t2}</b><span class="s">★★</span> raras</span><span><b>${c3}/${t3}</b><span class="s">★★★</span> legendarias</span><span class="dust"><b data-dust>${ALD.v!=null?ALD.v:a.dust}</b> polvo</span></div></div>
    <div class="al2"><div class="mini"><span class="sb" aria-hidden="true"></span><div><h2><b>${n}</b> ${n===1?"sobre":"sobres"} por abrir</h2><p>Uno cada ${AL_XP} XP, y uno de regalo cada día. Cada sobre trae ${PK_N} cromos.</p></div></div>
     <div class="row"><button class="btn primary" id="alopen" type="button"${n?"":" disabled"}>Abrir un sobre</button>${n>=PK_LOTE?`<button class="btn" id="alopen5" type="button">Abrir ${PK_LOTE} de golpe</button>`:""}${canDaily?`<button class="btn gift" id="aldaily" type="button"><svg class="gi" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12"/><path d="M12 8C10.5 4.5 7 4 7 6.2 7 8 9 8 12 8Zm0 0c1.5-3.5 5-4 5-1.8C17 8 15 8 12 8Z"/></svg>Sobre del día<i class="gdot" aria-hidden="true"></i></button>`:`<span class="note" style="color:#bfb49d;align-self:center">Hoy ya has cogido el de regalo.</span>`}</div></div></div>
-  <div class="alseg" role="tablist" aria-label="Secciones del álbum"><button type="button" role="tab" data-at="col" aria-selected="${ALT==="col"}">Colección</button><button type="button" role="tab" data-at="pass" aria-selected="${ALT==="pass"}">Pase de batalla${pr?`<i class="dot" aria-label="${pr} por reclamar"></i>`:""}</button><button type="button" role="tab" data-at="forja" aria-selected="${ALT==="forja"}">Forja</button><span class="alds"><b data-dust>${ALD.v!=null?ALD.v:a.dust}</b> polvo</span></div>
+  <div class="alseg" role="tablist" aria-label="Secciones del álbum"><button type="button" role="tab" data-at="col" aria-selected="${ALT==="col"}">${SVG.col}Colección</button><button type="button" role="tab" data-at="pass" aria-selected="${ALT==="pass"}">${SVG.pass}Pase de batalla${pr?`<i class="dot" aria-label="${pr} por reclamar"></i>`:""}</button><button type="button" role="tab" data-at="forja" aria-selected="${ALT==="forja"}">${SVG.forja}Forja</button><span class="alds"><b data-dust>${ALD.v!=null?ALD.v:a.dust}</b> polvo</span></div>
   ${ALT==="pass"?passHTML():ALT==="forja"?forjaHTML():`<div class="alf"><label>Mostrar<select id="ale"><option value="">Todos</option><option value="si">Conseguidos</option><option value="no">Por descubrir</option></select></label>
    <label>Rareza<select id="alr"><option value="">Todas</option><option value="1">★ Común</option><option value="2">★★ Rara</option><option value="3">★★★ Legendaria</option></select></label>
    <label>Categoría<select id="alc"><option value="">Todas</option>${Object.entries(ACATS).map(([c,v])=>`<option value="${c}">${esc(v[0])}</option>`).join("")}</select></label>
@@ -2221,7 +2290,8 @@ function renderAlbum(){
   $$("[data-at]",V).forEach(b=>b.onclick=()=>{ALT=b.dataset.at;renderAlbum();const t=$(".alseg",V);if(t&&scrollY>t.offsetTop)scrollTo(0,Math.max(0,t.offsetTop-60))});
   if(ALT==="col"){$("#ale").value=ALF.e;$("#alr").value=ALF.r;$("#alc").value=ALF.c;
   ["ale","alr","alc"].forEach(i=>$("#"+i).onchange=()=>{ALF.e=$("#ale").value;ALF.r=$("#alr").value;ALF.c=$("#alc").value;renderAlbum()})}
-  else if(ALT==="pass"){$$("[data-pn]",V).forEach(b=>b.onclick=()=>passClaim(+b.dataset.pn,b));const pa=$("#passall");if(pa)pa.onclick=passClaimAll}
+  else if(ALT==="pass"){$$("[data-pn]",V).forEach(b=>b.onclick=()=>passClaim(+b.dataset.pn,b));$$("[data-pp]",V).forEach(b=>b.onclick=()=>passPend(+b.dataset.pp));const pa=$("#passall");if(pa)pa.onclick=passClaimAll;
+    const rl=$("#pzrail");if(rl){const cur=$(`.pz-t[data-n="${Math.min(PASS_N,Math.max(1,passLvl()))}"]`,rl);if(cur)rl.scrollLeft=Math.max(0,cur.offsetLeft-(rl.clientWidth-cur.offsetWidth)/2);$$("[data-ra]",V).forEach(b=>b.onclick=()=>rl.scrollBy({left:+b.dataset.ra*rl.clientWidth*.8,behavior:"smooth"}))}}
   else{$$("[data-fe]",V).forEach(b=>b.onclick=()=>forjaElegir(+b.dataset.fe));$$("[data-fa]",V).forEach(b=>b.onclick=()=>forjaAzar(+b.dataset.fa));const fs=$("#fjs");if(fs)fs.onclick=forjaSobre}
   $("#alopen").onclick=()=>pkShow();const o5=$("#alopen5");if(o5)o5.onclick=()=>pkShow(PK_LOTE);
   const d=$("#aldaily");if(d)d.onclick=()=>{const b=AL();if(b.day===today)return;b.day=today;b.bonus++;saveST();toast("Sobre del día añadido");renderAlbum()};
@@ -2229,7 +2299,7 @@ function renderAlbum(){
 function albumBanner(){
   if(!CARDS.length)return"";const n=alPacks();
   return `<div class="albn" id="albn" role="link" tabindex="0"><span class="sb pk" aria-hidden="true"></span><div><h3>Álbum de la Historia</h3><p>${alCount()} de ${CARDS.length} cromos · ${n} ${n===1?"sobre":"sobres"} por abrir</p></div><button class="btn" type="button">Abrir el álbum</button></div>`}
-function initAlbum(){
+function initAlbum(){setTimeout(passIntro,1800);
   /* si un retrato externo no carga, el cromo muestra las iniciales en vez de un hueco roto */
   document.addEventListener("error",e=>{const im=e.target;if(!im||im.tagName!=="IMG"||!im.dataset||!im.dataset.ini)return;const cv=im.closest(".cv");if(!cv)return;cv.classList.add("fb");cv.innerHTML=`<i class="ibm"></i><b>${im.dataset.ini}</b>`},true);
   const pk=$("#pk");
@@ -2779,7 +2849,7 @@ function renderInicio(){
   $("#v-inicio").innerHTML=`
   <div class="hero2">
    <div class="hcol"><span class="eyebrow">2.º de Bachillerato · PAU Madrid 2026-27</span><h1>Historia de <em>España</em></h1>
-    <div id="efx"></div><div id="exx"></div>
+    <div id="efx"></div><div id="exx"></div><div id="pzx"></div>
     <div class="cta"><button class="btn primary big" data-go="examenes">Generar un examen</button><button class="btn big" data-go="fuentes">Explorar las fuentes</button></div></div>
    <div class="hcar" id="hcar">${car.map((d,i)=>`<button class="hs ${i?"":"on"}" data-id="${d.id}" aria-label="${esc(d.titulo)}"><div class="hbg"${i?` data-f="${d.imgs[0].f}"`:` style="background-image:url('${d.imgs[0].f}')"`}></div><img ${i?`data-f="${d.imgs[0].f}"`:`src="${d.imgs[0].f}" fetchpriority="high"`} alt="${esc(d.imgs[0].cap||d.titulo)}" decoding="async"><div class="hcap"><b>${esc(d.titulo.length>74?d.titulo.slice(0,72)+"…":d.titulo)}</b><span>${d.tipo} · Epígrafe ${d.ep}${d.year!=null?" · "+fy(d.year):""}</span></div></button>`).join("")}<div class="hdots">${car.map((d,i)=>`<i data-i="${i}" class="${i?"":"on"}"></i>`).join("")}</div></div>
   </div>
