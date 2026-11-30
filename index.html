@@ -464,7 +464,7 @@ dialog#fc{max-width:min(680px,95vw)}
 .act2.k6{--bc:#c06c2a}.act2.k7{--bc:#4a76b5}
 
 /* ===== v8: tema editorial ===== */
-:root{--r:3px;--hh:58px;--gold:#d9a653;--ink0:#15110d;--paper:#efe7d6;
+:root{--r:3px;--hh:58px;--hbar:58px;--gold:#d9a653;--ink0:#15110d;--paper:#efe7d6;
   --bg:#f1ebde;--surface:#faf6ec;--surface2:#f4eee0;--ink:#1a1510;--muted:#5d5448;--line:#d3c8b2;--accent:#9a2a1d;--accent-ink:#fff7ee;
   --shadow:none;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .07 0 0 0 0 .04 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
 :root[data-theme=dark]{--bg:#100e0c;--surface:#181512;--surface2:#1d1a16;--ink:#efe8da;--muted:#a79e8e;--line:#312b24;--accent:#dcae5e;--accent-ink:#1b1306;
@@ -481,7 +481,7 @@ h3{font-weight:500}
 #sp{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:61;pointer-events:none}
 /* --- cabecera --- */
 header.top{background:var(--ink0);color:var(--paper);border-bottom:1px solid #2b241c;backdrop-filter:none}
-header.top .bar{display:flex;align-items:center;gap:14px;height:var(--hh);flex-wrap:nowrap;padding:0 20px}
+header.top .bar{display:flex;align-items:center;gap:14px;height:var(--hbar);flex-wrap:nowrap;padding:0 20px}
 .brand{display:flex;align-items:center;gap:11px;color:var(--paper);text-decoration:none;flex:none}
 .seal{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold);font:400 1.25rem/1 var(--serif);border-radius:50%;position:relative}
 .seal:after{content:"";position:absolute;inset:3px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:50%}
@@ -2551,7 +2551,7 @@ function tkCmp(el){
   const draw=()=>{
     const A=side(CA),B=side(CB),k=key(),sv=(ST.cmp||{})[k]||{},x=sv.x||{};
     const cell=S=>`<th scope="col">${esc(temaLbl(S.n))}</th>`;
-    const row=(l,f)=>`<tr><th scope="row">${l}</th><td>${f(A)}</td><td>${f(B)}</td></tr>`;
+    const row=(l,f)=>`<tr><th scope="row">${l}</th><td data-l="Tema ${A.n}">${f(A)}</td><td data-l="Tema ${B.n}">${f(B)}</td></tr>`;
     $("#cpbd").innerHTML=`<div class="card" style="margin-top:14px;overflow:auto"><table class="cmpt"><thead><tr><th></th>${cell(A)}${cell(B)}</tr></thead><tbody>
      ${row("Fechas",S=>esc(S.span))}${row("Hitos",S=>`<ul class="plul">${S.evs.map(e=>`<li>${esc(fy(Math.floor(e.y)))} · ${esc(e.t)}</li>`).join("")}</ul>`)}${row("Personajes",S=>S.ps.map(p=>`<button class="lnk" data-p="${p.id}">${esc(clean(p.nombre))}</button>`).join(" · ")||"—")}${row("Tipos de personaje",S=>esc(S.cats||"—"))}${row("Material",S=>`${S.nt} textos · ${S.nf} fuentes`)}</tbody></table></div>
      <div class="card" style="margin-top:14px"><h3 style="font-size:1.1rem;margin-bottom:8px">Tu comparación</h3>${CROWS.map(([r,n])=>`<div class="field" style="margin-bottom:10px"><label for="cx-${r}">${n}${r==="balance"?"":" · A | B"}</label>${r==="balance"?`<textarea class="ta" id="cx-${r}" rows="4" maxlength="1500">${esc(x[r]||"")}</textarea>`:`<div class="tk2"><textarea class="ta" id="cx-${r}-a" rows="3" maxlength="1000" placeholder="Tema ${CA}" aria-label="${n} tema ${CA}">${esc(x[r+"a"]||"")}</textarea><textarea class="ta" id="cx-${r}-b" rows="3" maxlength="1000" placeholder="Tema ${CB}" aria-label="${n} tema ${CB}">${esc(x[r+"b"]||"")}</textarea></div>`}</div>`).join("")}<p class="note" id="cxs"></p></div>`;
