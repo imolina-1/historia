@@ -1036,14 +1036,14 @@ dialog#pk::backdrop{background:#0e0b08}
 .pkc.g3 .fl.on .in{animation:flip3 1.7s cubic-bezier(.3,.7,.2,1) both;transition:none}
 @keyframes flip2{0%{transform:rotateY(0) translateZ(0) scale(1)}45%{transform:rotateY(100deg) translateZ(70px) scale(1.07)}100%{transform:rotateY(180deg) translateZ(0) scale(1)}}
 @keyframes flip3{0%{transform:rotateY(0) scale(1)}10%{transform:rotateY(-5deg) scale(1.02) rotate(-1.2deg)}18%{transform:rotateY(5deg) scale(1.04) rotate(1.2deg)}26%{transform:rotateY(-4deg) scale(1.06) rotate(-1deg)}34%{transform:rotateY(3deg) scale(1.07) rotate(.8deg)}62%{transform:rotateY(110deg) translateZ(110px) scale(1.14)}100%{transform:rotateY(180deg) translateZ(0) scale(1)}}
-.pkc.g3:has(.fl.on):before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:260%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,221,140,.85) 0,rgba(255,196,84,.38) 22%,transparent 58%);animation:burst 1.9s ease-out both;pointer-events:none}
-.pkc.g3:has(.fl.on):after{content:"";position:absolute;z-index:7;left:50%;top:46%;width:6px;height:6px;border-radius:50%;pointer-events:none;color:#ffe9a8;box-shadow:0 -150px 0 0 currentColor,106px -106px 0 0 currentColor,150px 0 0 0 currentColor,106px 106px 0 0 currentColor,0 150px 0 0 currentColor,-106px 106px 0 0 currentColor,-150px 0 0 0 currentColor,-106px -106px 0 0 currentColor,0 -90px 0 -1px currentColor,64px -64px 0 -1px currentColor,90px 0 0 -1px currentColor,64px 64px 0 -1px currentColor,0 90px 0 -1px currentColor,-64px 64px 0 -1px currentColor,-90px 0 0 -1px currentColor,-64px -64px 0 -1px currentColor;animation:sparks 1.6s .55s ease-out both}
+.pkc.g3.go:before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:260%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,221,140,.85) 0,rgba(255,196,84,.38) 22%,transparent 58%);animation:burst 1.9s ease-out both;pointer-events:none}
+.pkc.g3.go:after{content:"";position:absolute;z-index:7;left:50%;top:46%;width:6px;height:6px;border-radius:50%;pointer-events:none;color:#ffe9a8;box-shadow:0 -150px 0 0 currentColor,106px -106px 0 0 currentColor,150px 0 0 0 currentColor,106px 106px 0 0 currentColor,0 150px 0 0 currentColor,-106px 106px 0 0 currentColor,-150px 0 0 0 currentColor,-106px -106px 0 0 currentColor,0 -90px 0 -1px currentColor,64px -64px 0 -1px currentColor,90px 0 0 -1px currentColor,64px 64px 0 -1px currentColor,0 90px 0 -1px currentColor,-64px 64px 0 -1px currentColor,-90px 0 0 -1px currentColor,-64px -64px 0 -1px currentColor;animation:sparks 1.6s .55s ease-out both}
 @keyframes burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.15)}30%{opacity:1}100%{opacity:.0;transform:translate(-50%,-50%) scale(1)}}
 @keyframes sparks{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.25)}}
-.pkc.g2:has(.fl.on):before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:200%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(205,220,240,.55) 0,rgba(170,190,215,.2) 28%,transparent 56%);animation:burst 1.4s ease-out both;pointer-events:none}
+.pkc.g2.go:before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:200%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(205,220,240,.55) 0,rgba(170,190,215,.2) 28%,transparent 56%);animation:burst 1.4s ease-out both;pointer-events:none}
 .pkc.g3 .fl.on .face.front{animation:aura 2.6s ease-in-out .9s infinite alternate}
 @keyframes aura{from{box-shadow:0 0 0 2px #ffe9a8,0 0 40px 4px rgba(255,214,120,.45)}to{box-shadow:0 0 0 2px #fff3c8,0 0 78px 14px rgba(255,214,120,.8)}}
-@media(prefers-reduced-motion:reduce){.pkc.g2 .fl.on .in,.pkc.g3 .fl.on .in{animation:none;transition:transform .5s}.pkc.g3:has(.fl.on):before,.pkc.g3:has(.fl.on):after,.pkc.g2:has(.fl.on):before,.pkc.g3 .fl.on .face.front{animation:none}.pkc.g3:has(.fl.on):before,.pkc.g3:has(.fl.on):after,.pkc.g2:has(.fl.on):before{display:none}}
+@media(prefers-reduced-motion:reduce){.pkc.g2 .fl.on .in,.pkc.g3 .fl.on .in{animation:none;transition:transform .5s}.pkc.g3.go:before,.pkc.g3.go:after,.pkc.g2.go:before,.pkc.g3 .fl.on .face.front{animation:none}.pkc.g3.go:before,.pkc.g3.go:after,.pkc.g2.go:before{display:none}}
 
 /* La clase en cifras */
 :root{--pu-bar:var(--accent);--pu-hi:var(--accent);--pu-hi-ink:var(--accent-ink);--pu-hi2:var(--accent)}
@@ -2017,7 +2017,7 @@ function renderJuegos(){
 const AL_XP=30;
 /* sobres de 3 cromos; con 5 o más sobres se pueden abrir 5 de golpe: siguen siendo 3 cromos, pero con las probabilidades muy mejoradas; las repetidas dan polvo, que se canjea por un cromo que falta */
 const PK_N=3,PK_LOTE=5,PK_MIN=2,DUST={1:5,2:20,3:60},COST={1:30,2:100,3:300};
-function AL(){const g=G();const a=g.album&&typeof g.album==="object"?g.album:(g.album={});if(!a.own||typeof a.own!=="object")a.own={};a.opened=a.opened||0;a.bonus=a.bonus==null?1:a.bonus;a.xp=a.xp||0;a.dust=a.dust||0;a.day=a.day||"";return a}
+function AL(){const g=G();const a=g.album&&typeof g.album==="object"?g.album:(g.album={});if(!a.own||typeof a.own!=="object")a.own={};a.opened=a.opened||0;a.bonus=a.bonus==null?1:a.bonus;a.xp=a.xp||0;a.dust=a.dust||0;a.day=a.day||"";if(!a.pass||typeof a.pass!=="object")a.pass={c:{}};if(!a.pass.c||typeof a.pass.c!=="object")a.pass.c={};return a}
 const alCount=()=>{try{return Object.keys(AL().own).length}catch(e){return 0}};
 let ALC=null,ALO=null;
 function alCats(){if(!ALC){ALC={};CARDS.forEach(p=>ALC[p.cat]=(ALC[p.cat]||0)+1)}return ALC}
@@ -2052,16 +2052,88 @@ function alOpen(np){
   if(window.PULSO){PULSO.add("pk",np);const nw=out.filter(o=>o.isNew),lg=nw.filter(o=>alRar(o.p)===3).length;if(nw.length)PULSO.add("nw",nw.length);if(lg)PULSO.add("lg",lg)}
   return out}
 
-/* canje: el polvo de las repetidas por un cromo que falta */
+/* ---------- polvo: forja y pase de batalla ---------- */
+const FORJA={elegir:COST,azar:{1:20,2:70,3:200},sobre:80},RARN=["","común","rara","legendaria"];
+const PASS_XP=50,PASS_N=30;
+/* un nivel cada 50 XP; sobres cada 5 niveles; cromos a elegir en el 8, 18 (rara), 24 y 30 (legendaria); el resto, polvo */
+const PASS=(()=>{const t=[],S={5:1,10:1,15:2,20:1,25:1},P={8:2,18:2,24:3,30:3};
+  for(let n=1;n<=PASS_N;n++)t.push(P[n]?{n,k:"pick",r:P[n]}:S[n]?{n,k:"pack",q:S[n]}:{n,k:"dust",q:10+5*Math.floor((n-1)/6)});return t})();
+const passLvl=()=>Math.min(PASS_N,Math.floor(totalXP()/PASS_XP));
+const passRdy=()=>{try{const c=AL().pass.c,l=passLvl();return PASS.filter(t=>t.n<=l&&!c[t.n]).length}catch(e){return 0}};
+const alMiss=r=>CARDS.filter(p=>alRar(p)===r&&!AL().own[p.id]);
+function alGrant(p){const b=AL();if(b.own[p.id])return false;b.own[p.id]=Date.now();if(window.PULSO){PULSO.add("nw",1);if(alRar(p)===3)PULSO.add("lg",1)}return true}
+
+/* contador de polvo y lluvia de motas hacia él */
+const ALD={v:null,act:0};
+const dustSet=v=>$$("[data-dust]").forEach(e=>e.textContent=v);
+function dustFx(from,n,done){
+  if(!(n>0)){done&&done();return}
+  const pkO=$("#pk")&&$("#pk").open,host=pkO?$("#pk"):document.body,reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const tg=pkO?$("#pkdust"):$$("[data-dust]").find(e=>e.getClientRects().length);
+  const fin=()=>{ALD.act--;done&&done();if(ALD.act>0||(PK&&PK.pend>0))return;ALD.v=null;dustSet(AL().dust)};
+  ALD.act++;if(ALD.v==null)ALD.v=AL().dust-n;dustSet(ALD.v);
+  const fr=from&&from.getBoundingClientRect?from.getBoundingClientRect():null,sx=fr?fr.left+fr.width/2:(from&&from.x)||innerWidth/2,sy=fr?fr.top+fr.height/2:(from&&from.y)||innerHeight/2;
+  const lab=document.createElement("div");lab.className="dplus";lab.textContent="+"+n+" ✦";lab.style.left=sx+"px";lab.style.top=(fr?fr.top+14:sy)+"px";
+  let ov=host.querySelector(":scope>.dfx");if(!ov){ov=document.createElement("div");ov.className="dfx";host.appendChild(ov)}
+  ov.appendChild(lab);lab.addEventListener("animationend",()=>lab.remove());
+  if(reduce||!tg||!lab.animate){setTimeout(()=>{ALD.v+=n;dustSet(ALD.v);fin()},500);return}
+  const tr=tg.getBoundingClientRect(),tx=Math.min(innerWidth-12,Math.max(12,tr.left+tr.width/2)),ty=Math.min(innerHeight-12,Math.max(12,tr.top+tr.height/2));
+  const m=Math.min(14,Math.max(4,Math.round(n/4))),base=Math.floor(n/m);let left=m;
+  for(let i=0;i<m;i++){
+    const e=document.createElement("i");e.className="dm";ov.appendChild(e);
+    const ang=Math.random()*Math.PI*2,rad=24+Math.random()*44,bx=sx+Math.cos(ang)*rad,by=sy+Math.sin(ang)*rad-18,share=i===m-1?n-base*(m-1):base;
+    const an=e.animate([{transform:`translate(${sx}px,${sy}px) scale(.3)`,opacity:0},{transform:`translate(${bx}px,${by}px) scale(1)`,opacity:1,offset:.3},{transform:`translate(${tx}px,${ty}px) scale(.55)`,opacity:.95}],{duration:820+Math.random()*340,delay:260+i*55,easing:"cubic-bezier(.55,.05,.35,1)",fill:"both"});
+    an.onfinish=()=>{e.remove();ALD.v+=share;dustSet(ALD.v);try{tg.animate([{transform:"scale(1)"},{transform:"scale(1.18)"},{transform:"scale(1)"}],{duration:220})}catch(x){}
+      if(--left===0)setTimeout(fin,120)}}}
+
+/* ventana de confirmación y selector de cromos */
+function alConfirm(h,html,ok,cb){
+  let dl=$("#alcf");if(!dl){dl=document.createElement("dialog");dl.id="alcf";dl.className="alcf";document.body.appendChild(dl)}
+  dl.innerHTML=`<form method="dialog"><h3>${h}</h3>${html}<div class="row"><button class="btn primary" value="ok" id="alcok">${ok}</button><button class="btn" value="no">Cancelar</button></div></form>`;
+  dl.onclose=()=>{if(dl.returnValue==="ok")cb()};dl.returnValue="";dl.showModal();$("#alcok",dl).focus()}
+function alPicker(o){
+  const pool=alMiss(o.r).sort((x,y)=>alN(x.id)-alN(y.id));if(!pool.length){toast("Ya tienes todos los cromos de esa rareza");return}
+  let dl=$("#alpk");if(!dl){dl=document.createElement("dialog");dl.id="alpk";dl.className="alpk";document.body.appendChild(dl)}
+  let cat="";
+  const paint=()=>{const L=pool.filter(p=>!cat||p.cat===cat);
+    dl.innerHTML=`<div class="alpkh"><div><h3>${esc(o.title)}</h3><p class="note">${esc(o.sub)}</p></div><button class="pkpx2" type="button" data-x aria-label="Cerrar">✕</button></div>
+    <label class="alpkf">Categoría<select id="alpkc"><option value="">Todas (${pool.length})</option>${Object.entries(ACATS).filter(([c])=>pool.some(p=>p.cat===c)).map(([c,v])=>`<option value="${c}"${cat===c?" selected":""}>${esc(v[0])} (${pool.filter(p=>p.cat===c).length})</option>`).join("")}</select></label>
+    <div class="algrid alpkg">${L.map(p=>cromo(p,{owned:true})).join("")}</div>`;
+    $("#alpkc",dl).onchange=e=>{cat=e.target.value;paint()};$("[data-x]",dl).onclick=()=>dl.close();
+    $$(".cro",dl).forEach(b=>b.onclick=()=>{const p=CM[b.dataset.id];if(!p)return;dl.close();alConfirm(esc(o.btn||"Elegir"),`<p><b>${esc(clean(p.nombre))}</b> · ${"★".repeat(alRar(p))} ${RARN[alRar(p)]}</p><p class="note">${o.ask}</p>`,o.btn||"Elegir",()=>o.onPick(p))})};
+  paint();dl.showModal()}
+/* enseña un cromo conseguido (forja, pase) con el mismo giro que los sobres */
+function alReveal(cards){const res=cards.map(p=>({p,isNew:true,dust:0}));res.lote=false;const pk=$("#pk");if(!pk.open)pk.showModal();pkDeal(res)}
+
+/* canje desde una casilla gris del álbum */
 function alCraftAsk(p){
   const a=AL(),r=alRar(p),c=COST[r];
-  if(a.dust<c){toast(`Te faltan ${c-a.dust} de polvo para canjear este cromo (${c}). Las repetidas dan polvo.`);return}
-  let dl=$("#alcf");if(!dl){dl=document.createElement("dialog");dl.id="alcf";dl.className="alcf";document.body.appendChild(dl)}
-  dl.innerHTML=`<form method="dialog"><h3>Canjear por polvo</h3><p><b>${esc(clean(p.nombre))}</b> · ${"★".repeat(r)} ${["","común","rara","legendaria"][r]}</p><p class="note">Cuesta ${c} de polvo. Tienes ${a.dust} y te quedarán ${a.dust-c}.</p><div class="row"><button class="btn primary" value="ok" id="alcok">Canjear</button><button class="btn" value="no">Cancelar</button></div></form>`;
-  dl.onclose=()=>{if(dl.returnValue!=="ok")return;const b=AL();if(b.own[p.id]||b.dust<c)return;b.dust-=c;b.own[p.id]=Date.now();b.crafted=(b.crafted||0)+1;saveST();
-    if(window.PULSO){PULSO.add("nw",1);if(r===3)PULSO.add("lg",1)}
-    toast("Cromo canjeado: "+clean(p.nombre));renderAlbum()};
-  dl.returnValue="";dl.showModal();$("#alcok",dl).focus()}
+  if(a.dust<c){toast(`Te faltan ${c-a.dust} de polvo para este cromo (${c}). Las repetidas dan polvo.`);return}
+  alConfirm("Forjar con polvo",`<p><b>${esc(clean(p.nombre))}</b> · ${"★".repeat(r)} ${RARN[r]}</p><p class="note">Cuesta ${c} de polvo. Tienes ${a.dust} y te quedarán ${a.dust-c}.</p>`,"Forjar",()=>{const b=AL();if(b.own[p.id]||b.dust<c)return;b.dust-=c;alGrant(p);b.crafted=(b.crafted||0)+1;saveST();alReveal([p])})}
+function forjaElegir(r){const a=AL(),c=FORJA.elegir[r];if(a.dust<c){toast(`Te faltan ${c-a.dust} de polvo.`);return}
+  alPicker({title:`Forjar un cromo ${RARN[r]}`,sub:`Cuesta ${c} de polvo · tienes ${a.dust}`,r,btn:"Forjar",ask:`Cuesta ${c} de polvo. Te quedarán ${a.dust-c}.`,onPick:p=>{const b=AL();if(b.dust<c||b.own[p.id])return;b.dust-=c;alGrant(p);b.crafted=(b.crafted||0)+1;saveST();alReveal([p])}})}
+function forjaAzar(r){const a=AL(),c=FORJA.azar[r],pool=alMiss(r);if(!pool.length){toast("Ya tienes todos los de esa rareza");return}if(a.dust<c){toast(`Te faltan ${c-a.dust} de polvo.`);return}
+  alConfirm("Forja al azar",`<p>Un cromo <b>${RARN[r]}</b> que te falte, a ciegas.</p><p class="note">Cuesta ${c} de polvo. Tienes ${a.dust} y te quedarán ${a.dust-c}.</p>`,"Forjar",()=>{const b=AL(),pl=alMiss(r);if(b.dust<c||!pl.length)return;const p=pl[Math.floor(Math.random()*pl.length)];b.dust-=c;alGrant(p);b.crafted=(b.crafted||0)+1;saveST();alReveal([p])})}
+function forjaSobre(){const a=AL(),c=FORJA.sobre;if(a.dust<c){toast(`Te faltan ${c-a.dust} de polvo.`);return}
+  alConfirm("Forjar un sobre",`<p>Un sobre de ${PK_N} cromos.</p><p class="note">Cuesta ${c} de polvo. Tienes ${a.dust} y te quedarán ${a.dust-c}.</p>`,"Forjar",()=>{const b=AL();if(b.dust<c)return;b.dust-=c;b.bonus++;b.crafted=(b.crafted||0)+1;saveST();toast("Sobre forjado");renderAlbum()})}
+
+/* pase de batalla */
+function passClaim(n,src){
+  const a=AL(),t=PASS[n-1];if(!t||passLvl()<n||a.pass.c[n])return;
+  if(t.k==="pick"){
+    if(!alMiss(t.r).length){a.pass.c[n]=Date.now();a.dust+=COST[t.r];saveST();toast(`Ya los tienes todos: ${COST[t.r]} de polvo`);renderAlbum();return}
+    alPicker({title:`Nivel ${n}: un cromo ${RARN[t.r]} a elegir`,sub:"Es el premio del pase: no gasta polvo.",r:t.r,ask:"Es el premio del nivel "+n+".",onPick:p=>{const b=AL();if(b.pass.c[n]||b.own[p.id])return;b.pass.c[n]=Date.now();alGrant(p);saveST();alReveal([p])}});return}
+  const r=src&&src.getBoundingClientRect?src.getBoundingClientRect():null,pt=r?{x:r.left+r.width/2,y:r.top+r.height/2}:null;
+  a.pass.c[n]=Date.now();
+  if(t.k==="dust"){a.dust+=t.q;saveST();ALD.v=a.dust-t.q;renderAlbum();dustFx(pt,t.q)}
+  else{a.bonus+=t.q;saveST();toast(`+${t.q} ${t.q===1?"sobre":"sobres"}`);renderAlbum();const e=$(`[data-pn="${n}"]`);if(e){e.classList.add("pop");setTimeout(()=>e.classList.remove("pop"),700)}}}
+function passClaimAll(){
+  const a=AL(),l=passLvl();let d=0,sb=0,picks=0;
+  PASS.forEach(t=>{if(t.n>l||a.pass.c[t.n])return;if(t.k==="pick"){picks++;return}a.pass.c[t.n]=Date.now();if(t.k==="dust")d+=t.q;else sb+=t.q});
+  a.dust+=d;a.bonus+=sb;saveST();ALD.v=d?a.dust-d:null;renderAlbum();
+  if(sb)toast(`+${sb} ${sb===1?"sobre":"sobres"}${d?` y ${d} de polvo`:""}`);
+  if(d){const g=$(".alds");dustFx(g?{x:innerWidth/2,y:g.getBoundingClientRect().bottom+120}:null,d)}
+  if(picks&&!d&&!sb)toast("Quedan cromos a elegir: pulsa su nivel")}
 
 let PK=null;
 function pkShow(np){if(!$("#pk").open)$("#pk").showModal();pkSealed();if(np>1&&alPacks()>=np)pkTear(np)}
@@ -2078,11 +2150,12 @@ function pkTear(np){
   const quick=matchMedia("(prefers-reduced-motion:reduce)").matches;
   setTimeout(()=>pkDeal(res),quick?60:980)}
 function pkDeal(res){
-  PK={res,n:0,sel:-1};pkPanelClose();
-  $("#pkb").innerHTML=`<div class="pkstage" id="pkst"><div class="pkrow${res.lote?" boost":""}">${res.map((r,i)=>`<div class="pkc g${alRar(r.p)}" style="--i:${i}"><div class="fl" data-i="${i}" role="button" tabindex="0" aria-label="Voltear el cromo ${i+1}"><div class="in"><div class="face back"><div class="cback"><i class="rose"></i><i class="ibm"></i><i class="co a"></i><i class="co b"></i><i class="co c"></i><i class="co d"></i><small class="ctp">Colección · PAU</small><em><b>Historia</b><span>de España</span></em><u></u></div></div><div class="face front">${cromo(r.p,{owned:1,tag:"div"})}<span class="up"></span><span class="holo"></span></div></div>${r.isNew?`<span class="nw">¡Nuevo!</span>`:`<span class="nw rp">Repetido · +${r.dust} polvo</span>`}</div><span class="gl" aria-hidden="true"></span></div>`).join("")}</div><aside class="pkpanel" id="pkpanel" aria-label="Información del cromo" hidden></aside></div><div id="pkfb" aria-live="polite">Toca cada cromo para darle la vuelta.</div><div class="row pkact"><button class="btn" id="pkall" type="button">Voltear todos</button></div>`;
+  PK={res,n:0,sel:-1,pend:res.filter(r=>r.dust>0).length};pkPanelClose();const gd0=res.reduce((t,r)=>t+(r.dust||0),0);ALD.act=0;ALD.v=gd0>0?AL().dust-gd0:null;
+  $("#pkb").innerHTML=`<div class="pkstage" id="pkst">${gd0>0?`<div class="pkdust" id="pkdust" aria-hidden="true">✦ <b data-dust>${ALD.v}</b> polvo</div>`:""}<div class="pkrow${res.lote?" boost":""}${res.length===1?" one":""}">${res.map((r,i)=>`<div class="pkc g${alRar(r.p)}" style="--i:${i}"><div class="fl" data-i="${i}" role="button" tabindex="0" aria-label="Voltear el cromo ${i+1}"><div class="in"><div class="face back"><div class="cback"><i class="rose"></i><i class="ibm"></i><i class="co a"></i><i class="co b"></i><i class="co c"></i><i class="co d"></i><small class="ctp">Colección · PAU</small><em><b>Historia</b><span>de España</span></em><u></u></div></div><div class="face front">${cromo(r.p,{owned:1,tag:"div"})}<span class="up"></span><span class="holo"></span></div></div></div><span class="gl" aria-hidden="true"></span></div>`).join("")}</div><aside class="pkpanel" id="pkpanel" aria-label="Información del cromo" hidden></aside></div><div id="pkfb" aria-live="polite">Toca cada cromo para darle la vuelta.</div><div class="row pkact"><button class="btn" id="pkall" type="button">Voltear todos</button></div>`;
   const flip=el=>{if(el.classList.contains("on"))return;el.classList.add("on");PK.n++;const r=PK.res[+el.dataset.i],rr=alRar(r.p),pc=el.parentElement;
     el.setAttribute("aria-label","Ver información de "+clean(r.p.nombre));
-    setTimeout(()=>pc.classList.add("lit"),[0,900,1200,1800][rr]);
+    pc.classList.add("go");setTimeout(()=>pc.classList.add("lit"),[0,700,1000,1500][rr]);
+    setTimeout(()=>{if(!PK||!pc.isConnected)return;if(r.isNew){const t=document.createElement("span");t.className="nw";t.textContent="¡Nuevo!";el.appendChild(t)}else if(r.dust)dustFx(el,r.dust,()=>{if(PK)PK.pend--})},[0,560,950,1400][rr]);
     $("#pkfb").textContent=`${"★".repeat(rr)} ${["","Común","Rara","Legendaria"][rr]}: ${clean(r.p.nombre)}, ${r.p.cargo.charAt(0).toLowerCase()+r.p.cargo.slice(1)}.`;
     if(PK.n>=PK.res.length)setTimeout(pkDone,650)};
   const act=el=>{if(!el.classList.contains("on"))flip(el);else pkPanelOpen(+el.dataset.i)};
@@ -2100,37 +2173,59 @@ function pkPanelOpen(i){
   $(".pkpx",pn).onclick=pkPanelClose;$("#pkfull").onclick=()=>openCard(p.id)}
 function pkDone(){
   if(!PK)return;const nw=PK.res.filter(r=>r.isNew).length,dup=PK.res.length-nw,gd=PK.res.reduce((t,r)=>t+(r.dust||0),0),n=alPacks();
-  $("#pkfb").innerHTML=`${nw?`<b style="color:#f0cf86">${nw} ${nw===1?"cromo nuevo":"cromos nuevos"}</b>`:"Ninguno nuevo esta vez"}${dup?` · ${dup} ${dup===1?"repetido":"repetidos"} (+${gd} de polvo)`:""}. Llevas ${alCount()} de ${CARDS.length}.`;
+  $("#pkfb").innerHTML=`${nw?`<b style="color:#f0cf86">${nw} ${nw===1?"cromo nuevo":"cromos nuevos"}</b>`:"Ninguno nuevo esta vez"}${gd?` · +${gd} de polvo`:""}. Llevas ${alCount()} de ${CARDS.length}.`;
   $(".pkact",$("#pkb")).innerHTML=`${n>0?`<button class="btn primary" id="pknext" type="button">Abrir otro sobre (${n})</button>`:""}${n>=PK_LOTE?`<button class="btn" id="pknext5" type="button">Abrir ${PK_LOTE} de golpe</button>`:""}<button class="btn${n>0?"":" primary"}" id="pkend" type="button">Ver el álbum</button>`;
   const x=$("#pknext");if(x){x.onclick=pkSealed;x.focus({preventScroll:true})}const x5=$("#pknext5");if(x5)x5.onclick=()=>{pkSealed();pkTear(PK_LOTE)}
   const e=$("#pkend");e.onclick=()=>$("#pk").close();if(!x)e.focus({preventScroll:true})}
 
 /* ---------- la página del álbum ---------- */
+let ALT="col";
+const PICO={dust:'<span class="pi d">✦</span>',pack:'<span class="pi"><i class="psb"></i></span>'};
+function passHTML(){
+  const a=AL(),c=a.pass.c,l=passLvl(),x=totalXP(),into=x-l*PASS_XP,rd=passRdy(),full=l>=PASS_N;
+  const tile=t=>{const st=c[t.n]?"done":t.n<=l?"rdy":t.n===l+1?"nxt":"lock";
+    const ic=t.k==="pick"?`<span class="pi s">${"★".repeat(t.r)}</span>`:PICO[t.k],lb=t.k==="dust"?`${t.q} de polvo`:t.k==="pack"?`${t.q} ${t.q===1?"sobre":"sobres"}`:`Cromo ${RARN[t.r]} a elegir`;
+    const sm=st==="done"?"✓ Reclamado":st==="rdy"?"Reclamar":st==="nxt"?`Faltan ${(t.n*PASS_XP)-x} XP`:`${t.n*PASS_XP} XP`;
+    return `<button type="button" class="pt ${t.k}${t.k==="pick"?" r"+t.r:""} ${st}" data-pn="${t.n}"${st==="rdy"?"":" disabled"}><span class="pn">Nivel ${t.n}</span>${ic}<b>${lb}</b><small>${sm}</small></button>`};
+  return `<div class="pass-h"><div class="pass-l"><span class="pl">Nivel <b>${l}</b><small>/ ${PASS_N}</small></span><p>${full?"Pase completado.":`${into} de ${PASS_XP} XP para el nivel ${l+1}`}</p><div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="${PASS_XP}" aria-valuenow="${full?PASS_XP:into}"><i style="width:${full?100:(into/PASS_XP*100).toFixed(1)}%"></i></div></div>${rd?`<button class="btn primary" id="passall" type="button">Reclamar${rd>1?` todo (${rd})`:""}</button>`:""}</div>
+  <p class="alleg" style="margin-top:12px">Cada ${PASS_XP} XP subes un nivel. Los premios son polvo, sobres y cromos a elegir.</p>
+  <div class="pass-g">${PASS.map(tile).join("")}</div>`}
+function forjaHTML(){
+  const a=AL(),d=a.dust,btn=(at,r,cost,miss)=>{const no=!miss,low=d<cost;return `<button type="button" class="fjb r${r}" ${at}="${r}"${no||low?" disabled":""}><span class="s">${"★".repeat(r)}</span><b>${RARN[r][0].toUpperCase()+RARN[r].slice(1)}</b><span class="c">${cost} ✦</span><small>${no?"Completa":low?`Faltan ${cost-d}`:`${miss} sin conseguir`}</small></button>`};
+  const m=[0,1,2,3].map(r=>r?alMiss(r).length:0);
+  return `<div class="fj-h"><p>Los cromos repetidos se convierten en polvo: ${DUST[1]} si es común, ${DUST[2]} si es rara y ${DUST[3]} si es legendaria. Aquí lo gastas.</p></div>
+  <div class="fj-g"><section class="fj"><h3>Elegir un cromo</h3><p>Escoges exactamente el que te falta.</p><div class="fjr">${[1,2,3].map(r=>btn("data-fe",r,FORJA.elegir[r],m[r])).join("")}</div></section>
+  <section class="fj"><h3>Al azar</h3><p>Un cromo que te falte de esa rareza, más barato.</p><div class="fjr">${[1,2,3].map(r=>btn("data-fa",r,FORJA.azar[r],m[r])).join("")}</div></section>
+  <section class="fj"><h3>Sobre</h3><p>Un sobre más de ${PK_N} cromos.</p><div class="fjr"><button type="button" class="fjb sb1" id="fjs"${d<FORJA.sobre?" disabled":""}><span class="s"><i class="psb"></i></span><b>1 sobre</b><span class="c">${FORJA.sobre} ✦</span><small>${d<FORJA.sobre?`Faltan ${FORJA.sobre-d}`:"Disponible"}</small></button></div></section></div>`}
 const ALF={e:"",r:"",c:""};
 function renderAlbum(){
   const V=$("#v-album");if(!V||!CARDS.length)return;
-  const a=AL(),own=a.own,tot=CARDS.length,k=alCount(),n=alPacks(),today=dayKeyN(dayNum()),canDaily=a.day!==today;
+  const a=AL(),own=a.own,tot=CARDS.length,k=alCount(),n=alPacks(),today=dayKeyN(dayNum()),canDaily=a.day!==today,pr=passRdy();
   const by=r=>[CARDS.filter(p=>alRar(p)===r&&own[p.id]).length,CARDS.filter(p=>alRar(p)===r).length];
   const [c1,t1]=by(1),[c2,t2]=by(2),[c3,t3]=by(3);
   const L=CARDS.filter(p=>(!ALF.e||(ALF.e==="si"?own[p.id]:!own[p.id]))&&(!ALF.r||alRar(p)==ALF.r)&&(!ALF.c||p.cat===ALF.c));
   const groups=TEMAS.map(t=>{const all=CARDS.filter(p=>p.tema===t.n),got=all.filter(p=>own[p.id]).length,sh=L.filter(p=>p.tema===t.n).sort((x,y)=>alN(x.id)-alN(y.id));return{t,all:all.length,got,sh}}).filter(g=>g.sh.length);
   V.innerHTML=`<div class="vh"><h1>Álbum de la Historia</h1><p>Colecciona a los ${CARDS.filter(p=>p.t!=="h").length} personajes y los ${CARDS.filter(p=>p.t==="h").length} hechos y batallas del curso.</p></div>
   <div class="alsum"><div class="al1"><div class="big">${k}<small>/ ${tot} cromos</small></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${k}"><i style="width:${(k/tot*100).toFixed(1)}%"></i></div>
-    <div class="rars"><span><b>${c1}/${t1}</b><span class="s">★</span> comunes</span><span><b>${c2}/${t2}</b><span class="s">★★</span> raras</span><span><b>${c3}/${t3}</b><span class="s">★★★</span> legendarias</span><span class="dust"><b>${a.dust}</b> polvo</span></div></div>
+    <div class="rars"><span><b>${c1}/${t1}</b><span class="s">★</span> comunes</span><span><b>${c2}/${t2}</b><span class="s">★★</span> raras</span><span><b>${c3}/${t3}</b><span class="s">★★★</span> legendarias</span><span class="dust"><b data-dust>${ALD.v!=null?ALD.v:a.dust}</b> polvo</span></div></div>
    <div class="al2"><div class="mini"><span class="sb" aria-hidden="true"></span><div><h2><b>${n}</b> ${n===1?"sobre":"sobres"} por abrir</h2><p>Uno cada ${AL_XP} XP, y uno de regalo cada día. Cada sobre trae ${PK_N} cromos.</p></div></div>
     <div class="row"><button class="btn primary" id="alopen" type="button"${n?"":" disabled"}>Abrir un sobre</button>${n>=PK_LOTE?`<button class="btn" id="alopen5" type="button">Abrir ${PK_LOTE} de golpe</button>`:""}${canDaily?`<button class="btn gift" id="aldaily" type="button"><svg class="gi" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12"/><path d="M12 8C10.5 4.5 7 4 7 6.2 7 8 9 8 12 8Zm0 0c1.5-3.5 5-4 5-1.8C17 8 15 8 12 8Z"/></svg>Sobre del día<i class="gdot" aria-hidden="true"></i></button>`:`<span class="note" style="color:#bfb49d;align-self:center">Hoy ya has cogido el de regalo.</span>`}</div></div></div>
-  <div class="alf"><label>Mostrar<select id="ale"><option value="">Todos</option><option value="si">Conseguidos</option><option value="no">Por descubrir</option></select></label>
+  <div class="alseg" role="tablist" aria-label="Secciones del álbum"><button type="button" role="tab" data-at="col" aria-selected="${ALT==="col"}">Colección</button><button type="button" role="tab" data-at="pass" aria-selected="${ALT==="pass"}">Pase de batalla${pr?`<i class="dot" aria-label="${pr} por reclamar"></i>`:""}</button><button type="button" role="tab" data-at="forja" aria-selected="${ALT==="forja"}">Forja</button><span class="alds"><b data-dust>${ALD.v!=null?ALD.v:a.dust}</b> polvo</span></div>
+  ${ALT==="pass"?passHTML():ALT==="forja"?forjaHTML():`<div class="alf"><label>Mostrar<select id="ale"><option value="">Todos</option><option value="si">Conseguidos</option><option value="no">Por descubrir</option></select></label>
    <label>Rareza<select id="alr"><option value="">Todas</option><option value="1">★ Común</option><option value="2">★★ Rara</option><option value="3">★★★ Legendaria</option></select></label>
    <label>Categoría<select id="alc"><option value="">Todas</option>${Object.entries(ACATS).map(([c,v])=>`<option value="${c}">${esc(v[0])}</option>`).join("")}</select></label>
    <span class="note">${L.length} cromos a la vista</span></div>
   ${groups.map(g=>`<div class="alt${g.got===g.all?" done":""}"><span class="n">${g.t.n}</span><h2>${esc(g.t.nombre)}</h2><span class="k${g.got===g.all?" full":""}">${g.got===g.all?`✓ Completa · ${g.all}`:`${g.got} / ${g.all}`}</span></div><div class="algrid">${g.sh.map(p=>cromo(p,{owned:!!own[p.id]})).join("")}</div>`).join("")||`<p class="muted" style="margin-top:24px">Ningún cromo con esos filtros.</p>`}
-  <p class="alleg"><b>Sobres y polvo.</b> Cada sobre trae ${PK_N} cromos. Con ${PK_LOTE} sobres o más puedes abrirlos de golpe: se gastan los ${PK_LOTE} y salen también ${PK_N} cromos, pero con muchas más probabilidades de raras y legendarias (al menos 1 legendaria y ${PK_MIN} raras o mejores). Un cromo repetido se convierte en polvo (${DUST[1]} si es común, ${DUST[2]} si es rara, ${DUST[3]} si es legendaria). Con polvo puedes canjear cualquier cromo que te falte: pulsa su casilla en gris (${COST[1]} común, ${COST[2]} rara, ${COST[3]} legendaria).</p>
-  <p class="alleg"><b>Cómo se reparten las rarezas.</b> ★★★ legendaria: personaje que protagoniza varios epígrafes del temario. ★★ rara: pertenece a una categoría poco numerosa (cultura, pensamiento, religiosos, exploradores, movimiento obrero o extranjeros). ★ común: el resto. Los cromos siguen el orden cronológico de nacimiento.</p>`;
-  $("#ale").value=ALF.e;$("#alr").value=ALF.r;$("#alc").value=ALF.c;
-  ["ale","alr","alc"].forEach(i=>$("#"+i).onchange=()=>{ALF.e=$("#ale").value;ALF.r=$("#alr").value;ALF.c=$("#alc").value;renderAlbum()});
+  <p class="alleg"><b>Sobres.</b> Cada sobre trae ${PK_N} cromos. Con ${PK_LOTE} sobres o más puedes abrirlos de golpe: se gastan los ${PK_LOTE} y salen también ${PK_N} cromos, pero con muchas más probabilidades de raras y legendarias (al menos 1 legendaria y ${PK_MIN} raras o mejores). Un cromo repetido se convierte en polvo, que gastas en la Forja. También puedes forjar un cromo pulsando su casilla en gris.</p>
+  <p class="alleg"><b>Cómo se reparten las rarezas.</b> ★★★ legendaria: personaje que protagoniza varios epígrafes del temario. ★★ rara: pertenece a una categoría poco numerosa (cultura, pensamiento, religiosos, exploradores, movimiento obrero o extranjeros). ★ común: el resto. Los cromos siguen el orden cronológico de nacimiento.</p>`}`;
+  $$("[data-at]",V).forEach(b=>b.onclick=()=>{ALT=b.dataset.at;renderAlbum();const t=$(".alseg",V);if(t&&scrollY>t.offsetTop)scrollTo(0,Math.max(0,t.offsetTop-60))});
+  if(ALT==="col"){$("#ale").value=ALF.e;$("#alr").value=ALF.r;$("#alc").value=ALF.c;
+  ["ale","alr","alc"].forEach(i=>$("#"+i).onchange=()=>{ALF.e=$("#ale").value;ALF.r=$("#alr").value;ALF.c=$("#alc").value;renderAlbum()})}
+  else if(ALT==="pass"){$$("[data-pn]",V).forEach(b=>b.onclick=()=>passClaim(+b.dataset.pn,b));const pa=$("#passall");if(pa)pa.onclick=passClaimAll}
+  else{$$("[data-fe]",V).forEach(b=>b.onclick=()=>forjaElegir(+b.dataset.fe));$$("[data-fa]",V).forEach(b=>b.onclick=()=>forjaAzar(+b.dataset.fa));const fs=$("#fjs");if(fs)fs.onclick=forjaSobre}
   $("#alopen").onclick=()=>pkShow();const o5=$("#alopen5");if(o5)o5.onclick=()=>pkShow(PK_LOTE);
   const d=$("#aldaily");if(d)d.onclick=()=>{const b=AL();if(b.day===today)return;b.day=today;b.bonus++;saveST();toast("Sobre del día añadido");renderAlbum()};
-  $$(".cro",V).forEach(b=>b.onclick=()=>{const p=CM[b.dataset.id];if(!p)return;if(AL().own[p.id])openCard(p.id);else alCraftAsk(p)})}
+  $$(".algrid .cro",V).forEach(b=>b.onclick=()=>{const p=CM[b.dataset.id];if(!p)return;if(AL().own[p.id])openCard(p.id);else alCraftAsk(p)})}
 function albumBanner(){
   if(!CARDS.length)return"";const n=alPacks();
   return `<div class="albn" id="albn" role="link" tabindex="0"><span class="sb pk" aria-hidden="true"></span><div><h3>Álbum de la Historia</h3><p>${alCount()} de ${CARDS.length} cromos · ${n} ${n===1?"sobre":"sobres"} por abrir</p></div><button class="btn" type="button">Abrir el álbum</button></div>`}
@@ -2138,7 +2233,7 @@ function initAlbum(){
   /* si un retrato externo no carga, el cromo muestra las iniciales en vez de un hueco roto */
   document.addEventListener("error",e=>{const im=e.target;if(!im||im.tagName!=="IMG"||!im.dataset||!im.dataset.ini)return;const cv=im.closest(".cv");if(!cv)return;cv.classList.add("fb");cv.innerHTML=`<i class="ibm"></i><b>${im.dataset.ini}</b>`},true);
   const pk=$("#pk");
-  pk.addEventListener("close",()=>{PK=null;const v=(location.hash||"").slice(1);if(v==="album")renderAlbum();else if(v==="juegos")renderJuegos();try{renderMyStrip()}catch(e){}});
+  pk.addEventListener("close",()=>{PK=null;ALD.v=null;ALD.act=0;$$(".dfx",pk).forEach(e=>e.remove());const v=(location.hash||"").slice(1);if(v==="album")renderAlbum();else if(v==="juegos")renderJuegos();try{renderMyStrip()}catch(e){}});
   pk.addEventListener("click",e=>{if(e.target.closest("#pkx"))pk.close()});
   pk.addEventListener("cancel",e=>{const pn=$("#pkpanel");if(PK&&pn&&!pn.hidden){e.preventDefault();pkPanelClose()}});
   if(!matchMedia("(prefers-reduced-motion:reduce)").matches){let raf=0;const pkb=$("#pkb");
