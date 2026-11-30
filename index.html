@@ -2138,19 +2138,19 @@ function alReveal(cards){
 /* canje desde una casilla gris del álbum */
 function alCraftAsk(p){
   const a=AL(),r=alRar(p),c=COST[r];
-  if(a.dust<c){toast(`Te faltan ${c-a.dust} de polvo para este cromo (${c}). Las repetidas dan polvo.`);return}
-  alConfirm("Forjar con polvo",`<p><b>${esc(clean(p.nombre))}</b> · ${"★".repeat(r)} ${RARN[r]}</p><p class="note">Cuesta ${c} de polvo. Tienes ${a.dust} y te quedarán ${a.dust-c}.</p>`,"Forjar",()=>{const b=AL();if(b.own[p.id]||b.dust<c)return;b.dust-=c;alGrant(p);b.crafted=(b.crafted||0)+1;saveST();alReveal([p])})}
-function forjaElegir(r){const a=AL(),c=FORJA.elegir[r];if(a.dust<c){toast(`Te faltan ${c-a.dust} de polvo.`);return}
-  alPicker({title:`Forjar un cromo ${RARN[r]}`,sub:`Cuesta ${c} de polvo · tienes ${a.dust}`,r,btn:"Forjar",ask:`Cuesta ${c} de polvo. Te quedarán ${a.dust-c}.`,onPick:p=>{const b=AL();if(b.dust<c||b.own[p.id])return;b.dust-=c;alGrant(p);b.crafted=(b.crafted||0)+1;saveST();alReveal([p])}})}
-function forjaAzar(r){const a=AL(),c=FORJA.azar[r],pool=alMiss(r);if(!pool.length){toast("Ya tienes todos los de esa rareza");return}if(a.dust<c){toast(`Te faltan ${c-a.dust} de polvo.`);return}
-  alConfirm("Forja al azar",`<p>Un cromo <b>${RARN[r]}</b> que te falte, a ciegas.</p><p class="note">Cuesta ${c} de polvo. Tienes ${a.dust} y te quedarán ${a.dust-c}.</p>`,"Forjar",()=>{const b=AL(),pl=alMiss(r);if(b.dust<c||!pl.length)return;const p=pl[Math.floor(Math.random()*pl.length)];b.dust-=c;alGrant(p);b.crafted=(b.crafted||0)+1;saveST();alReveal([p])})}
-function forjaSobre(){const a=AL(),c=FORJA.sobre;if(a.dust<c){toast(`Te faltan ${c-a.dust} de polvo.`);return}
-  alConfirm("Forjar un sobre",`<p>Un sobre de ${PK_N} cromos.</p><p class="note">Cuesta ${c} de polvo. Tienes ${a.dust} y te quedarán ${a.dust-c}.</p>`,"Forjar",()=>{const b=AL();if(b.dust<c)return;b.dust-=c;b.bonus++;b.crafted=(b.crafted||0)+1;saveST();toast("Sobre forjado");renderAlbum()})}
+  if(a.dust<c){toast(`Te faltan ${c-a.dust} de polvo`);return}
+  alConfirm("Forjar con polvo",`<p><b>${esc(clean(p.nombre))}</b> · ${"★".repeat(r)} ${RARN[r]}</p><p class="note">${c} ✦ · te quedan ${a.dust-c}</p>`,"Forjar",()=>{const b=AL();if(b.own[p.id]||b.dust<c)return;b.dust-=c;alGrant(p);b.crafted=(b.crafted||0)+1;saveST();alReveal([p])})}
+function forjaElegir(r){const a=AL(),c=FORJA.elegir[r];if(a.dust<c){toast(`Te faltan ${c-a.dust} de polvo`);return}
+  alPicker({title:`Forjar un cromo ${RARN[r]}`,sub:`${c} ✦ · tienes ${a.dust}`,r,btn:"Forjar",ask:`${c} ✦ · te quedan ${a.dust-c}`,onPick:p=>{const b=AL();if(b.dust<c||b.own[p.id])return;b.dust-=c;alGrant(p);b.crafted=(b.crafted||0)+1;saveST();alReveal([p])}})}
+function forjaAzar(r){const a=AL(),c=FORJA.azar[r],pool=alMiss(r);if(!pool.length){toast("Ya los tienes todos");return}if(a.dust<c){toast(`Te faltan ${c-a.dust} de polvo`);return}
+  alConfirm("Forja al azar",`<p><b>Un cromo ${RARN[r]}</b> que no tengas</p><p class="note">${c} ✦ · te quedan ${a.dust-c}</p>`,"Forjar",()=>{const b=AL(),pl=alMiss(r);if(b.dust<c||!pl.length)return;const p=pl[Math.floor(Math.random()*pl.length)];b.dust-=c;alGrant(p);b.crafted=(b.crafted||0)+1;saveST();alReveal([p])})}
+function forjaSobre(){const a=AL(),c=FORJA.sobre;if(a.dust<c){toast(`Te faltan ${c-a.dust} de polvo`);return}
+  alConfirm("Forjar un sobre",`<p><b>Un sobre</b> de ${PK_N} cromos</p><p class="note">${c} ✦ · te quedan ${a.dust-c}</p>`,"Forjar",()=>{const b=AL();if(b.dust<c)return;b.dust-=c;b.bonus++;b.crafted=(b.crafted||0)+1;saveST();toast("Sobre forjado");renderAlbum()})}
 
 /* pase de batalla: reclamar */
 function passPick(r,done){
   if(!alMiss(r).length){done(false);return}
-  alPicker({title:`Un cromo ${RARN[r]} a elegir`,sub:"Es el premio del pase: no gasta polvo.",r,ask:"Es un premio del pase.",onPick:p=>{if(AL().own[p.id])return;alGrant(p);done(true);saveST();alReveal([p])}})}
+  alPicker({title:`Cromo ${RARN[r]} a elegir`,sub:"Premio del pase",r,ask:"Premio del pase",onPick:p=>{if(AL().own[p.id])return;alGrant(p);done(true);saveST();alReveal([p])}})}
 function passClaim(n,src){
   const a=AL(),t=PASS[n-1],p=a.pass;if(!t||passLvl()<n||p.c[n])return;
   if(t.k==="pick"){
@@ -2167,24 +2167,23 @@ function passClaimAll(){
   a.dust+=d;a.bonus+=sb;saveST();ALD.v=d?a.dust-d:null;renderAlbum();
   if(sb)toast(`+${sb} ${sb===1?"sobre":"sobres"}${d?` y ${d} de polvo`:""}`);
   if(d){const g=$(".alds");const r=g&&g.getBoundingClientRect();dustFx(r?{x:innerWidth/2,y:r.bottom+160}:null,d)}
-  else if(picks&&!sb)toast("Quedan cromos a elegir: pulsa su nivel")}
+  else if(picks&&!sb)toast("Te queda un cromo por elegir")}
 /* aviso de temporada nueva (una vez por temporada) */
 function passIntro(){
   try{const ph=passPhase();if(ph.k!=="on"||!CARDS.length)return;const S=passSync(),p=AL().pass;if(!S||p.seen===S.id)return;
     if(document.querySelector("dialog[open]")){setTimeout(passIntro,5000);return}
     let dl=$("#pzi");if(!dl){dl=document.createElement("dialog");dl.id="pzi";dl.className="pzi";dl.setAttribute("aria-label","Pase de batalla");document.body.appendChild(dl)}
     const d=passDays(S);
-    dl.innerHTML=`<form method="dialog"><p class="pz-eb">${S.id===1?"Empieza el":"Nueva temporada del"}</p><h2>Pase de batalla</h2><p class="pzi-d">Temporada ${S.id} · ${pFmt(S.ini)} – ${pFmt(S.fin)}</p><p class="pzi-c"><b>${d}</b> ${d===1?"día":"días"} para que acabe</p>
-    <ul><li>Subes un nivel cada <b>${PASS_XP} XP</b>: lee, repasa, juega o haz un comentario.</li><li><b>${PASS_N} niveles</b> con polvo, sobres y cuatro cromos a elegir.</li><li>Cada temporada empieza de cero. Al acabar, los premios sin reclamar se te entregan solos.</li></ul>${p.note?`<p class="pzi-x">${esc(p.note)}</p>`:""}
+    dl.innerHTML=`<form method="dialog"><span class="pz-tag">Temporada ${S.id}</span><h2>${S.id===1?"Empieza el pase de batalla":"Nuevo pase de batalla"}</h2><p class="pzi-d">${pFmt(S.ini)} – ${pFmt(S.fin)}</p>
+    <p class="pzi-c"><b>${d}</b> ${d===1?"día":"días"} restantes</p><p class="pzi-r">${PASS_N} niveles · uno cada ${PASS_XP} XP</p>${p.note?`<p class="pzi-x">${esc(p.note)}</p>`:""}
     <div class="row"><button class="btn primary" value="go">Ver el pase</button><button class="btn" value="no">Luego</button></div></form>`;
     dl.onclose=()=>{p.seen=S.id;p.note="";saveST();if(dl.returnValue==="go"){ALT="pass";go("album");if((location.hash||"").slice(1)==="album")renderAlbum()}};
     dl.returnValue="";dl.showModal();fxConfetti(dl)}catch(e){}}
 /* entrada al pase desde Inicio */
 function passStrip(){
-  try{const ph=passPhase();if(ph.k==="after"||!CARDS.length)return"";
-    if(ph.k==="before")return`<div class="pzs off"><span class="pzs-n" aria-hidden="true">${ROM[ph.S.id]}</span><span class="pzs-t"><b>Pase de batalla</b><small>Empieza el ${pFmt(ph.S.ini)}</small></span></div>`;
+  try{const ph=passPhase();if(ph.k!=="on"||!CARDS.length)return"";
     const S=ph.S,l=passLvl(),rd=passRdy(),d=passDays(S);
-    return`<button type="button" class="pzs" data-go-pass="1"><span class="pzs-n" aria-hidden="true">${ROM[S.id]}</span><span class="pzs-t"><b>Pase de batalla · Temporada ${S.id}</b><small>Nivel ${l} de ${PASS_N} · ${d===1?"último día":"quedan "+d+" días"}</small></span>${rd?`<span class="pzs-b">${rd} por reclamar</span>`:`<span class="pzs-g">Ver</span>`}</button>`}catch(e){return""}}
+    return`<button type="button" class="pzs" data-go-pass="1"><span class="pzs-n" aria-hidden="true">${l}</span><span class="pzs-t"><b>Pase de batalla</b><small>Temporada ${S.id} · ${d} ${d===1?"día":"días"}</small></span><span class="${rd?"pzs-b":"pzs-g"}">${rd?`${rd} por reclamar`:"Ver"}</span></button>`}catch(e){return""}}
 function renderPzs(){const el=$("#pzx");if(!el)return;el.innerHTML=passStrip();$$("[data-go-pass]",el).forEach(b=>b.onclick=()=>{ALT="pass";go("album");if((location.hash||"").slice(1)==="album")renderAlbum()})}
 
 let PK=null;
@@ -2238,34 +2237,36 @@ const SVG={ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
  pass:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 5h12l-2.5 3.5L17 12H5"/></svg>',
  forja:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h11a4 4 0 0 0 4-4H8M6 9v3a3 3 0 0 0 3 3h2v3H8v3h8v-3h-3v-3"/></svg>',
  col:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="11" height="15" rx="1.8"/><path d="M17 8.5 19.5 9l-2 11"/></svg>'};
-const passArt=t=>t.k==="dust"?`<span class="pz-a dust"><i>✦</i><em>+${t.q}</em></span>`:t.k==="pack"?`<span class="pz-a pack"><i class="pz-sb"></i>${t.q>1?`<em>×${t.q}</em>`:""}</span>`:`<span class="pz-a pick r${t.r}"><i class="pz-cb"><u>?</u></i><em>${"★".repeat(t.r)}</em></span>`;
+const passArt=t=>t.k==="dust"?`<span class="pz-a dust"><i>✦</i></span>`:t.k==="pack"?`<span class="pz-a pack"><i class="pz-sb"></i>${t.q>1?`<em>×${t.q}</em>`:""}</span>`:`<span class="pz-a pick"><i class="pz-cb">?</i></span>`;
+const STAR=r=>"★".repeat(r);
 function passOff(ph){
-  const S=ph.S;
-  return `<section class="pz-hero pz-off"><span class="pz-num" aria-hidden="true">${S.id}</span><div class="pz-id"><p class="pz-eb">Pase de batalla</p><h2>${ph.k==="before"?`Empieza el ${pFmt(S.ini)}`:"La temporada ha terminado"}</h2><p class="pz-dt">${ph.k==="before"?`Temporada ${S.id} · hasta el ${pFmt(S.fin)}`:"No hay ninguna temporada abierta ahora mismo."}</p></div></section>`}
+  const S=ph.S,b=ph.k==="before";
+  return `<section class="pz-hero"><div class="pz-top"><div class="pz-id"><span class="pz-tag">Temporada ${S.id}</span><h2>Pase de batalla</h2><p class="pz-dt">${b?`Empieza el ${pFmt(S.ini)}`:"Temporada terminada"}</p></div></div></section>`}
 function passHTML(){
   const ph=passPhase();if(ph.k!=="on")return passOff(ph);
-  const S=ph.S,a=AL(),p=a.pass,c=p.c,l=passLvl(),x=passXP(),into=x-l*PASS_XP,full=l>=PASS_N,rd=passRdy(),d=passDays(S),fr=full?1:into/PASS_XP,C=2*Math.PI*42,nx=PASS.find(t=>t.n>l);
+  const S=ph.S,a=AL(),p=a.pass,c=p.c,l=passLvl(),x=passXP(),into=x-l*PASS_XP,full=l>=PASS_N,rd=passRdy(),d=passDays(S),nx=PASS.find(t=>t.n>l);
   const tile=t=>{const st=c[t.n]?"done":t.n<=l?"rdy":t.n===l+1?"nxt":"lock",lb=passLbl(t),
     sm=st==="done"?"Reclamado":st==="rdy"?"Reclamar":`${t.n*PASS_XP-x} XP`;
-    return `<div class="pz-t ${st} k-${t.k}${t.k==="pick"?" r"+t.r:""}" data-n="${t.n}"${st==="nxt"?` style="--f:${fr.toFixed(3)}"`:""}><span class="pz-nd"><span>${t.n}</span></span><button type="button" class="pz-c" data-pn="${t.n}"${st==="rdy"?"":" disabled"} aria-label="Nivel ${t.n}: ${lb}. ${sm}">${passArt(t)}<b>${lb}</b><small>${st==="done"?"✓ ":""}${sm}</small></button></div>`};
-  return `<section class="pz-hero"><span class="pz-num" aria-hidden="true">${S.id}</span>
-   <div class="pz-id"><p class="pz-eb">Pase de batalla</p><h2>Temporada ${S.id}</h2><p class="pz-dt">${pFmt(S.ini)} – ${pFmt(S.fin)}</p></div>
-   <div class="pz-cd"><div class="pz-days"><b>${d}</b><span>${d===1?"día":"días"}</span></div><p>para que acabe</p><div class="pz-tb" aria-hidden="true"><i style="width:${(passFrac(S)*100).toFixed(1)}%"></i></div></div>
-   <div class="pz-lv"><div class="pz-ring" role="img" aria-label="Nivel ${l} de ${PASS_N}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" class="r0"/><circle cx="50" cy="50" r="42" class="r1" stroke-dasharray="${(C*fr).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/></svg><b>${l}</b><small>de ${PASS_N}</small></div>
-    <div class="pz-tx"><p class="pz-xp">${full?"Pase completado":`${into} de ${PASS_XP} XP para el nivel ${l+1}`}</p>${nx?`<p class="pz-nx">Siguiente premio · nivel ${nx.n}: <b>${passLbl(nx)}</b></p>`:""}${rd?`<button class="pz-claim" id="passall" type="button">Reclamar${rd>1?` ${rd} premios`:" premio"}</button>`:""}</div></div></section>
-  ${p.pend.length?`<div class="pz-pend"><b>Cromos a elegir pendientes</b>${p.pend.map((r,i)=>`<button type="button" class="pz-pb r${r}" data-pp="${i}">${"★".repeat(r)} ${RARN[r]}</button>`).join("")}</div>`:""}
-  <div class="pz-railw"><button class="pz-arr" type="button" data-ra="-1" aria-label="Niveles anteriores">‹</button><div class="pz-rail" id="pzrail">${PASS.map(tile).join("")}</div><button class="pz-arr" type="button" data-ra="1" aria-label="Niveles siguientes">›</button></div>
-  <p class="pz-ft">Cada temporada empieza de cero. Los premios que dejes sin reclamar al acabar se entregan solos; los cromos a elegir quedan pendientes.</p>`}
+    return `<div class="pz-t ${st}" data-n="${t.n}"><span class="pz-nd">${st==="done"?"✓":t.n}</span><button type="button" class="pz-c" data-pn="${t.n}"${st==="rdy"?"":" disabled"} aria-label="Nivel ${t.n}: ${lb}. ${sm}">${passArt(t)}<b>${lb}</b><small>${sm}</small>${t.k==="pick"?`<span class="pz-st">${STAR(t.r)}</span>`:""}</button></div>`};
+  return `<section class="pz-hero">
+   <div class="pz-top"><div class="pz-id"><span class="pz-tag">Temporada ${S.id}</span><h2>Pase de batalla</h2><p class="pz-dt">${pFmt(S.ini)} – ${pFmt(S.fin)}</p></div>
+    <div class="pz-cd"><b>${d}</b><span>${d===1?"día":"días"}<br>restantes</span></div></div>
+   <div class="pz-tb" role="img" aria-label="Tiempo de la temporada"><i style="width:${(passFrac(S)*100).toFixed(1)}%"></i></div>
+   <div class="pz-lv"><div class="pz-n"><small>Nivel</small><b>${l}</b><em>/ ${PASS_N}</em></div>
+    <div class="pz-xp"><div class="pz-xb"><i style="width:${(full?100:into/PASS_XP*100).toFixed(1)}%"></i></div><p>${full?"Completado":`<b>${into}</b> / ${PASS_XP} XP`}${nx?` · Nivel ${nx.n}: ${passLbl(nx)}`:""}</p></div>
+    ${rd?`<button class="btn primary pz-claim" id="passall" type="button">Reclamar ${rd}</button>`:""}</div></section>
+  ${p.pend.length?`<div class="pz-pend"><span class="pz-tag y">Por elegir</span>${p.pend.map((r,i)=>`<button type="button" class="btn small" data-pp="${i}">${STAR(r)} ${RARN[r]}</button>`).join("")}</div>`:""}
+  <div class="pz-railw"><button class="pz-arr" type="button" data-ra="-1" aria-label="Niveles anteriores">‹</button><div class="pz-rail" id="pzrail">${PASS.map(tile).join("")}</div><button class="pz-arr" type="button" data-ra="1" aria-label="Niveles siguientes">›</button></div>`}
 function forjaHTML(){
   const a=AL(),d=a.dust,m=[0,1,2,3].map(r=>r?alMiss(r).length:0);
-  const gem=(at,r,cost)=>{const no=!m[r],low=d<cost;return `<button type="button" class="fj-b r${r}" ${at}="${r}"${no||low?" disabled":""}><span class="fj-gem" aria-hidden="true"></span><span class="fj-rn">${RARN[r][0].toUpperCase()+RARN[r].slice(1)}</span><span class="fj-c"><b>${cost}</b> ✦</span><small>${no?"Completa":low?`Faltan ${cost-d}`:`${m[r]} por conseguir`}</small></button>`};
+  const gem=(at,r,cost)=>{const no=!m[r],low=d<cost;return `<button type="button" class="fj-b" ${at}="${r}"${no||low?" disabled":""}><span class="fj-s">${STAR(r)}</span><span class="fj-rn">${RARN[r][0].toUpperCase()+RARN[r].slice(1)}</span><span class="fj-c"><b>${cost}</b> ✦</span>${no?"<small>Completa</small>":low?`<small>Faltan ${cost-d}</small>`:""}</button>`};
   const sb=d<FORJA.sobre;
-  return `<section class="pz-hero fj-hero"><span class="pz-num" aria-hidden="true">✦</span><div class="pz-id"><p class="pz-eb">Forja</p><div class="fj-pile"><b data-dust>${ALD.v!=null?ALD.v:d}</b><span>de polvo</span></div></div>
-   <p class="fj-t">Cada cromo repetido se convierte en polvo: <b>${DUST[1]}</b> si es común, <b>${DUST[2]}</b> si es rara y <b>${DUST[3]}</b> si es legendaria. Con él forjas lo que te falta.</p></section>
+  return `<section class="pz-hero fj-hero"><div class="pz-top"><div class="pz-id"><span class="pz-tag">Forja</span><div class="fj-pile"><b data-dust>${ALD.v!=null?ALD.v:d}</b><span>de polvo</span></div></div>
+   <div class="fj-rate"><small>Cada repetido da</small><p><span><b>${DUST[1]}</b>${STAR(1)}</span><span><b>${DUST[2]}</b>${STAR(2)}</span><span><b>${DUST[3]}</b>${STAR(3)}</span></p></div></div></section>
   <div class="fj-g">
-   <section class="fj"><span class="fj-ic">${SVG.ok}</span><h3>Elegir</h3><p>Escoges el cromo exacto que te falta.</p><div class="fj-r">${[1,2,3].map(r=>gem("data-fe",r,FORJA.elegir[r])).join("")}</div></section>
-   <section class="fj"><span class="fj-ic">${SVG.dice}</span><h3>Al azar</h3><p>Un cromo que no tienes de esa rareza, más barato.</p><div class="fj-r">${[1,2,3].map(r=>gem("data-fa",r,FORJA.azar[r])).join("")}</div></section>
-   <section class="fj"><span class="fj-ic">${SVG.pk}</span><h3>Sobre</h3><p>Un sobre más, con sus ${PK_N} cromos.</p><div class="fj-r one"><button type="button" class="fj-b sb1" id="fjs"${sb?" disabled":""}><span class="fj-gem pk" aria-hidden="true"></span><span class="fj-rn">1 sobre</span><span class="fj-c"><b>${FORJA.sobre}</b> ✦</span><small>${sb?`Faltan ${FORJA.sobre-d}`:"Disponible"}</small></button></div></section></div>`}
+   <section class="fj"><span class="fj-ic">${SVG.ok}</span><h3>Elegir</h3><div class="fj-r">${[1,2,3].map(r=>gem("data-fe",r,FORJA.elegir[r])).join("")}</div></section>
+   <section class="fj"><span class="fj-ic">${SVG.dice}</span><h3>Al azar</h3><div class="fj-r">${[1,2,3].map(r=>gem("data-fa",r,FORJA.azar[r])).join("")}</div></section>
+   <section class="fj"><span class="fj-ic">${SVG.pk}</span><h3>Sobre</h3><div class="fj-r one"><button type="button" class="fj-b sb1" id="fjs"${sb?" disabled":""}><span class="fj-s"><i class="pz-sb"></i></span><span class="fj-rn">${PK_N} cromos</span><span class="fj-c"><b>${FORJA.sobre}</b> ✦</span>${sb?`<small>Faltan ${FORJA.sobre-d}</small>`:""}</button></div></section></div>`}
 const ALF={e:"",r:"",c:""};
 function renderAlbum(){
   const V=$("#v-album");if(!V||!CARDS.length)return;
@@ -2279,7 +2280,7 @@ function renderAlbum(){
     <div class="rars"><span><b>${c1}/${t1}</b><span class="s">★</span> comunes</span><span><b>${c2}/${t2}</b><span class="s">★★</span> raras</span><span><b>${c3}/${t3}</b><span class="s">★★★</span> legendarias</span><span class="dust"><b data-dust>${ALD.v!=null?ALD.v:a.dust}</b> polvo</span></div></div>
    <div class="al2"><div class="mini"><span class="sb" aria-hidden="true"></span><div><h2><b>${n}</b> ${n===1?"sobre":"sobres"} por abrir</h2><p>Uno cada ${AL_XP} XP, y uno de regalo cada día. Cada sobre trae ${PK_N} cromos.</p></div></div>
     <div class="row"><button class="btn primary" id="alopen" type="button"${n?"":" disabled"}>Abrir un sobre</button>${n>=PK_LOTE?`<button class="btn" id="alopen5" type="button">Abrir ${PK_LOTE} de golpe</button>`:""}${canDaily?`<button class="btn gift" id="aldaily" type="button"><svg class="gi" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12"/><path d="M12 8C10.5 4.5 7 4 7 6.2 7 8 9 8 12 8Zm0 0c1.5-3.5 5-4 5-1.8C17 8 15 8 12 8Z"/></svg>Sobre del día<i class="gdot" aria-hidden="true"></i></button>`:`<span class="note" style="color:#bfb49d;align-self:center">Hoy ya has cogido el de regalo.</span>`}</div></div></div>
-  <div class="alseg" role="tablist" aria-label="Secciones del álbum"><button type="button" role="tab" data-at="col" aria-selected="${ALT==="col"}">${SVG.col}Colección</button><button type="button" role="tab" data-at="pass" aria-selected="${ALT==="pass"}">${SVG.pass}Pase de batalla${pr?`<i class="dot" aria-label="${pr} por reclamar"></i>`:""}</button><button type="button" role="tab" data-at="forja" aria-selected="${ALT==="forja"}">${SVG.forja}Forja</button><span class="alds"><b data-dust>${ALD.v!=null?ALD.v:a.dust}</b> polvo</span></div>
+  <div class="alseg" role="tablist" aria-label="Secciones del álbum"><span class="tabs"><button type="button" role="tab" data-at="col" aria-selected="${ALT==="col"}">${SVG.col}Colección</button><button type="button" role="tab" data-at="pass" aria-selected="${ALT==="pass"}">${SVG.pass}Pase de batalla${pr?`<i class="dot" aria-label="${pr} por reclamar"></i>`:""}</button><button type="button" role="tab" data-at="forja" aria-selected="${ALT==="forja"}">${SVG.forja}Forja</button></span><span class="alds"><b data-dust>${ALD.v!=null?ALD.v:a.dust}</b> polvo</span></div>
   ${ALT==="pass"?passHTML():ALT==="forja"?forjaHTML():`<div class="alf"><label>Mostrar<select id="ale"><option value="">Todos</option><option value="si">Conseguidos</option><option value="no">Por descubrir</option></select></label>
    <label>Rareza<select id="alr"><option value="">Todas</option><option value="1">★ Común</option><option value="2">★★ Rara</option><option value="3">★★★ Legendaria</option></select></label>
    <label>Categoría<select id="alc"><option value="">Todas</option>${Object.entries(ACATS).map(([c,v])=>`<option value="${c}">${esc(v[0])}</option>`).join("")}</select></label>
