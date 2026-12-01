@@ -1177,6 +1177,7 @@ dialog#pk::backdrop{background:#0e0b08}
 <footer class="foot"><div class="wrap foot-in"><svg class="foot-mk" viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z" fill="currentColor"/></svg><p>Historia de España · 2.º Bachillerato · Madrid <i aria-hidden="true">/</i> <a href="#acerca">Créditos y derechos</a> <i aria-hidden="true">/</i> © 2026 Iván Molina Rincón <i aria-hidden="true">/</i> <button type="button" id="shf">Compartir con QR</button></p></div></footer>
 <dialog id="dlg" aria-label="Detalle"><div class="dwrap"><button class="dx" id="dx" aria-label="Cerrar">✕</button><div id="dh"></div><div id="db"></div></div></dialog>
 <dialog id="vw" aria-label="Visor de imagen"><div class="vwin"><div class="vtop"><div class="vtitle" id="vt"></div><div class="vtools"><span id="vcount"></span><button id="vprev" aria-label="Imagen anterior" hidden>‹</button><button id="vnext" aria-label="Imagen siguiente" hidden>›</button><button id="vzo" aria-label="Alejar">−</button><button id="vz1" aria-label="Tamaño real">100 %</button><button id="vzi" aria-label="Acercar">+</button><button id="vzf" aria-label="Ajustar a la pantalla">Ajustar</button><button id="vcl" aria-label="Cerrar">✕</button></div></div><div class="vstage" id="vs"><img id="vi" alt="" draggable="false"></div><div><div class="vcap" id="vc"></div><div class="vhint">Rueda o pellizco para el zoom · arrastra para moverte · doble clic para acercar · ←/→ para cambiar de imagen</div></div></div></dialog>
+<button id="toTop" type="button" aria-label="Volver arriba" title="Volver arriba"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <dialog id="sh" aria-label="Compartir"><div class="shb"><button class="btn small" id="shx" type="button" aria-label="Cerrar">✕</button><h2>Comparte la web</h2><p>Apunta con la cámara del móvil al código.</p><div class="qr" id="shq"></div><div class="url" id="shu"></div><div class="row"><button class="btn primary" id="shc" type="button">Copiar enlace</button><button class="btn" id="shn" type="button">Compartir…</button><button class="btn" id="shp" type="button">Cartel para el aula</button></div></div></dialog>
 <dialog id="gs" aria-label="Buscar"><div class="sdw"><input id="gsq" type="search" placeholder="Buscar textos, fuentes, personajes, hitos…" aria-label="Buscar" autocomplete="off"><div id="gsl" role="listbox"></div><div class="sdh">↑↓ moverse · Enter abrir · Esc cerrar</div></div></dialog>
 <dialog id="gm" aria-label="Juego"><div class="dwrap fcw gmw"><button class="dx" id="gmx" aria-label="Cerrar">✕</button><div class="fchead"><span id="gmp"></span><div class="fcprog"><i id="gmbar"></i></div></div><div id="gmb"></div><div id="gmfoot" class="gfoot"></div></div></dialog>
@@ -3406,6 +3407,17 @@ async function save(name,make,sel){
   note.append("La descarga no está disponible aquí. Copia el HTML y guárdalo como .html: ",b,ta);
 }
 
+/* v23: botón «volver arriba» y fondo fijo mientras hay un modal abierto (móvil) */
+(function(){
+  const b=document.getElementById("toTop");
+  if(b){const t=()=>b.classList.toggle("on",scrollY>600);addEventListener("scroll",t,{passive:true});t();
+    b.onclick=()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+  let y=0,on=false;
+  const sync=()=>{const any=!!document.querySelector("dialog[open]"),B=document.body;
+    if(any&&!on){on=true;y=scrollY;B.style.setProperty("--dly",-y+"px");B.classList.add("dlock")}
+    else if(!any&&on){on=false;B.classList.remove("dlock");B.style.removeProperty("--dly");const H=document.documentElement.style;H.scrollBehavior="auto";scrollTo(0,y);H.scrollBehavior=""}};
+  new MutationObserver(sync).observe(document.body,{subtree:true,attributes:true,attributeFilter:["open"]});
+})();
 </script>
 <script src="extras.js" defer></script>
 </body>
