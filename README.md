@@ -36,6 +36,9 @@ El archivo `.nojekyll` evita que GitHub procese la carpeta con Jekyll.
 
 ## Contenido
 
+- `temario-data.js`: resumen de los 48 epígrafes (idea central, puntos, fechas, conceptos). **No se edita a mano**: se cambia el texto en `herramientas/temario/{a,b,c,d}.txt` y se ejecuta `python3 herramientas/temario/construir.py`.
+- `temario.js` / `temario.css`: sección Temario (estudiar, recordar, test y escribir con corrección). La corrección busca palabras clave por punto; es orientativa y el alumno puede corregirla.
+
 - `data.json`: documentos, epígrafes, temas, personajes, hitos y claves. Se edita con cualquier editor de texto.
 - `img/`: una imagen por fuente (`A01a.jpg`, `B83.jpg`…) y retratos (`p-nombre.jpg`).
 

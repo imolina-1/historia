@@ -113,6 +113,11 @@ window.pauStat = function (id) {
   P.forEach(function (e) { if (e.k === "mod") return; var hit = e.i.some(function (it) { return it[1].indexOf(id) >= 0; }); if (hit) { n++; if (e.y > last) last = e.y; } });
   return { n: n, last: last };
 };
+window.pauList = function (id) {
+  var o = [];
+  P.forEach(function (e) { e.i.forEach(function (it) { if (it[1].indexOf(id) >= 0) o.push({ s: it[2], l: e.l, y: e.y, k: it[0], solo: it[1].length === 1 }); }); });
+  return o.filter(function (q) { return q.k === "c" || q.k === "t"; }).sort(function (a, b) { return b.y - a.y; });
+};
 window.pauDaily = function (day) {
   var pool = [];
   P.forEach(function (e) { if (e.k === "mod") return; e.i.forEach(function (it) { if ((it[0] === "c" || it[0] === "t") && it[2].length > 30) pool.push({ e: e, k: it[0], s: it[2], eps: it[1] }); }); });
