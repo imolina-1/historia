@@ -2376,7 +2376,7 @@ function passClaimAll(){
 /* aviso de temporada nueva (una vez por temporada) */
 function passIntro(){
   try{const ph=passPhase();if(ph.k!=="on"||!CARDS.length)return;const S=passSync(),p=AL().pass;if(!S||p.seen===S.id)return;
-    if(document.querySelector("dialog[open]")){setTimeout(passIntro,5000);return}
+    if(document.querySelector("dialog[open]")||!/^#(juegos|album|clasif)/.test(location.hash)){setTimeout(passIntro,4000);return}   // solo en la zona de juegos: no interrumpe el estudio
     let dl=$("#pzi");if(!dl){dl=document.createElement("dialog");dl.id="pzi";dl.className="pzi";dl.setAttribute("aria-label","Pase de batalla");document.body.appendChild(dl)}
     const d=passDays(S);
     dl.innerHTML=`<form method="dialog"><span class="pz-tag">Temporada ${S.id}</span><h2>${S.id===1?"Empieza el pase de batalla":"Nuevo pase de batalla"}</h2><p class="pzi-d">${pFmt(S.ini)} – ${pFmt(S.fin)}</p>
