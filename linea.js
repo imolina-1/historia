@@ -67,7 +67,7 @@ function render() {
     d.innerHTML = '<div class="y' + (t.length > 8 ? " long" : "") + '">' + E(t) + "</div>" +
       '<ul class="evs">' + g.u.map(cardHTML).join("") + "</ul>" +
       (g.u.length > 1 ? '<div class="n">+ ' + (g.u.length - 1) + (g.u.length === 2 ? " entrada más" : " entradas más") + "</div>" : "") +
-      '<div class="e">' + E(TEMAS[g.tema - 1].nombre) + "</div>";
+      (g.y >= -218 ? '<a class="mp" href="#anyo?y=' + Math.floor(g.y) + '">Todo lo de ese año, con mapa</a>' : "");
     d._v = 0; d.style.visibility = "hidden"; stage.appendChild(d); return d;
   });
   var mi = 0, lastL = -99, w = rail.clientWidth || 320;
@@ -75,7 +75,7 @@ function render() {
     var x = N > 1 ? i / (N - 1) * 100 : 0, tk = document.createElement("div"), mk = false;
     while (mi < MARKS.length && g.y >= MARKS[mi]) { mk = true; mi++; }
     tk.className = "tk" + (mk ? " m" : ""); tk.style.left = x + "%"; rail.appendChild(tk);
-    if (mk && x / 100 * w - lastL > 58) { var l = document.createElement("div"); l.className = "tlb"; l.style.left = x + "%"; if (x < 6) l.style.transform = "none"; l.textContent = yl(MARKS[mi - 1]); rail.appendChild(l); lastL = x / 100 * w; }
+    if (mk && x / 100 * w - lastL > (lastL <= 0 ? 58 : lastL < 30 ? 96 : 58)) { var l = document.createElement("div"); l.className = "tlb"; l.style.left = x + "%"; if (x < 6) l.style.transform = "none"; l.textContent = yl(MARKS[mi - 1]); rail.appendChild(l); lastL = x / 100 * w; }
   });
   cur = document.createElement("div"); cur.className = "cur"; rail.appendChild(cur);
   cntEl.textContent = G.reduce(function (s, g) { return s + g.u.length; }, 0) + " entradas";
@@ -89,7 +89,7 @@ function build() {
     '<div class="tlh"><div class="tlf" role="group" aria-label="Capas"><button type="button" class="on" data-l="E" aria-pressed="true">Hitos</button><button type="button" class="on" data-l="P" aria-pressed="true">Personajes</button><button type="button" class="on" data-l="W" aria-pressed="true">Mundo</button><span id="tlcnt"></span></div><div class="tlera" id="tlera" aria-live="polite"></div></div>' +
     '<div id="tlstage"></div><div id="tlsc"></div><aside id="tlpn" role="dialog" aria-label="Ficha"></aside>' +
     '<button class="tlnavb" id="tlpv" type="button" aria-label="Anterior">‹</button><button class="tlnavb" id="tlnx" type="button" aria-label="Siguiente">›</button>' +
-    '<div id="tlhint">Rueda, flechas o arrastra, pulsa una entrada para ver su ficha</div><div id="tlrail" aria-hidden="true"></div>';
+    '<div id="tlhint">Arrastra, o usa las flechas</div><div id="tlrail" aria-hidden="true"></div>';
   stage = $("#tlstage"); rail = $("#tlrail"); eraEl = $("#tlera"); bgEl = $("#tlbg"); pn = $("#tlpn"); sc = $("#tlsc"); cv = $("#tlwaves"); cx = cv.getContext("2d"); hintEl = $("#tlhint"); cntEl = $("#tlcnt");
   bind(); render();
 }
@@ -190,7 +190,7 @@ function openU_(k) {
 }
 function arteLink(y, pid) {
   var a = window.arteHref && window.arteHref(y, pid);
-  return a ? '<p class="pact"><a class="pbtn alt" href="' + E(a.u) + '" target="_blank" rel="noopener">' + E(a.t) + " ↗</a></p>" : "";
+  return a ? '<p class="pact"><a class="pbtn alt" href="' + E(a.u) + '" target="_blank" rel="noopener">' + E(a.t) + "</a></p>" : "";
 }
 function closePn() { pn.classList.remove("on"); sc.classList.remove("on"); openU = null; }
 function railTo(ev) { var r = rail.getBoundingClientRect(); go((ev.clientX - r.left) / r.width * (N - 1)); }

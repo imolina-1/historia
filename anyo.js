@@ -4,7 +4,6 @@
 "use strict";
 var $ = function (s, r) { return (r || document).querySelector(s); };
 var ARTE = "https://artepau.pages.dev/";
-var YEARS = [711, 1085, 1212, 1492, 1714, 1808, 1898, 1936, 1978];
 var MIN = -218, MAX = 2024;
 var st = { a: 1808, b: null, mi: {} }, loaded = {}, tm = {};
 function E(s) { return typeof esc === "function" ? esc(s) : String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -74,12 +73,11 @@ function card(k) {
     '<input type="number" class="yn" min="' + MIN + '" max="' + MAX + '" step="1" value="' + y + '" aria-label="Año">' +
     '<button type="button" class="stp" data-s="1" aria-label="Un año después">+1</button><button type="button" class="stp" data-s="10" aria-label="10 años después">+10</button>' +
     '<input type="range" class="yr2" min="' + MIN + '" max="' + MAX + '" step="1" value="' + y + '" aria-label="Deslizador del año"></div>' +
-    '<div class="ych sc">' + YEARS.map(function (v) { return '<button type="button" class="chp" data-y="' + v + '">' + v + "</button>"; }).join("") + "</div>" +
     '<div class="ymw">' + mapBlock(k) + '</div></div><div class="ylists">' + lists(y) + "</div></article>";
 }
 function render() {
   var V = $("#v-anyo"); if (!V) return;
-  V.innerHTML = '<div class="vh"><h1>Un año</h1><p>El mapa, España, el mundo y el arte de un año.</p></div>' +
+  V.innerHTML = '<div class="vh"><h1>Un año</h1></div>' +
     '<div class="yb"><button class="btn" type="button" id="yy-cmp">' + (st.b == null ? "Comparar con otro año" : "Quitar la comparación") + "</button></div>" +
     '<div class="ygr' + (st.b != null ? " two" : "") + '">' + card("a") + (st.b != null ? card("b") : "") + "</div>";
   $("#yy-cmp", V).onclick = function () { st.b = st.b == null ? (st.a < 1900 ? 1936 : 1808) : null; render(); };
@@ -119,9 +117,9 @@ function onclick(ev) {
 }
 window.renderAnyo = function (p) {
   if (p && p.y != null && p.y !== "" && !isNaN(+p.y)) { st.a = Math.max(MIN, Math.min(MAX, Math.round(+p.y))); st.mi = {}; }
-  var V = $("#v-anyo"); if (V && !V.firstChild) V.innerHTML = '<div class="vh"><h1>Un año</h1></div><p class="note" style="padding:0 20px">Cargando…</p>';
+  var V = $("#v-anyo"); if (V && !V.firstChild) V.innerHTML = '<div class="vh"><h1>Un año</h1></div><p class="note" style="padding:0 16px">Cargando…</p>';
   need("mapas.js", function () { return !!window.MAPAS; }, function (e1) {
-    if (e1) { if (V) V.innerHTML = '<div class="vh"><h1>Un año</h1></div><p class="note" style="padding:0 20px">No se han podido cargar los mapas.</p>'; return; }
+    if (e1) { if (V) V.innerHTML = '<div class="vh"><h1>Un año</h1></div><p class="note" style="padding:0 16px">No se han podido cargar los mapas.</p>'; return; }
     need("arte_min.js", function () { return !!window.ARTE_MIN; }, function () { render(); });
   });
 };

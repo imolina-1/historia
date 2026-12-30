@@ -39,20 +39,19 @@ function bar(p) { return '<span class="tbarx" role="img" aria-label="' + p.d + "
 
 /* ---------- lista ---------- */
 function list(V) {
-  var k = ev(), L = epsOf(k), p = prog(L), nx = next(k), by = {};
+  var k = ev(), L = epsOf(k), p = prog(L), by = {};
   L.forEach(function (e) { (by[e.tema] = by[e.tema] || []).push(e); });
-  V.innerHTML = '<div class="vh"><h1>Temario</h1><p>Los 48 epígrafes del programa oficial. De aquí salen las cuestiones cortas y el tema de desarrollo: 6 de los 10 puntos.</p></div>' +
+  V.innerHTML = '<div class="vh"><h1>Temario</h1></div>' +
     '<div class="tmtop"><div class="tmseg" role="group" aria-label="Evaluación">' + EV.map(function (e) { return '<button type="button" data-ev="' + e[0] + '" aria-pressed="' + (e[0] === k) + '">' + e[1] + "</button>"; }).join("") + "</div>" +
     '<div class="tmpr"><span><b>' + p.d + "</b> de " + p.n + " dominados</span>" + bar(p) + "</div></div>" +
-    '<a class="tmnext" href="#temario?e=' + nx.e.id + '"><span><small>' + nx.why + "</small><b>" + nx.e.id + ". " + esc(nx.e.nombre) + '</b></span><i aria-hidden="true">→</i></a>' +
     Object.keys(by).map(function (t) {
       var tt = TEMAS.find(function (x) { return x.n === +t; }), pp = prog(by[t]);
-      return '<section class="tmt ' + tt.bloque + '"><h2><span>Tema ' + t + "</span> " + esc(tt.nombre) + "<small>" + pp.d + "/" + pp.n + "</small></h2><ul>" + by[t].map(function (e) {
+      return '<section class="tmt ' + tt.bloque + '"><h2><span>Tema ' + t + "</span> " + esc(tt.nombre) + '<a class="lk" href="#taller?t=' + t + '">Hoja de repaso</a></h2><ul>' + by[t].map(function (e) {
         var l = level(e.id), s = pauN(e.id);
-        return '<li><a href="#temario?e=' + e.id + '"><i class="lv l' + l + '" title="' + LVN[l] + '"></i><b>' + e.id + "</b><span>" + esc(e.nombre) + '<span class="sr">. ' + LVN[l] + "</span></span>" + (s.n ? '<em title="Convocatorias en las que ha salido desde 2018">' + s.n + "×</em>" : "<em></em>") + "</a></li>";
+        return '<li><a href="#temario?e=' + e.id + '"><i class="lv l' + l + '" title="' + LVN[l] + '"></i><b>' + e.id + "</b><span>" + esc(e.nombre) + '<span class="sr">. ' + LVN[l] + "</span></span>" + (s.n ? '<em title="Convocatorias en las que ha salido desde 2018">' + s.n + "</em>" : "<em></em>") + "</a></li>";
       }).join("") + "</ul></section>";
     }).join("") +
-    '<p class="note tmley"><i class="lv l1"></i> visto <i class="lv l2"></i> en marcha <i class="lv l3"></i> dominado. El número con «×» indica en cuántas convocatorias de Madrid ha salido desde 2018. Un epígrafe se domina al escribirlo con un 60 % o más y superar el test o el modo Recordar.</p>';
+    '<p class="note tmley"><i class="lv l1"></i> visto <i class="lv l2"></i> en marcha <i class="lv l3"></i> dominado: escrito con un 60 % o más y con el test superado. A la derecha, las veces que ha salido en la PAU de Madrid desde 2018.</p>';
   $$("[data-ev]", V).forEach(function (b) { b.onclick = function () { LS.set("ev", b.dataset.ev); list(V); }; });
 }
 
@@ -64,7 +63,7 @@ function page(V, id, m) {
   var e = EPM[id], x = T[id], tt = TEMAS.find(function (t) { return t.n === e.tema; }), h = how(e), s = pauN(id), L = ids(), i = L.indexOf(id);
   mode = m && MODES.some(function (z) { return z[0] === m; }) ? m : "est"; clearInterval(tm);
   if (!P(id).v) put(id, { v: Date.now() });
-  V.innerHTML = '<nav class="tmnav" aria-label="Epígrafes"><a href="#temario">← Temario</a><span>' + (i ? '<a href="#temario?e=' + L[i - 1] + '" aria-label="Epígrafe anterior, ' + L[i - 1] + '">← ' + L[i - 1] + "</a>" : "") + (i < L.length - 1 ? '<a href="#temario?e=' + L[i + 1] + '" aria-label="Epígrafe siguiente, ' + L[i + 1] + '">' + L[i + 1] + " →</a>" : "") + "</span></nav>" +
+  V.innerHTML = '<nav class="tmnav" aria-label="Epígrafes"><a href="#temario">Temario</a><span>' + (i ? '<a href="#temario?e=' + L[i - 1] + '" aria-label="Epígrafe anterior, ' + L[i - 1] + '">Anterior</a>' : "") + (i < L.length - 1 ? '<a href="#temario?e=' + L[i + 1] + '" aria-label="Epígrafe siguiente, ' + L[i + 1] + '">Siguiente</a>' : "") + "</span></nav>" +
     '<header class="tmhd ' + e.bloque + '"><span class="tmk">Tema ' + e.tema + ". " + esc(tt.nombre) + "</span><h1><b>" + id + "</b> " + esc(e.nombre) + "</h1><p>" + h.t + "." + (s.n ? ' <button type="button" class="lnk" id="tmrad">Ha salido en ' + s.n + (s.n === 1 ? " convocatoria" : " convocatorias") + " desde 2018</button>" : "") + "</p></header>" +
     '<div class="tmtabs" role="tablist">' + MODES.map(function (z) { return '<button type="button" role="tab" data-m="' + z[0] + '" aria-selected="' + (z[0] === mode) + '">' + z[1] + tick(id, z[0]) + "</button>"; }).join("") + '</div><div id="tmb"></div>';
   var r = $("#tmrad"); if (r) r.onclick = function () { pauOpen(id); };
@@ -79,7 +78,7 @@ function study(B, id, x, e) {
   var ds = DOCS.filter(function (d) { return d.ep === id; }), ps = PEOPLE.filter(function (p) { return p.eps.indexOf(id) >= 0; }), qs = window.pauList ? pauList(id) : [];
   var uq = {}; qs.forEach(function (q) { var k = N(q.s).replace(/[^a-z0-9]+/g, " ").trim(); (uq[k] = uq[k] || { s: q.s, l: [] }).l.push(q.l); }); qs = Object.keys(uq).map(function (k) { return uq[k]; });
   var sec = function (h, c) { return "<section><h2>" + h + "</h2>" + c + "</section>"; };
-  B.innerHTML = '<div class="tmc"><div class="tmm"><div class="tmx"><small>Idea central, para abrir la respuesta</small><p>' + esc(x.x) + "</p></div>" +
+  B.innerHTML = '<div class="tmc"><div class="tmm"><div class="tmx"><small>Para abrir la respuesta</small><p>' + esc(x.x) + "</p></div>" +
     '<div class="row tmac"><button class="btn small" id="tme" type="button" aria-pressed="false">Ver solo el esquema</button><button class="btn small" id="tmv" type="button">Escuchar</button><button class="btn small" id="tmi" type="button">Imprimir</button></div>' + points(x) +
     '<div class="tmo"><b>Ojo</b><p>' + esc(x.o) + '</p></div><div class="row"><button class="btn primary" type="button" data-rec>Recordar sin mirar</button></div></div>' +
     '<aside class="tms">' + sec("Fechas", '<dl class="tmf">' + x.f.map(function (f) { return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("") + "</dl>") +
@@ -195,8 +194,8 @@ function mmss(s) { s = Math.max(0, s); return Math.floor(s / 60) + ":" + String(
 function write(B, id, x, e) {
   var h = how(e), qs = (window.pauList ? pauList(id) : []).filter(function (q) { return q.solo && q.k === (e.bloque === "A" ? "c" : "t") && q.s.length > 12 && !/…$/.test(q.s); });
   var q = qs.length ? qs[Math.floor(R() * Math.min(4, qs.length))] : null, dr = (LS.get("epd", {}) || {})[id], left = h.min * 60, run = false, sv = null;
-  B.innerHTML = '<div class="tmw"><p class="tmqk">' + (q ? "PAU de Madrid, " + esc(q.l) : "Enunciado del programa") + '</p><p class="tmqq">' + esc(q ? q.s : e.nombre) + '</p><div class="tmwt"><span>' + h.li + " líneas, " + f1(h.pts) + ' puntos</span><button class="btn small" id="tmck" type="button">Cronómetro: ' + h.min + ' min</button></div><textarea id="tmta" rows="12" spellcheck="true" lang="es" aria-label="Tu respuesta" placeholder="Empieza por la idea central y sigue el orden de los hechos."></textarea><div class="tmwf"><span id="tmln"></span><button class="btn primary" id="tmgo" type="button">Corregir</button></div><div id="tmg"></div></div>';
-  var ta = $("#tmta"), ck = $("#tmck"), ln = function () { $("#tmln").textContent = "Unas " + Math.ceil(ta.value.length / 95) + " líneas"; };
+  B.innerHTML = '<div class="tmw"><p class="tmqk">' + (q ? "PAU de Madrid, " + esc(q.l) : "Enunciado del programa") + '</p><p class="tmqq">' + esc(q ? q.s : e.nombre) + '</p><div class="tmwt"><span>' + h.li + " líneas, " + f1(h.pts).replace(",0", "") + ' puntos</span><button class="btn small" id="tmck" type="button">Cronómetro: ' + h.min + ' min</button></div><textarea id="tmta" rows="12" spellcheck="true" lang="es" aria-label="Tu respuesta" placeholder="Empieza por la idea central y sigue el orden de los hechos."></textarea><div class="tmwf"><span id="tmln"></span><button class="btn primary" id="tmgo" type="button">Corregir</button></div><div id="tmg"></div></div>';
+  var ta = $("#tmta"), ck = $("#tmck"), ln = function () { var n = Math.ceil(ta.value.length / 95); $("#tmln").textContent = n ? (n === 1 ? "Una línea" : "Unas " + n + " líneas") : ""; };
   if (dr && dr.x) ta.value = dr.x; ln();
   ta.oninput = function () { ln(); clearTimeout(sv); sv = setTimeout(function () { var d = LS.get("epd", {}) || {}; d[id] = { x: ta.value, t: Date.now() }; Object.keys(d).sort(function (a, b) { return d[b].t - d[a].t; }).slice(15).forEach(function (k) { delete d[k]; }); LS.set("epd", d); }, 500); };
   ck.onclick = function () {

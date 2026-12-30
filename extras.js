@@ -122,29 +122,9 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-share]");if(b){e.preventDefault();compartir(b.dataset.share,b)}});
 
 /* ---------- ajustes ---------- */
-const GEAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>';
 function aplicar(){document.documentElement.classList.toggle("legible",get("legible",false)===true)}
-function abrirAjustes(){
-  let d=$("#aj");
-  if(!d){d=document.createElement("dialog");d.id="aj";d.className="ajd";d.setAttribute("aria-label","Ajustes");
-    d.innerHTML='<div class="ajh"><h2>Ajustes</h2><button type="button" class="ajx" aria-label="Cerrar">✕</button></div>'+
-    '<label class="ajr"><span><b>Tipografía legible</b><small>Atkinson Hyperlegible y más aire entre líneas.</small></span><input type="checkbox" role="switch" id="aj-leg"><i class="sw" aria-hidden="true"></i></label>'+
-    '<label class="ajr"><span><b>Sonidos</b><small>Al abrir sobres y girar cromos.</small></span><input type="checkbox" role="switch" id="aj-sfx"><i class="sw" aria-hidden="true"></i></label>';
-    document.body.appendChild(d);
-    $(".ajx",d).onclick=()=>d.close();d.addEventListener("click",e=>{if(e.target===d)d.close()});
-    $("#aj-leg",d).onchange=e=>{set("legible",e.target.checked);aplicar()};
-    $("#aj-sfx",d).onchange=e=>{set("sfx",e.target.checked);if(e.target.checked){SFX.ok()}};
-  }
-  $("#aj-leg",d).checked=get("legible",false)===true;$("#aj-sfx",d).checked=sonidoOn();
-  d.showModal();
-}
-function botonAjustes(){
-  const t=$(".tools");if(!t||$("#ajb"))return;
-  const b=document.createElement("button");b.className="ib";b.id="ajb";b.type="button";b.title="Ajustes";b.setAttribute("aria-label","Ajustes");b.innerHTML=GEAR;b.onclick=abrirAjustes;
-  const th=$("#theme");th?t.insertBefore(b,th):t.appendChild(b);
-}
+window.hdeAjustes={get:k=>get(k,false)===true,set:(k,v)=>{set(k,v);aplicar();if(k==="sfx"&&v)SFX.ok()}};
 aplicar();
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",botonAjustes);else botonAjustes();
 
 /* ---------- sin conexión ---------- */
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").then(()=>{const c=navigator.connection||{};if(c.saveData||/2g/.test(c.effectiveType||""))return;setTimeout(()=>{navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage("warm")).catch(()=>{})},10000)}).catch(()=>{})});

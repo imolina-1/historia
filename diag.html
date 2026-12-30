@@ -22,7 +22,7 @@ function run(){out.innerHTML="";out.dataset.i="";
   var p=Promise.resolve();
   if(navigator.serviceWorker){p=p.then(function(){return navigator.serviceWorker.getRegistrations()}).then(function(r){line("Service worker: "+(r.length?r.length+" registrado(s)":"ninguno")+(navigator.serviceWorker.controller?" · controla esta página":""));return caches.keys()}).then(function(k){line("Cachés: "+(k.join(", ")||"ninguna"))}).catch(function(e){line("SW: "+e.message)})}
   else line("Service worker: no disponible");
-  ["index.html","data.json","identidad.css","extras.js"].forEach(function(u){p=p.then(function(){return test(u,25000)})});
+  ["index.html","data.json","estilo.css","extras.js"].forEach(function(u){p=p.then(function(){return test(u,25000)})});
   p=p.then(function(){return test("https://historiapau.pages.dev/api/lb",10000)}).then(function(){return test("https://imolina-1.github.io/historia/data.json",25000)}).then(function(){line("\nHecho.")});}
 document.getElementById("go").onclick=run;
 document.getElementById("rs").onclick=function(){var p=[];if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}));if(window.caches)p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}));Promise.all(p).then(function(){location.href="./?r="+Date.now()},function(){location.href="./"})};

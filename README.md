@@ -1,6 +1,6 @@
 # Historia de España · 2.º de Bachillerato (PAU)
 
-Web de estudio para Historia de España de 2.º de Bachillerato (Comunidad de Madrid): textos y fuentes históricas con clave de corrección, personajes, cronología, generador de exámenes tipo PAU, juegos, álbum de cromos de personajes con sobres, taller de estudio y progreso personal.
+Web de estudio para Historia de España de 2.º de Bachillerato (Comunidad de Madrid): textos y fuentes históricas con clave de corrección, personajes, línea del tiempo, generador de exámenes tipo PAU, juegos, álbum de cromos de personajes con sobres, hojas de repaso y progreso personal.
 
 No necesita servidor ni compilación: es una página estática (`index.html` + `data.json` + `img/` + `fonts/`).
 
@@ -25,8 +25,8 @@ El archivo `.nojekyll` evita que GitHub procese la carpeta con Jekyll.
 
 - No hay cuentas, cookies, analítica ni servidores propios. El progreso, las notas, los exámenes guardados y las partidas se guardan **en el navegador de cada alumno** (`localStorage`).
 - Las tipografías están incluidas en `fonts/` (licencia SIL OFL): la web no hace peticiones a Google.
-- Cada alumno puede exportar e importar una copia de su progreso desde «Mi estudio».
-- El «Informe para el profesor» es un archivo que el alumno decide descargar y entregar; no incluye sus notas ni lo que escribe en el Taller. El panel del profesor (`#profe`) lo procesa en el navegador, sin subir nada.
+- Cada alumno puede descargar y recuperar una copia de su progreso desde «Mi estudio».
+- El «Informe para el profesor» es un archivo que el alumno decide descargar y entregar; no incluye sus notas ni lo que escribe en los comentarios. El panel del profesor (`#profe`) lo procesa en el navegador, sin subir nada.
 - La página lleva `noindex`, para pedir a los buscadores que no la indexen. No es una garantía: una web de GitHub Pages es pública para quien tenga el enlace.
 
 ## Derechos y revisión antes de hacerla pública
@@ -41,12 +41,15 @@ Cartel impreso a dos tintas sobre blanco. Las dos webs comparten sistema y cambi
 - Archivo (ancho 62-125 por ciento) para todo; Ibarra Real Nova solo para textos históricos, títulos de obra y cartelas. Ambas con licencia SIL OFL, en `fonts/`.
 - La portada dibuja el examen a escala: cada parte ocupa el ancho de sus puntos.
 - No se usan sombras duras, inclinaciones, rótulos en mayúsculas encima de los títulos, emojis de adorno ni tarjetas donde basta una lista. Los cromos y los sobres son la excepción.
-- `cartel.css` se carga la última y **no se edita a mano**: se cambia `herramientas/diseno/` (`comun.css`, `es.css`, `ar.css`, y los colores en `tok.py`) y se ejecuta `python3 tok.py` desde esa carpeta. La carpeta es idéntica en los dos repositorios: un cambio en `comun.css` hay que copiarlo al otro.
+- `estilo.css` es la hoja de cada web y **se edita a mano**. `cartel.css` se carga después, con lo común a las dos, y **no se edita a mano**: se cambia `herramientas/diseno/` (`comun.css`, `es.css`, `ar.css`, y los colores en `tok.py`) y se ejecuta `python3 tok.py` desde esa carpeta. La carpeta es idéntica en los dos repositorios: un cambio en `comun.css` hay que copiarlo al otro.
+- Siete tamaños de letra (`--t1` a `--t7`), tres pesos (400, 600, 800) y una altura de control (`--ctl`, 44 px). No se añaden tamaños sueltos.
+- Rejilla de doce columnas: en `section.s` el título ocupa las cuatro primeras y el contenido las ocho restantes. Las listas son `ul.rows`, las tablas `table.tt`, las cifras `dl.nums` y los filtros `.filters>.field`.
+- Antes de añadir una función o un texto de ayuda: ¿lo hace ya otra página?, ¿se entiende el control sin explicarlo?
 
 ## Contenido
 
 - `temario-data.js`: resumen de los 48 epígrafes (idea central, puntos, fechas, conceptos). **No se edita a mano**: se cambia el texto en `herramientas/temario/{a,b,c,d}.txt` y se ejecuta `python3 herramientas/temario/construir.py`.
-- `temario.js` / `temario.css`: sección Temario (estudiar, recordar, test y escribir con corrección). La corrección busca palabras clave por punto; es orientativa y el alumno puede corregirla.
+- `temario.js`: sección Temario (estudiar, recordar, test y escribir con corrección). La corrección busca palabras clave por punto; es orientativa y el alumno puede corregirla.
 
 - `data.json`: documentos, epígrafes, temas, personajes, hitos y claves. Se edita con cualquier editor de texto.
 - `img/`: una imagen por fuente (`A01a.jpg`, `B83.jpg`…) y retratos (`p-nombre.jpg`).

@@ -60,14 +60,13 @@ function temaHead(t) { return '<div class="zrth ' + t.bloque + '"><b>Tema ' + t.
 function chipEp(r, extra) { return '<button type="button" class="zrgo" data-go="' + r.ep.id + '"><b>' + r.ep.id + "</b>" + (extra ? ", " + extra : "") + "</button>"; }
 function summary(R) {
   var all = Object.keys(R).map(function (k) { return R[k]; });
-  var real = P.filter(function (e) { return e.k !== "mod"; }).length, mods = P.filter(function (e) { return e.k === "mod" && !isNext(e); }).length;
   var top = all.slice().sort(function (a, b) { return b.total - a.total || a.ep.id.localeCompare(b.ep.id, "es", { numeric: true }); }).slice(0, 4);
   var never = all.filter(function (r) { return !r.total; });
   var old = all.filter(function (r) { return r.total; }).sort(function (a, b) { return a.last - b.last || a.total - b.total; }).slice(0, 4);
-  return '<div class="zrsum"><div><span>Exámenes analizados</span><strong>' + real + '</strong><em>convocatorias 2018–2026, más ' + mods + ' modelos anteriores y el modelo de 2027</em></div>' +
+  return '<div class="zrsum">' +
     '<div><span>Más frecuentes</span><p>' + top.map(function (r) { return chipEp(r, r.total); }).join("") + "</p></div>" +
-    '<div><span>Hace más que no salen</span><p>' + old.map(function (r) { return chipEp(r, r.last); }).join("") + "</p></div>" +
-    '<div><span>Aún no han salido</span><p>' + (never.length ? never.map(function (r) { return chipEp(r); }).join("") : "<em>Ninguno</em>") + "</p></div></div>";
+    '<div><span>Hace tiempo que no salen</span><p>' + old.map(function (r) { return chipEp(r, r.last); }).join("") + "</p></div>" +
+    '<div><span>Nunca han salido</span><p>' + (never.length ? never.map(function (r) { return chipEp(r); }).join("") : "<em>Ninguno</em>") + "</p></div></div>";
 }
 function controls() {
   function seg(a, cur, key, lab) { return '<div class="zrseg" role="group" aria-label="' + lab + '">' + a.map(function (o) { return '<button type="button" data-' + key + '="' + o[0] + '" aria-pressed="' + (cur === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div>"; }
@@ -85,7 +84,7 @@ function render() {
   }
   var keep = window.scrollY, ae = document.activeElement, fk = null;   // para devolver el foco al mismo control tras redibujar
   if (ae && root.contains(ae)) fk = ae.id ? "#" + ae.id : ae.classList.contains("zrn") ? '.zrr[data-ep="' + ae.closest(".zrr").dataset.ep + '"] .zrn' : ae.dataset.k ? '.zrseg [data-k="' + ae.dataset.k + '"]' : ae.dataset.s ? '.zrseg [data-s="' + ae.dataset.s + '"]' : ae.dataset.go ? '.zrgo[data-go="' + ae.dataset.go + '"]' : null;
-  root.innerHTML = '<div class="vh"><h1>Radar PAU</h1><p>Qué epígrafes han salido en la PAU de Madrid, año a año, desde 2018 hasta el modelo de 2027. Pulsa un epígrafe para ver los enunciados.</p></div>' + summary(R) + controls() + '<div class="zrgrid">' + head() + body + '</div><p class="note zrnote">Cuenta los enunciados propuestos en cada examen, no los que eligieron los alumnos. Los enunciados se han asignado a epígrafe por su contenido; si uno abarca dos, cuenta en ambos. El modelo de 2027 va aparte, en su propia columna.</p>';
+  root.innerHTML = '<div class="vh"><h1>Radar PAU</h1><p>Qué ha salido en la PAU de Madrid desde 2018. ' + P.filter(function (e) { return e.k !== "mod"; }).length + ' exámenes.</p></div>' + summary(R) + controls() + '<div class="zrgrid">' + head() + body + '</div><p class="note zrnote">Cuenta los enunciados propuestos, no los elegidos. Si uno abarca dos epígrafes, cuenta en ambos.</p>';
   window.scrollTo(0, keep);
   if (fk) { var nf = $(fk, root); if (nf) nf.focus({ preventScroll: true }); }
   if (pend) { var pe = $('.zrr[data-ep="' + pend + '"]'); pend = null; if (pe) pe.scrollIntoView({ block: "center" }); }

@@ -1,8 +1,8 @@
 /* Funciona sin conexión. Cambia VERSION cuando se publique una versión nueva de la web. */
-const VERSION = "hde-v26";
+const VERSION = "hde-v27";
 /* Instalación ligera: solo la página. El resto se guarda a medida que se usa y, pasados unos segundos, la web pide "warm" para completar la copia sin competir con la primera carga. */
 const CORE = ["./", "index.html"];
-const LATE = ["identidad.css", "linea.css", "pau.css", "temario.css", "cartel.css", "temario-data.js", "temario.js", "data.json", "extras.js", "pau.js", "linea.js", "anyo.js", "efemerides.js", "mundo.js", "nota.js", "pulso.js", "mapas.js", "arte_min.js", "fonts/archivo-latin-wdth-normal.woff2", "fonts/ibarra-real-nova-latin-wght-normal.woff2", "fonts/ibarra-real-nova-latin-wght-italic.woff2", "fonts/atkinson-hyperlegible-latin-400-normal.woff2", "fonts/atkinson-hyperlegible-latin-700-normal.woff2", "fonts/atkinson-hyperlegible-latin-400-italic.woff2", "icon-192.png"];
+const LATE = ["estilo.css", "cartel.css", "temario-data.js", "temario.js", "data.json", "extras.js", "pau.js", "linea.js", "anyo.js", "mundo.js", "pulso.js", "mapas.js", "arte_min.js", "fonts/archivo-latin-wdth-normal.woff2", "fonts/ibarra-real-nova-latin-wght-normal.woff2", "fonts/ibarra-real-nova-latin-wght-italic.woff2", "fonts/atkinson-hyperlegible-latin-400-normal.woff2", "fonts/atkinson-hyperlegible-latin-700-normal.woff2", "fonts/atkinson-hyperlegible-latin-400-italic.woff2", "icon-192.png"];
 self.addEventListener("message", e => {
   if (e.data === "warm") e.waitUntil(caches.open(VERSION).then(c => Promise.all(LATE.map(u => c.match(u).then(h => h || c.add(u)).catch(() => {})))));
 });
