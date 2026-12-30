@@ -39,7 +39,7 @@ function mapSVG(m, uid, sel) {
 }
 function mapBlock(k) {
   var y = st[k], m = cur(k), mi = st.mi[k], sel = mi ? mi.t : null, sub = m && sel ? m.terr.filter(function (t) { return t.i === sel; })[0] : null, auto = !mi;
-  var cap = m ? "<b>" + m.y + " · " + E(m.t) + "</b><p>" + E(sub ? sub.info : m.s) + (m.y !== y && auto ? ' <span class="ynote">Mapa de ' + m.y + ".</span>" : "") + "</p>" : "<b>Sin mapa</b><p>Los mapas empiezan en el año 711.</p>";
+  var cap = m ? "<b>" + m.y + ", " + E(m.t) + "</b><p>" + E(sub ? sub.info : m.s) + (m.y !== y && auto ? ' <span class="ynote">Mapa de ' + m.y + ".</span>" : "") + "</p>" : "<b>Sin mapa</b><p>Los mapas empiezan en el año 711.</p>";
   return mapSVG(m, k, sel) + '<div class="ycap">' + cap + "</div>" +
     '<div class="ymc" role="group" aria-label="Mapas">' + maps().map(function (x) { return '<button type="button" data-mm="' + x.y + '"' + (m && x.y === m.y ? ' aria-pressed="true"' : "") + ">" + x.y + "</button>"; }).join("") + "</div>";
 }

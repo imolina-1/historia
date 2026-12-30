@@ -48,7 +48,7 @@ function cardHTML(u) {
   if (u.k === "e") {
     var e = EVS[u.i], ep = EPM[e.ep];
     var eth = e.img ? '<span class="th' + (e.pt ? "" : " ph") + '"><img data-src="' + E(e.img) + '" alt="" decoding="async" draggable="false"></span>' : '<span class="th ev" style="--h:' + hueOf(e.tema) + '">' + e.tema + '</span>';
-    return '<li><button type="button" data-k="' + key(u) + '">' + eth + '<span class="tx"><b>' + E(e.t) + "</b><small>Hito · " + E(ep ? ep.nombre : "") + "</small></span></button></li>";
+    return '<li><button type="button" data-k="' + key(u) + '">' + eth + '<span class="tx"><b>' + E(e.t) + "</b><small>Hito, " + E(ep ? ep.nombre : "") + "</small></span></button></li>";
   }
   if (u.k === "w") {
     var w = MUNDO[u.i];
@@ -57,7 +57,7 @@ function cardHTML(u) {
   var p = PM[u.id];
   var th = p.img ? '<span class="th"><img data-src="' + E(p.img) + '" alt="" decoding="async" draggable="false"></span>'
     : '<span class="th ev" style="--h:' + hueOf(p.tema) + '">' + E(window.ini ? ini(p.nombre) : p.nombre.charAt(0)) + "</span>";
-  return '<li><button type="button" data-k="' + key(u) + '">' + th + '<span class="tx"><b>' + E(p.nombre) + "</b><small>" + (u.died ? "Muere · " : "Nace · ") + E(p.cargo) + "</small></span></button></li>";
+  return '<li><button type="button" data-k="' + key(u) + '">' + th + '<span class="tx"><b>' + E(p.nombre) + "</b><small>" + (u.died ? "Muere, " : "Nace, ") + E(p.cargo) + "</small></span></button></li>";
 }
 function render() {
   group(); stage.textContent = ""; rail.textContent = ""; els = []; shown = -1;
@@ -89,7 +89,7 @@ function build() {
     '<div class="tlh"><div class="tlf" role="group" aria-label="Capas"><button type="button" class="on" data-l="E" aria-pressed="true">Hitos</button><button type="button" class="on" data-l="P" aria-pressed="true">Personajes</button><button type="button" class="on" data-l="W" aria-pressed="true">Mundo</button><span id="tlcnt"></span></div><div class="tlera" id="tlera" aria-live="polite"></div></div>' +
     '<div id="tlstage"></div><div id="tlsc"></div><aside id="tlpn" role="dialog" aria-label="Ficha"></aside>' +
     '<button class="tlnavb" id="tlpv" type="button" aria-label="Anterior">‹</button><button class="tlnavb" id="tlnx" type="button" aria-label="Siguiente">›</button>' +
-    '<div id="tlhint">Rueda, flechas o arrastra · pulsa una entrada para ver su ficha</div><div id="tlrail" aria-hidden="true"></div>';
+    '<div id="tlhint">Rueda, flechas o arrastra, pulsa una entrada para ver su ficha</div><div id="tlrail" aria-hidden="true"></div>';
   stage = $("#tlstage"); rail = $("#tlrail"); eraEl = $("#tlera"); bgEl = $("#tlbg"); pn = $("#tlpn"); sc = $("#tlsc"); cv = $("#tlwaves"); cx = cv.getContext("2d"); hintEl = $("#tlhint"); cntEl = $("#tlcnt");
   bind(); render();
 }
@@ -159,12 +159,12 @@ function openU_(k) {
     var ds = DOCS.filter(function (d) { return d.ep === e.ep; }).slice(0, 6);
     var near = EVS.map(function (v, i) { return { v: v, i: i }; }).filter(function (o) { return o.v.tema === e.tema && o.i !== u.i; })
       .sort(function (a, b) { return Math.abs(a.v.y - e.y) - Math.abs(b.v.y - e.y); }).slice(0, 6).sort(function (a, b) { return a.v.y - b.v.y; });
-    h = x + '<div class="k">Tema ' + e.tema + " · " + E(TEMAS[e.tema - 1].nombre) + "</div><h2>" + E(e.t) + '</h2><div class="yr">' + E(yl(e.y)) + " · epígrafe " + E(e.ep) + "</div>" +
+    h = x + '<div class="k">Tema ' + e.tema + ". " + E(TEMAS[e.tema - 1].nombre) + "</div><h2>" + E(e.t) + '</h2><div class="yr">' + E(yl(e.y)) + ", epígrafe " + E(e.ep) + "</div>" +
       (e.img ? '<figure class="pimg' + (e.pt ? "" : " dimg") + '"><img src="' + E(e.img) + '" alt="' + E(e.ic || e.t) + '" draggable="false">' + (e.pt ? "" : "<figcaption>" + E(e.ic || "") + "</figcaption>") + "</figure>" : "") +
       "<h3>Epígrafe</h3><p class=\"sub\">" + E(ep ? ep.nombre : "") + "</p>" +
       '<p class="pact"><button type="button" class="pbtn" data-full="e' + u.i + '">Abrir ficha completa</button></p>' + arteLink(e.y) +
       (ps.length ? "<h3>Personajes del epígrafe</h3><div class=\"chs\">" + ps.map(function (p) { return chip(p.nombre, 'data-k="p' + p.id + '"'); }).join("") + "</div>" : "") +
-      (ds.length ? "<h3>Documentos</h3><div class=\"chs\">" + ds.map(function (d) { return chip(d.id + " · " + (d.titulo.length > 30 ? d.titulo.slice(0, 28) + "…" : d.titulo), 'data-d="' + d.id + '"'); }).join("") + "</div>" : "") +
+      (ds.length ? "<h3>Documentos</h3><div class=\"chs\">" + ds.map(function (d) { return chip(d.id + ". " + (d.titulo.length > 30 ? d.titulo.slice(0, 28) + "…" : d.titulo), 'data-d="' + d.id + '"'); }).join("") + "</div>" : "") +
       (near.length ? "<h3>Más de este tema</h3><ul>" + near.map(function (o) { return '<li><button type="button" data-k="e' + o.i + '"><b>' + E(yl(o.v.y)) + "</b><span>" + E(o.v.t) + "</span></button></li>"; }).join("") + "</ul>" : "");
   } else if (u.k === "w") {
     var w = MUNDO[u.i];
@@ -179,10 +179,10 @@ function openU_(k) {
     var evs = EVS.map(function (v, i) { return { v: v, i: i }; }).filter(function (o) { return p.eps.indexOf(o.v.ep) >= 0; }).slice(0, 6);
     var cat = CATS[p.cat] ? CATS[p.cat][0] : "";
     h = x + (p.img ? '<div class="pimg"><img src="' + E(p.img) + '" alt="Retrato de ' + E(p.nombre) + '" draggable="false"></div>' : "") +
-      '<div class="k">' + E(cat) + " · tema " + p.tema + "</div><h2>" + E(p.nombre) + '</h2><div class="yr">' + E(window.life ? life(p) : "") + " · " + E(p.cargo) + "</div>" +
+      '<div class="k">' + E(cat) + ", tema " + p.tema + "</div><h2>" + E(p.nombre) + '</h2><div class="yr">' + E(window.life ? life(p) : "") + ", " + E(p.cargo) + "</div>" +
       '<p class="sub">' + E(p.sem || p.nota) + "</p>" +
       '<p class="pact"><button type="button" class="pbtn" data-full="p' + p.id + '">Abrir ficha completa</button></p>' + arteLink(p.nac != null ? p.nac : p.mue, p.id) +
-      (eps.length ? "<h3>Epígrafes</h3><p class=\"sub small\">" + eps.map(function (q) { return E(q.id + " · " + q.nombre); }).join("<br>") + "</p>" : "") +
+      (eps.length ? "<h3>Epígrafes</h3><p class=\"sub small\">" + eps.map(function (q) { return E(q.id + ". " + q.nombre); }).join("<br>") + "</p>" : "") +
       (evs.length ? "<h3>Hitos del epígrafe</h3><ul>" + evs.map(function (o) { return '<li><button type="button" data-k="e' + o.i + '"><b>' + E(yl(o.v.y)) + "</b><span>" + E(o.v.t) + "</span></button></li>"; }).join("") + "</ul>" : "");
   }
   pn.innerHTML = h; pn.classList.add("on"); sc.classList.add("on"); pn.scrollTop = 0;

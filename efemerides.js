@@ -32,7 +32,7 @@ function ago(y) {
 function card(e, mini) {
   var p = e[5] && typeof PM !== "undefined" && PM[e[5]], i = idx(e), tm = (typeof TEMAS !== "undefined" ? TEMAS : []).filter(function (x) { return x.n === e[4]; })[0];
   return '<article class="efc' + (mini ? " mini" : "") + '"><div class="efy"><b>' + E(yl(e[2])) + "</b><small>" + ago(e[2]) + "</small></div>" +
-    '<div class="efb"><p>' + E(e[3]) + "</p>" + (tm ? '<span class="eft">Tema ' + tm.n + " · " + E(tm.nombre) + "</span>" : "") +
+    '<div class="efb"><p>' + E(e[3]) + "</p>" + (tm ? '<span class="eft">Tema ' + tm.n + ". " + E(tm.nombre) + "</span>" : "") +
     '<div class="efa">' + (p ? '<button type="button" class="btn small" data-pp="' + E(p.id) + '">' + E(nm(p)) + "</button>" : "") +
     '<button type="button" class="btn small" data-yl="' + e[2] + '">En la línea del tiempo</button>' +
     '<button type="button" class="btn small" data-sh="' + i + '">Compartir imagen</button></div></div></article>';
@@ -108,11 +108,11 @@ function answer(y) {
 
 /* ---------- calendario .ics ---------- */
 function ics() {
-  var L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Historia de España PAU//Efemérides//ES", "CALSCALE:GREGORIAN", "X-WR-CALNAME:Efemérides · Historia de España"], stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  var L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Historia de España PAU//Efemérides//ES", "CALSCALE:GREGORIAN", "X-WR-CALNAME:Efemérides, Historia de España"], stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
   function esc2(s) { return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,"); }
   list().forEach(function (e, i) {
     var p2 = function (n) { return (n < 10 ? "0" : "") + n; };
-    L.push("BEGIN:VEVENT", "UID:efe-" + i + "@historiapau", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:2001" + p2(e[1]) + p2(e[0]), "RRULE:FREQ=YEARLY", "SUMMARY:" + esc2(yl(e[2]) + " · " + e[3]), "TRANSP:TRANSPARENT", "END:VEVENT");
+    L.push("BEGIN:VEVENT", "UID:efe-" + i + "@historiapau", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:2001" + p2(e[1]) + p2(e[0]), "RRULE:FREQ=YEARLY", "SUMMARY:" + esc2(yl(e[2]) + ", " + e[3]), "TRANSP:TRANSPARENT", "END:VEVENT");
   });
   L.push("END:VCALENDAR");
   var b = new Blob([L.join("\r\n")], { type: "text/calendar" }), a = document.createElement("a");
@@ -130,27 +130,18 @@ function wrapT(x, t, maxW, maxL) {
   return L;
 }
 async function imagen(e) {
-  try { await Promise.all([document.fonts.load("italic 500 60px Newsreader"), document.fonts.load("600 200px Newsreader"), document.fonts.load("700 30px Inter")]); } catch (er) {}
-  var W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
-  var x = c.getContext("2d"), g = x.createRadialGradient(W * .5, 0, 80, W * .5, 0, 1300);
-  g.addColorStop(0, "#2a2016"); g.addColorStop(1, "#120e0a"); x.fillStyle = g; x.fillRect(0, 0, W, H);
-  x.strokeStyle = "#ffc933"; x.lineWidth = 3; x.strokeRect(36, 36, W - 72, H - 72);
-  x.textAlign = "center"; x.textBaseline = "alphabetic";
-  x.fillStyle = "#ffc933"; x.font = "700 30px Inter, sans-serif"; if ("letterSpacing" in x) x.letterSpacing = "8px";
-  x.fillText("TAL DÍA COMO HOY", W / 2, 150);
-  x.fillStyle = "#f4ecdc"; x.font = "600 52px Inter, sans-serif"; if ("letterSpacing" in x) x.letterSpacing = "1px";
-  x.fillText(lbl(e[0], e[1]), W / 2, 226);
-  if ("letterSpacing" in x) x.letterSpacing = "0px";
-  var ys = yl(e[2]), fs = 300; x.fillStyle = "#ffc933";
-  do { x.font = "600 " + fs + "px Newsreader, Georgia, serif"; fs -= 10; } while (x.measureText(ys).width > W - 200 && fs > 120);
-  x.fillText(ys, W / 2, 520);
-  x.strokeStyle = "rgba(255,201,51,.5)"; x.lineWidth = 2; x.beginPath(); x.moveTo(W / 2 - 80, 590); x.lineTo(W / 2 + 80, 590); x.stroke();
-  x.fillStyle = "#f4ecdc"; var s = 62, L;
-  do { x.font = "italic 500 " + s + "px Newsreader, Georgia, serif"; L = wrapT(x, e[3], W - 220, 99); s -= 3; } while (L.length > 7 && s > 38);
-  var y0 = 700, lh = s * 1.3 + 4;
-  L.forEach(function (t, i) { x.fillText(t, W / 2, y0 + i * lh); });
-  x.fillStyle = "rgba(244,236,220,.55)"; x.font = "700 26px Inter, sans-serif"; if ("letterSpacing" in x) x.letterSpacing = "5px";
-  x.fillText("HISTORIA DE ESPAÑA · PAU", W / 2, H - 92);
+  try { await Promise.all([document.fonts.load("800 60px Archivo"), document.fonts.load("900 200px Archivo"), document.fonts.load("700 30px Archivo")]); } catch (er) {}
+  var W = 1080, H = 1350, M = 72, c = document.createElement("canvas"); c.width = W; c.height = H;
+  var x = c.getContext("2d"), F = function (w, s, an) { x.font = w + (an ? " extra-condensed " : " ") + s + "px Archivo, Arial, sans-serif"; };
+  x.fillStyle = "#a1241c"; x.fillRect(0, 0, W, H); x.fillStyle = "#fff"; x.textAlign = "left"; x.textBaseline = "alphabetic";
+  F(600, 40); x.fillText("Tal día como hoy, " + lbl(e[0], e[1]), M, 120);
+  var ys = yl(e[2]), fs = 560, s = 74, L;
+  F(900, fs, 1); while (x.measureText(ys).width > W - 2 * M && fs > 120) { fs -= 8; F(900, fs, 1); }
+  x.fillText(ys, M - 8, 170 + fs * .75);
+  var y = 170 + fs * .75 + 56; x.fillRect(M, y, W - 2 * M, 6);
+  do { F(600, s); L = wrapT(x, e[3], W - 2 * M, 99); s -= 3; } while (y + 40 + L.length * s * 1.28 > H - 140 && s > 34);
+  L.forEach(function (t, i) { x.fillText(t, M, y + 40 + (i + .8) * (s + 3) * 1.24); });
+  F(600, 28); x.fillText("Historia de España, PAU Madrid", M, H - 56);
   return c;
 }
 async function compartir(e, btn) {
@@ -160,7 +151,7 @@ async function compartir(e, btn) {
     if (!blob) throw 0;
     var f = new File([blob], "efemeride-" + e[2] + "-" + e[1] + "-" + e[0] + ".png", { type: "image/png" });
     if (navigator.canShare && navigator.canShare({ files: [f] })) {
-      try { await navigator.share({ files: [f], title: "Tal día como hoy", text: yl(e[2]) + " · " + e[3] }); return; } catch (er) { if (er && er.name === "AbortError") return; }
+      try { await navigator.share({ files: [f], title: "Tal día como hoy", text: yl(e[2]) + ", " + e[3] }); return; } catch (er) { if (er && er.name === "AbortError") return; }
     }
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);

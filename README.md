@@ -34,6 +34,15 @@ El archivo `.nojekyll` evita que GitHub procese la carpeta con Jekyll.
 - Cada fuente conserva su procedencia (campo `src`/`ref` en `data.json`). Las marcadas en «Lo que falta» y las de la lista `verificar` conviene revisarlas antes de difundir la web.
 - Las claves de corrección («Con los apuntes») proceden de los apuntes del centro. Si la web es pública, conviene contar con el visto bueno del colegio.
 
+## Diseño
+
+Cartel impreso a dos tintas sobre blanco. Las dos webs comparten sistema y cambian la tinta: almagre `#a1241c` en Historia de España, verde de sala de museo `#0c5a44` en Historia del Arte.
+
+- Archivo (ancho 62-125 por ciento) para todo; Ibarra Real Nova solo para textos históricos, títulos de obra y cartelas. Ambas con licencia SIL OFL, en `fonts/`.
+- La portada dibuja el examen a escala: cada parte ocupa el ancho de sus puntos.
+- No se usan sombras duras, inclinaciones, rótulos en mayúsculas encima de los títulos, emojis de adorno ni tarjetas donde basta una lista. Los cromos y los sobres son la excepción.
+- `cartel.css` se carga la última y **no se edita a mano**: se cambia `herramientas/diseno/` (`comun.css`, `es.css`, `ar.css`, y los colores en `tok.py`) y se ejecuta `python3 tok.py` desde esa carpeta. La carpeta es idéntica en los dos repositorios: un cambio en `comun.css` hay que copiarlo al otro.
+
 ## Contenido
 
 - `temario-data.js`: resumen de los 48 epígrafes (idea central, puntos, fechas, conceptos). **No se edita a mano**: se cambia el texto en `herramientas/temario/{a,b,c,d}.txt` y se ejecuta `python3 herramientas/temario/construir.py`.

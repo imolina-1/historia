@@ -44,7 +44,7 @@ function list(V) {
   V.innerHTML = '<div class="vh"><h1>Temario</h1><p>Los 48 epígrafes del programa oficial. De aquí salen las cuestiones cortas y el tema de desarrollo: 6 de los 10 puntos.</p></div>' +
     '<div class="tmtop"><div class="tmseg" role="group" aria-label="Evaluación">' + EV.map(function (e) { return '<button type="button" data-ev="' + e[0] + '" aria-pressed="' + (e[0] === k) + '">' + e[1] + "</button>"; }).join("") + "</div>" +
     '<div class="tmpr"><span><b>' + p.d + "</b> de " + p.n + " dominados</span>" + bar(p) + "</div></div>" +
-    '<a class="tmnext" href="#temario?e=' + nx.e.id + '"><span><small>' + nx.why + "</small><b>" + nx.e.id + " · " + esc(nx.e.nombre) + '</b></span><i aria-hidden="true">→</i></a>' +
+    '<a class="tmnext" href="#temario?e=' + nx.e.id + '"><span><small>' + nx.why + "</small><b>" + nx.e.id + ". " + esc(nx.e.nombre) + '</b></span><i aria-hidden="true">→</i></a>' +
     Object.keys(by).map(function (t) {
       var tt = TEMAS.find(function (x) { return x.n === +t; }), pp = prog(by[t]);
       return '<section class="tmt ' + tt.bloque + '"><h2><span>Tema ' + t + "</span> " + esc(tt.nombre) + "<small>" + pp.d + "/" + pp.n + "</small></h2><ul>" + by[t].map(function (e) {
@@ -65,7 +65,7 @@ function page(V, id, m) {
   mode = m && MODES.some(function (z) { return z[0] === m; }) ? m : "est"; clearInterval(tm);
   if (!P(id).v) put(id, { v: Date.now() });
   V.innerHTML = '<nav class="tmnav" aria-label="Epígrafes"><a href="#temario">← Temario</a><span>' + (i ? '<a href="#temario?e=' + L[i - 1] + '" aria-label="Epígrafe anterior, ' + L[i - 1] + '">← ' + L[i - 1] + "</a>" : "") + (i < L.length - 1 ? '<a href="#temario?e=' + L[i + 1] + '" aria-label="Epígrafe siguiente, ' + L[i + 1] + '">' + L[i + 1] + " →</a>" : "") + "</span></nav>" +
-    '<header class="tmhd ' + e.bloque + '"><span class="tmk">Tema ' + e.tema + " · " + esc(tt.nombre) + "</span><h1><b>" + id + "</b> " + esc(e.nombre) + "</h1><p>" + h.t + "." + (s.n ? ' <button type="button" class="lnk" id="tmrad">Ha salido en ' + s.n + (s.n === 1 ? " convocatoria" : " convocatorias") + " desde 2018</button>" : "") + "</p></header>" +
+    '<header class="tmhd ' + e.bloque + '"><span class="tmk">Tema ' + e.tema + ". " + esc(tt.nombre) + "</span><h1><b>" + id + "</b> " + esc(e.nombre) + "</h1><p>" + h.t + "." + (s.n ? ' <button type="button" class="lnk" id="tmrad">Ha salido en ' + s.n + (s.n === 1 ? " convocatoria" : " convocatorias") + " desde 2018</button>" : "") + "</p></header>" +
     '<div class="tmtabs" role="tablist">' + MODES.map(function (z) { return '<button type="button" role="tab" data-m="' + z[0] + '" aria-selected="' + (z[0] === mode) + '">' + z[1] + tick(id, z[0]) + "</button>"; }).join("") + '</div><div id="tmb"></div>';
   var r = $("#tmrad"); if (r) r.onclick = function () { pauOpen(id); };
   $$("[data-m]", V).forEach(function (b) { b.onclick = function () { stopSpeak(); page(V, id, b.dataset.m); }; });
@@ -107,7 +107,7 @@ function recall(B, id, x) {
     var ok = st.filter(Boolean).length, all = st.every(function (v) { return v != null; });
     B.innerHTML = '<p class="tml">Di en voz alta lo que sabes de cada punto y después destápalo.</p><ol class="tmp tmr">' + x.p.map(function (p, i) {
       return '<li class="' + (st[i] == null ? "" : st[i] ? "ok" : "ko") + '" data-i="' + i + '"><h3>' + esc(p[0]) + '</h3><button type="button" class="btn small" data-show' + (st[i] == null ? "" : " hidden") + ">Destapar</button><div" + (st[i] == null ? " hidden" : "") + "><p>" + esc(p[1]) + '</p><div class="row"><button type="button" class="btn small" data-g="0">No me acordaba</button><button type="button" class="btn small primary" data-g="1">Lo sabía</button></div></div></li>';
-    }).join("") + "</ol>" + (all ? '<div class="tmres"><b>' + ok + " de " + st.length + "</b><p>" + (ok === st.length ? "Te lo sabes entero." : "Repasa: " + x.p.filter(function (p, i) { return !st[i]; }).map(function (p) { return esc(p[0]); }).join(" · ") + ".") + '</p><div class="row"><button class="btn" data-again type="button">Repetir</button><button class="btn primary" data-t type="button">Hacer el test</button></div></div>' : "");
+    }).join("") + "</ol>" + (all ? '<div class="tmres"><b>' + ok + " de " + st.length + "</b><p>" + (ok === st.length ? "Te lo sabes entero." : "Repasa: " + x.p.filter(function (p, i) { return !st[i]; }).map(function (p) { return esc(p[0]); }).join(", ") + ".") + '</p><div class="row"><button class="btn" data-again type="button">Repetir</button><button class="btn primary" data-t type="button">Hacer el test</button></div></div>' : "");
     $$("li", B).forEach(function (li) {
       var i = +li.dataset.i, sh = $("[data-show]", li);
       sh.onclick = function () { sh.hidden = true; $("div", li).hidden = false; };
@@ -200,8 +200,8 @@ function write(B, id, x, e) {
   if (dr && dr.x) ta.value = dr.x; ln();
   ta.oninput = function () { ln(); clearTimeout(sv); sv = setTimeout(function () { var d = LS.get("epd", {}) || {}; d[id] = { x: ta.value, t: Date.now() }; Object.keys(d).sort(function (a, b) { return d[b].t - d[a].t; }).slice(15).forEach(function (k) { delete d[k]; }); LS.set("epd", d); }, 500); };
   ck.onclick = function () {
-    run = !run; clearInterval(tm); if (!run) { ck.textContent = "Seguir · " + mmss(left); return; } ck.textContent = "Pausa · " + mmss(left);
-    tm = setInterval(function () { if (!ck.isConnected) { clearInterval(tm); return; } left--; ck.textContent = "Pausa · " + mmss(left); if (left <= 0) { clearInterval(tm); run = false; ck.textContent = "Tiempo agotado"; toast("Se acabó el tiempo"); } }, 1000);
+    run = !run; clearInterval(tm); if (!run) { ck.textContent = "Seguir, " + mmss(left); return; } ck.textContent = "Pausa, " + mmss(left);
+    tm = setInterval(function () { if (!ck.isConnected) { clearInterval(tm); return; } left--; ck.textContent = "Pausa, " + mmss(left); if (left <= 0) { clearInterval(tm); run = false; ck.textContent = "Tiempo agotado"; toast("Se acabó el tiempo"); } }, 1000);
   };
   $("#tmgo").onclick = function () {
     if ((ta.value.match(/\S+/g) || []).length < 15) { toast("Escribe al menos unas líneas"); ta.focus(); return; }
