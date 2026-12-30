@@ -208,7 +208,7 @@ const go=v=>{location.hash=v};
 /* ---------- utilidades ---------- */
 const kindName=d=>d.kind==="texto"?"Texto":"Fuente histórica";
 function chips(d){return `<span class="chip ${d.bloque}">Bloque ${d.bloque}</span><span class="chip">Epígrafe ${d.ep}</span><span class="chip">${kindName(d)}</span>${d.pau?`<span class="chip pau">PAU</span>`:""}`}
-function sentences(t){return t.split(/(?<=[\.;])\s+(?=[A-ZÁÉÍÓÚÑ¿«"(0-9])/).map(s=>s.trim()).filter(s=>s.length>12)}
+function sentences(t){return t.replace(/([.;])\s+(?=[A-ZÁÉÍÓÚÑ¿«"(0-9])/g,"$1\u0001").split("\u0001").map(s=>s.trim()).filter(s=>s.length>12)}
 function rng(seed){let a=(seed>>>0)||1;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const pick=(arr,r)=>arr[Math.floor(r()*arr.length)];
 function shuffle(arr,r){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -424,7 +424,7 @@ function touchDoc(id){const p=PG(id);p.n=(p.n||0)+1;p.v=Date.now();p.t=p.v;act()
 
 /* ---------- v6: lectura de textos (tamaño, subrayado, marcas) ---------- */
 const RP=Object.assign({sz:1.12,lh:1.6,ff:"serif",nums:false},LS.get("rp",{}));
-const splitS=p=>p.split(/(?<=[\.;])\s+(?=[A-ZÁÉÍÓÚÑ¿¡«"(0-9])/);
+const splitS=p=>p.replace(/([.;])\s+(?=[A-ZÁÉÍÓÚÑ¿¡«"(0-9])/g,"$1\u0001").split("\u0001");
 function readerHTML(d){
   const m=(ST.hl[d.id]||{}).m||{};
   const body=d.paras.map((p,pi)=>`<p>${splitS(p).map((s,si)=>{const c=m[pi+"."+si];return `<span class="rs${c?" h"+c:""}" data-k="${pi}.${si}">${esc(s)}</span>`}).join(" ")}</p>`).join("");
@@ -752,7 +752,7 @@ function qTexto(r){
   q.hints.push(()=>{q.extra.push(`Época: ${PERN[per(d.tema)]}`);return"Época"});
   q.hints.push(()=>{q.extra.push(`Bloque ${d.bloque}`);return"Bloque"});
   q.why=`<b>${esc(d.id)}. ${esc(d.titulo)}</b>. Epígrafe ${esc(d.ep)}, tema ${d.tema}.`;q.open=d.id;return q}
-function maskName(txt,p){let o=txt;nrm(p.nombre).split(/[\s,]+/).filter(t=>t.length>3).forEach(t=>{const re=new RegExp("(?<![A-Za-zÁÉÍÓÚáéíóúñÑ])"+t.replace(/[a-z]/g,c=>({a:"[aáà]",e:"[eéè]",i:"[iíì]",o:"[oóò]",u:"[uúù]",n:"[nñ]"}[c]||c))+"(?![A-Za-zÁÉÍÓÚáéíóúñÑ])","gi");o=o.replace(re,"[…]")});return o}
+function maskName(txt,p){const N=new Set((nrm(p.nombre).match(/[a-z]+/g)||[]).filter(t=>t.length>3));return txt.replace(/[A-Za-zÀ-ÿ]+/g,w=>N.has(nrm(w))?"[…]":w)}
 function qQuien(r){
   const cand=PEOPLE.filter(p=>p.sem&&p.sem.length>=90&&p.tema),p=pick(cand,r);
   const pool=PEOPLE.filter(x=>x.id!==p.id&&x.tema&&per(x.tema)===per(p.tema));
@@ -1555,7 +1555,7 @@ function speakText(txt,btn){
   if(!TTS){toast("Tu navegador no tiene lectura en voz alta.");return}
   if(SPK.on&&SPK.btn===btn){stopSpeak();return}
   stopSpeak();
-  const chunks=[];String(txt).replace(/\s+/g," ").split(/(?<=[\.\?\!;:])\s+/).forEach(s=>{while(s.length>220){let k=s.lastIndexOf(",",200);if(k<60)k=s.lastIndexOf(" ",200);chunks.push(s.slice(0,k+1));s=s.slice(k+1)}if(s.trim())chunks.push(s)});
+  const chunks=[];String(txt).replace(/\s+/g," ").replace(/([.?!;:])\s+/g,"$1\u0001").split("\u0001").forEach(s=>{while(s.length>220){let k=s.lastIndexOf(",",200);if(k<60)k=s.lastIndexOf(" ",200);chunks.push(s.slice(0,k+1));s=s.slice(k+1)}if(s.trim())chunks.push(s)});
   const vs=speechSynthesis.getVoices(),v=vs.find(x=>/^es[-_]ES/i.test(x.lang))||vs.find(x=>/^es/i.test(x.lang));
   const rate=LS.get("rate",1);let i=0;SPK.on=true;SPK.btn=btn||null;if(btn){btn.classList.add("on");btn.textContent="Parar"}
   const next=()=>{if(!SPK.on)return;if(i>=chunks.length){stopSpeak();return}const u=new SpeechSynthesisUtterance(chunks[i++]);u.lang="es-ES";if(v)u.voice=v;u.rate=rate;u.onend=next;u.onerror=()=>stopSpeak();speechSynthesis.speak(u)};

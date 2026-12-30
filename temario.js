@@ -123,7 +123,7 @@ function recall(B, id, x) {
 /* ---------- test: fechas, conceptos y puntos; los distractores salen de epígrafes vecinos ---------- */
 var R = Math.random, shuf = function (a) { return shuffle(a.slice(), R); };
 /* primeras frases de un punto, hasta unas 60 letras */
-function short(s) { var a = s.split(/(?<=[a-záéíóúñ»)0-9]\.)\s+(?=[A-ZÁÉÍÓÚÑ¿«0-9])/), r = a[0], i = 1; while (r.length < 60 && i < a.length) r += " " + a[i++]; return r; }
+function short(s) { var a = s.replace(/([a-záéíóúñ»)0-9]\.)\s+(?=[A-ZÁÉÍÓÚÑ¿«0-9])/g, "$1\u0001").split("\u0001"), r = a[0], i = 1; while (r.length < 60 && i < a.length) r += " " + a[i++]; return r; }
 function nk(id) { var a = id.split("."); return +a[0] * 10 + +a[1]; }
 function near(id) { var k = nk(id), b = EPM[id].bloque, d = function (z) { return (EPM[z].bloque === b ? 0 : 500) + Math.abs(nk(z) - k); }; return ids().filter(function (z) { return z !== id; }).sort(function (a, c) { return d(a) - d(c); }); }
 function take(pool, n, bad) { var o = []; pool.forEach(function (v) { if (o.length < n && !bad(v) && o.indexOf(v) < 0) o.push(v); }); return o; }
