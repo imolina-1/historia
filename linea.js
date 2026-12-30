@@ -75,7 +75,7 @@ function render() {
     var x = N > 1 ? i / (N - 1) * 100 : 0, tk = document.createElement("div"), mk = false;
     while (mi < MARKS.length && g.y >= MARKS[mi]) { mk = true; mi++; }
     tk.className = "tk" + (mk ? " m" : ""); tk.style.left = x + "%"; rail.appendChild(tk);
-    if (mk && x / 100 * w - lastL > (lastL <= 0 ? 58 : lastL < 30 ? 96 : 58)) { var l = document.createElement("div"); l.className = "tlb"; l.style.left = x + "%"; if (x < 6) l.style.transform = "none"; l.textContent = yl(MARKS[mi - 1]); rail.appendChild(l); lastL = x / 100 * w; }
+    if (mk && x / 100 * w - lastL > (lastL >= 0 && lastL < 30 ? 96 : 58)) { var l = document.createElement("div"); l.className = "tlb"; l.style.left = x + "%"; if (x < 6) l.style.transform = "none"; l.textContent = yl(MARKS[mi - 1]); rail.appendChild(l); lastL = x / 100 * w; }
   });
   cur = document.createElement("div"); cur.className = "cur"; rail.appendChild(cur);
   cntEl.textContent = G.reduce(function (s, g) { return s + g.u.length; }, 0) + " entradas";
@@ -116,7 +116,7 @@ function focus() {
   if (!N) return; var i = clamp(Math.round(pos), 0, N - 1); if (i === shown) return;
   if (shown >= 0 && els[shown]) els[shown].classList.remove("f");
   shown = i; els[i].classList.add("f");
-  var g = G[i]; htarget = hueOf(g.tema); eraEl.textContent = TEMAS[g.tema - 1] ? TEMAS[g.tema - 1].nombre : "";
+  var g = G[i]; htarget = hueOf(g.tema); root.style.setProperty("--tc", TCOL[g.tema]); eraEl.textContent = TEMAS[g.tema - 1] ? TEMAS[g.tema - 1].nombre : "";
   /* el panel solo se cierra si el DESTINO no contiene la ficha abierta (al viajar entre años, los intermedios no cuentan) */
   var dest = G[clamp(Math.round(target), 0, N - 1)] || g;
   if (pn.classList.contains("on") && openU && !dest.u.some(function (u) { return key(u) === openU; })) closePn();

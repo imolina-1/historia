@@ -2,11 +2,11 @@
 # comun.css: lo que comparten. es.css: Historia de España. ar.css: Historia del Arte.
 import os
 def tok(pig,acc_l,acc_d,soft_l,soft_d,deep,ok_l,ok_d,extra_l='',extra_d=''):
-    L=f"""--pig:{pig};--pig-d:{deep};--foco:{pig};--bg:#fff;--paper:#fff;--paper2:#f1f1f1;--surface:#fff;--surface2:#f1f1f1;--ink:#000;--ink0:#000;--ink-soft:#000;--muted:#565656;--line:#d2d2d2;--line2:#000;
+    L=f"""--marca:{pig};--pig:{pig};--pig-d:{deep};--foco:{pig};--bg:#fff;--paper:#fff;--paper2:#f1f1f1;--surface:#fff;--surface2:#f1f1f1;--ink:#000;--ink0:#000;--ink-soft:#000;--muted:#565656;--line:#d2d2d2;--line2:#000;
   --accent:{acc_l};--accent-ink:#fff;--hl:{pig};--hl-ink:#fff;--green:{acc_l};--green-ink:#fff;--green-soft:{soft_l};--gold:{acc_l};--gold-soft:{soft_l};--gold-ink:{acc_l};--ochre:#8a5a00;
   --ok:{ok_l};--ok-soft:#dff0e4;--ko:#b3221b;--ko-soft:#fbe3e0;--blk:{deep};--blk-ink:#fff;--shadow:none;--hard:none;--r:3px;--pu-bar:{pig};--pu-hi:{pig};--pu-hi-ink:#fff;--pu-hi2:{acc_l};
   --serif:var(--sans);--display:var(--sans);--ui:var(--sans);--text:"Ibarra Real Nova",Georgia,serif;{extra_l}color-scheme:light"""
-    D=f"""--foco:{acc_d};--shadow:none;--hard:none;--hl:{pig};--hl-ink:#fff;--blk:{deep};--blk-ink:#fff;--pu-bar:{pig};--pu-hi:{pig};--pu-hi-ink:#fff;--bg:#151515;--paper:#151515;--paper2:#232323;--surface:#1d1d1d;--surface2:#292929;--ink:#f3f3f3;--ink0:#0c0c0c;--ink-soft:#f3f3f3;--muted:#b0b0b0;--line:#414141;--line2:#f3f3f3;
+    D=f"""--marca:{acc_d};--foco:{acc_d};--shadow:none;--hard:none;--hl:{pig};--hl-ink:#fff;--blk:{deep};--blk-ink:#fff;--pu-bar:{pig};--pu-hi:{pig};--pu-hi-ink:#fff;--bg:#151515;--paper:#151515;--paper2:#232323;--surface:#1d1d1d;--surface2:#292929;--ink:#f3f3f3;--ink0:#0c0c0c;--ink-soft:#f3f3f3;--muted:#b0b0b0;--line:#414141;--line2:#f3f3f3;
   --accent:{acc_d};--accent-ink:#000;--green:{acc_d};--green-ink:#000;--green-soft:{soft_d};--gold:{acc_d};--gold-soft:{soft_d};--gold-ink:{acc_d};--ochre:#e2b55a;--pu-hi2:{acc_d};
   --ok:{ok_d};--ok-soft:#1c3325;--ko:#ff9a8c;--ko-soft:#432320;{extra_d}color-scheme:dark"""
     return f""":root{{{L}}}

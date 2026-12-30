@@ -42,16 +42,18 @@ function list(V) {
   var k = ev(), L = epsOf(k), p = prog(L), by = {};
   L.forEach(function (e) { (by[e.tema] = by[e.tema] || []).push(e); });
   V.innerHTML = '<div class="vh"><h1>Temario</h1></div>' +
-    '<div class="tmtop"><div class="tmseg" role="group" aria-label="Evaluación">' + EV.map(function (e) { return '<button type="button" data-ev="' + e[0] + '" aria-pressed="' + (e[0] === k) + '">' + e[1] + "</button>"; }).join("") + "</div>" +
-    '<div class="tmpr"><span><b>' + p.d + "</b> de " + p.n + " dominados</span>" + bar(p) + "</div></div>" +
+ '<div class="tmtop"><div class="tmseg" role="group" aria-label="Evaluación">' + EV.map(function (e) { return '<button type="button" data-ev="' + e[0] + '" aria-pressed="' + (e[0] === k) + '">' + e[1] + "</button>"; }).join("") + "</div>" +
+    (p.s ? '<div class="tmpr"><span>' + (p.d ? "Dominas <b>" + p.d + "</b> de " + p.n : "Has empezado <b>" + p.s + "</b> de " + p.n) + "</span>" + bar(p) + "</div>" : "") + "</div>" +
     Object.keys(by).map(function (t) {
       var tt = TEMAS.find(function (x) { return x.n === +t; }), pp = prog(by[t]);
-      return '<section class="tmt ' + tt.bloque + '"><h2><span>Tema ' + t + "</span> " + esc(tt.nombre) + '<a class="lk" href="#taller?t=' + t + '">Hoja de repaso</a></h2><ul>' + by[t].map(function (e) {
+      return '<section class="tmt" id="tema' + t + '" style="' + tsty(+t) + '"><div class="tmi"><figure><a href="#temario?e=' + by[t][0].id + '" tabindex="-1" aria-hidden="true"><img src="' + tlam(+t) + '" alt="" loading="lazy" decoding="async"></a><figcaption>' + pieT(+t) + "</figcaption></figure><h2><span>Tema " + t + "</span> " + esc(tt.nombre) + '</h2><a class="lk" href="#taller?t=' + t + '">Hoja de repaso</a></div><ul>' + by[t].map(function (e) {
         var l = level(e.id), s = pauN(e.id);
-        return '<li><a href="#temario?e=' + e.id + '"><i class="lv l' + l + '" title="' + LVN[l] + '"></i><b>' + e.id + "</b><span>" + esc(e.nombre) + '<span class="sr">. ' + LVN[l] + "</span></span>" + (s.n ? '<em title="Convocatorias en las que ha salido desde 2018">' + s.n + "</em>" : "<em></em>") + "</a></li>";
+        return '<li><a href="#temario?e=' + e.id + '"><i class="lv l' + l + '" title="' + LVN[l] + '"></i><b>' + e.id + "</b><span>" + esc(e.nombre) + '<span class="sr">. ' + LVN[l] + "</span></span>" + (s.n ? "<em>" + s.n + (s.n === 1 ? " vez" : " veces") + "</em>" : "<em></em>") + "</a></li>";
       }).join("") + "</ul></section>";
     }).join("") +
-    '<p class="note tmley"><i class="lv l1"></i> visto <i class="lv l2"></i> en marcha <i class="lv l3"></i> dominado: escrito con un 60 % o más y con el test superado. A la derecha, las veces que ha salido en la PAU de Madrid desde 2018.</p>';
+    '<p class="note tmley"><i class="lv l1"></i> visto <i class="lv l2"></i> en marcha <i class="lv l3"></i> dominado: escrito con un 60 % o más y con el test superado. A la derecha, cuántas veces ha salido en la PAU de Madrid desde 2018.</p>';
+  V.style.cssText = tsty(+Object.keys(by)[0]);
+  $$("[data-id]", V).forEach(function (b) { b.onclick = function () { openDoc(b.dataset.id); }; });
   $$("[data-ev]", V).forEach(function (b) { b.onclick = function () { LS.set("ev", b.dataset.ev); list(V); }; });
 }
 
@@ -61,10 +63,11 @@ function tick(id, m) { var p = P(id), v = m === "rec" ? p.r : m === "test" ? p.q
 function to(id, m) { page($("#v-temario"), id, m); scrollTo({ top: 0 }); }
 function page(V, id, m) {
   var e = EPM[id], x = T[id], tt = TEMAS.find(function (t) { return t.n === e.tema; }), h = how(e), s = pauN(id), L = ids(), i = L.indexOf(id);
+  V.style.cssText = tsty(e.tema);
   mode = m && MODES.some(function (z) { return z[0] === m; }) ? m : "est"; clearInterval(tm);
   if (!P(id).v) put(id, { v: Date.now() });
   V.innerHTML = '<nav class="tmnav" aria-label="Epígrafes"><a href="#temario">Temario</a><span>' + (i ? '<a href="#temario?e=' + L[i - 1] + '" aria-label="Epígrafe anterior, ' + L[i - 1] + '">Anterior</a>' : "") + (i < L.length - 1 ? '<a href="#temario?e=' + L[i + 1] + '" aria-label="Epígrafe siguiente, ' + L[i + 1] + '">Siguiente</a>' : "") + "</span></nav>" +
-    '<header class="tmhd ' + e.bloque + '"><span class="tmk">Tema ' + e.tema + ". " + esc(tt.nombre) + "</span><h1><b>" + id + "</b> " + esc(e.nombre) + "</h1><p>" + h.t + "." + (s.n ? ' <button type="button" class="lnk" id="tmrad">Ha salido en ' + s.n + (s.n === 1 ? " convocatoria" : " convocatorias") + " desde 2018</button>" : "") + "</p></header>" +
+    '<header class="tmhd"><img src="' + tlam(e.tema) + '" alt="" decoding="async"><div><span class="tmk">Tema ' + e.tema + ". " + esc(tt.nombre) + "</span><h1><b>" + id + "</b> " + esc(e.nombre) + "</h1><p>" + h.t + "." + (s.n ? ' <button type="button" class="lnk" id="tmrad">Ha salido en ' + s.n + (s.n === 1 ? " convocatoria" : " convocatorias") + " desde 2018</button>" : "") + "</p></div></header>" +
     '<div class="tmtabs" role="tablist">' + MODES.map(function (z) { return '<button type="button" role="tab" data-m="' + z[0] + '" aria-selected="' + (z[0] === mode) + '">' + z[1] + tick(id, z[0]) + "</button>"; }).join("") + '</div><div id="tmb"></div>';
   var r = $("#tmrad"); if (r) r.onclick = function () { pauOpen(id); };
   $$("[data-m]", V).forEach(function (b) { b.onclick = function () { stopSpeak(); page(V, id, b.dataset.m); }; });
@@ -73,19 +76,20 @@ function page(V, id, m) {
 function refreshTabs(id) { $$("#v-temario [data-m]").forEach(function (b) { var z = MODES.find(function (m) { return m[0] === b.dataset.m; }); b.innerHTML = z[1] + tick(id, z[0]); }); }
 
 /* estudiar */
-function points(x) { return '<ol class="tmp">' + x.p.map(function (p) { return "<li><h3>" + esc(p[0]) + "</h3><p>" + esc(p[1]) + "</p></li>"; }).join("") + "</ol>"; }
+/* pl: fuentes del epígrafe con imagen; se intercalan tras el segundo y el quinto punto, como en un libro */
+function points(x, pl) { pl = pl || []; return '<ol class="tmp">' + x.p.map(function (p, i) { var d = i === 1 ? pl[0] : i === 4 ? pl[1] : null; return "<li><h3>" + esc(p[0]) + "</h3><p>" + esc(p[1]) + "</p>" + (d ? '<figure class="lm"><button type="button" data-doc="' + d.id + '"><img src="' + dth(d.imgs[0].f) + '" alt="" loading="lazy" decoding="async"></button><figcaption>' + esc(d.titulo) + "</figcaption></figure>" : "") + "</li>"; }).join("") + "</ol>"; }
 function study(B, id, x, e) {
   var ds = DOCS.filter(function (d) { return d.ep === id; }), ps = PEOPLE.filter(function (p) { return p.eps.indexOf(id) >= 0; }), qs = window.pauList ? pauList(id) : [];
   var uq = {}; qs.forEach(function (q) { var k = N(q.s).replace(/[^a-z0-9]+/g, " ").trim(); (uq[k] = uq[k] || { s: q.s, l: [] }).l.push(q.l); }); qs = Object.keys(uq).map(function (k) { return uq[k]; });
   var sec = function (h, c) { return "<section><h2>" + h + "</h2>" + c + "</section>"; };
   B.innerHTML = '<div class="tmc"><div class="tmm"><div class="tmx"><small>Para abrir la respuesta</small><p>' + esc(x.x) + "</p></div>" +
-    '<div class="row tmac"><button class="btn small" id="tme" type="button" aria-pressed="false">Ver solo el esquema</button><button class="btn small" id="tmv" type="button">Escuchar</button><button class="btn small" id="tmi" type="button">Imprimir</button></div>' + points(x) +
+    '<div class="row tmac"><button class="btn small" id="tme" type="button" aria-pressed="false">Ver solo el esquema</button><button class="btn small" id="tmv" type="button">Escuchar</button><button class="btn small" id="tmi" type="button">Imprimir</button></div>' + points(x, ds.filter(function (d) { return d.imgs && d.imgs.length; }).sort(function (a, b) { return /mapa|gr[aá]f/i.test(a.tipo + a.titulo) - /mapa|gr[aá]f/i.test(b.tipo + b.titulo); })) +
     '<div class="tmo"><b>Ojo</b><p>' + esc(x.o) + '</p></div><div class="row"><button class="btn primary" type="button" data-rec>Recordar sin mirar</button></div></div>' +
     '<aside class="tms">' + sec("Fechas", '<dl class="tmf">' + x.f.map(function (f) { return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("") + "</dl>") +
     sec("Conceptos", '<dl class="tmv">' + x.v.map(function (f) { return "<dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd>"; }).join("") + "</dl>") +
     (qs.length ? sec("Así lo han preguntado", '<ul class="tmq">' + qs.slice(0, 5).map(function (q) { return "<li>" + esc(q.s) + " <small>" + esc(q.l.slice(0, 4).join(", ")) + (q.l.length > 4 ? " y " + (q.l.length - 4) + " más" : "") + "</small></li>"; }).join("") + "</ul>") : "") +
-    (ds.length ? sec("Documentos", '<div class="tmd">' + ds.slice(0, 8).map(function (d) { return '<button type="button" data-doc="' + d.id + '"><small>' + (d.kind === "texto" ? "Texto" : esc((d.tipo || "Fuente").replace(/ \(.*/, ""))) + "</small>" + esc(d.titulo) + "</button>"; }).join("") + "</div>" + (ds.length > 8 ? '<button type="button" class="lnk" id="tmall">Ver todos los del tema</button>' : "")) : "") +
-    (ps.length ? sec("Personajes", '<p class="tmpp">' + ps.slice(0, 14).map(function (p) { return '<button type="button" data-per="' + p.id + '">' + esc(clean(p.nombre)) + "</button>"; }).join("") + "</p>") : "") + "</aside></div>";
+    (ds.length ? sec("Documentos", '<div class="tmd">' + ds.slice(0, 8).map(function (d) { return '<button type="button" data-doc="' + d.id + '">' + (d.imgs && d.imgs.length ? '<img src="' + dth(d.imgs[0].f) + '" alt="" loading="lazy" decoding="async">' : '<i class="tq" aria-hidden="true">«</i>') + '<span><small>' + (d.kind === "texto" ? "Texto" : esc((d.tipo || "Fuente").replace(/ \(.*/, ""))) + "</small>" + esc(d.titulo) + "</span></button>"; }).join("") + "</div>" + (ds.length > 8 ? '<button type="button" class="lnk" id="tmall">Ver todos los del tema</button>' : "")) : "") +
+    (ps.length ? sec("Personajes", '<ul class="tmpp">' + ps.slice(0, 12).map(function (p) { return '<li><button type="button" data-per="' + p.id + '"><span class="ret">' + (p.img ? '<img src="' + cimg(p.img) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : "") + "</span>" + esc(clean(p.nombre)) + "</button></li>"; }).join("") + "</ul>") : "") + "</aside></div>";
   $("#tme").onclick = function () { var o = B.classList.toggle("esq"); this.setAttribute("aria-pressed", o); this.textContent = o ? "Ver el texto completo" : "Ver solo el esquema"; };
   $("#tmv").onclick = function () { speakText(e.nombre + ". " + x.x + " " + x.p.map(function (p) { return p[0] + ". " + p[1]; }).join(" "), this); };
   $("#tmi").onclick = function () { printEp(id); };
@@ -217,7 +221,10 @@ function write(B, id, x, e) {
 /* ---------- para el resto de la web ---------- */
 window.renderTemario = function (qs) {
   var V = $("#v-temario"), q = new URLSearchParams(qs || ""), e = q.get("e"); clearInterval(tm);
-  if (e && T[e] && EPM[e]) page(V, e, q.get("m")); else list(V);
+  if (e && T[e] && EPM[e]) { page(V, e, q.get("m")); return; }
+  var t = +q.get("t"), pe = t && ["Evaluación 1", "Evaluación 2", "Evaluación 3"].filter(function (k) { return D.presets[k].indexOf(t) >= 0; })[0];
+  if (pe && D.presets[ev()].indexOf(t) < 0) LS.set("ev", pe);
+  list(V); if (t) setTimeout(function () { var x = $("#tema" + t); if (x) x.scrollIntoView({ block: "start" }); }, 60);
 };
 window.TEMA = {
   data: T, evs: EV, ev: ev, level: level, next: next, prog: prog, epsOf: epsOf, bar: bar, grade: grade, mark: mark, gradeHTML: gradeHTML, wireGrade: wireGrade, f1: f1,

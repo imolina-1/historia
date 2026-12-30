@@ -10,10 +10,10 @@ addEventListener("error",function(e){show((e.message||"error")+" · "+((e.filena
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/archivo-latin-wdth-normal.woff2">
 
 <script defer src="temario-data.js"></script><script defer src="temario.js"></script><script defer src="mundo.js"></script><script defer src="anyo.js"></script><script defer src="pau.js"></script><script defer src="linea.js"></script>
-<script>window.PULSO_CFG={b:"es",api:"https://historiapau.pages.dev/api/lb",link:"#clasif",xp:function(){return typeof totalXP==="function"?totalXP():0},temas:function(){return(typeof TEMAS!=="undefined"?TEMAS:[]).map(function(t){return{n:t.n,name:t.nombre}})}}</script><script src="pulso.js"></script>
+<script>window.PULSO_CFG={b:"es",api:"https://historiapau.pages.dev/api/lb",link:"#clasif",xp:function(){return typeof totalXP==="function"?totalXP():0},temas:function(){return(typeof TEMAS!=="undefined"?TEMAS:[]).map(function(t){return{n:t.n,name:t.nombre}})},color:function(n){return TCOL[n]}}</script><script src="pulso.js"></script>
 <script>try{const t=JSON.parse(localStorage.getItem("hde2_theme")||"null");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#a1241c">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#151515">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Historia PAU">
 <script>try{if(JSON.parse(localStorage.getItem("hde2_legible")))document.documentElement.classList.add("legible")}catch(e){}</script>
 <meta name="description" content="Textos, fuentes históricas, personajes, exámenes y juegos para estudiar Historia de España de 2.º de Bachillerato (PAU Madrid).">
@@ -30,7 +30,7 @@ addEventListener("error",function(e){show((e.message||"error")+" · "+((e.filena
     <button type="button" class="nv" data-v="temario">Temario</button>
     <div class="nv-i"><button type="button" class="nv nv-g" aria-haspopup="true" aria-expanded="false">Documentos<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 3.5 3 3 3-3"/></svg></button><div class="nv-m" role="menu"><button type="button" role="menuitem" data-v="textos">Textos</button><button type="button" role="menuitem" data-v="fuentes">Fuentes históricas</button><button type="button" role="menuitem" data-v="personajes">Personajes</button><button type="button" role="menuitem" data-v="linea">Línea del tiempo</button></div></div>
     <div class="nv-i"><button type="button" class="nv nv-g" aria-haspopup="true" aria-expanded="false">Examen<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 3.5 3 3 3-3"/></svg></button><div class="nv-m" role="menu"><button type="button" role="menuitem" data-v="examenes">Examen completo</button><button type="button" role="menuitem" data-v="simulacro">Comentario de documento</button><button type="button" role="menuitem" data-v="radar">Radar PAU</button><button type="button" role="menuitem" data-v="taller">Hojas de repaso</button></div></div>
-    <div class="nv-i"><button type="button" class="nv nv-g" aria-haspopup="true" aria-expanded="false">Juegos<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 3.5 3 3 3-3"/></svg></button><div class="nv-m" role="menu"><button type="button" role="menuitem" data-v="juegos">Partidas</button><button type="button" role="menuitem" data-v="album">Álbum</button><button type="button" role="menuitem" data-v="clasif">Clasificación</button></div></div>
+    <div class="nv-i"><button type="button" class="nv nv-g" aria-haspopup="true" aria-expanded="false">Juegos<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 3.5 3 3 3-3"/></svg></button><div class="nv-m" role="menu"><button type="button" role="menuitem" data-v="juegos">Partidas</button><button type="button" role="menuitem" data-v="album">Álbum</button><button type="button" role="menuitem" data-v="clasif">La clase</button></div></div>
     <button type="button" class="nv" data-v="estudio">Mi estudio</button>
   </nav>
   <div class="tools">
@@ -116,13 +116,13 @@ addEventListener("error",function(e){show((e.message||"error")+" · "+((e.filena
    <h2>Mapas</h2><p>La costa procede de Natural Earth (dominio público). Las divisiones políticas son un esquema de elaboración propia.</p>
    <h2>Textos</h2><p>Los textos históricos se reproducen con fines educativos; cada ficha indica su procedencia cuando se conoce.</p>
    <h2>Tus datos</h2><p>No hay cuentas, cookies ni analítica. Tu progreso, tus notas y tus exámenes se guardan solo en tu navegador. Si quieres llevártelos a otro dispositivo, usa «Descargar copia» en Mi estudio. La única excepción es la clasificación, que es voluntaria: si entras, se publican solo tus cifras de estudio (puntos, racha, cromos) con un identificador aleatorio, sin nombre, alias ni grupo. Puedes salir cuando quieras y tu fila se borra.</p>
-   <p>Además, la web suma de forma anónima unos contadores (sobres abiertos, preguntas respondidas, minutos de estudio) para mostrar «Entre todos». Una vez por semana se suma también el tramo de XP de tu dispositivo para calcular «Tu sitio en la clase». Nada de esto lleva identificador ni se puede asociar a una persona, y puedes desactivarlo con el botón «No contar mi actividad» de esa sección.</p>
+   <p>Además, la web suma de forma anónima unos contadores (sobres abiertos, preguntas respondidas, minutos de estudio) para mostrar «La clase en cifras». Una vez por semana se suma también el tramo de XP de tu dispositivo para calcular «Tu sitio en la clase». Nada de esto lleva identificador ni se puede asociar a una persona, y puedes desactivarlo con el botón «No contar mi actividad» de esa sección.</p>
    <h2>Compartir</h2><p><button class="btn" type="button" id="shf2">Compartir con QR</button></p>
   </div>
 </section>
 
 </main>
-<footer class="foot"><div class="wrap foot-in"><svg class="foot-mk" viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z" fill="currentColor"/></svg><p>Historia de España, 2.º de Bachillerato <i aria-hidden="true">/</i> <a href="#acerca">Créditos y derechos</a> <i aria-hidden="true">/</i> © 2026 Iván Molina Rincón <i aria-hidden="true">/</i> <button type="button" id="shf">Compartir con QR</button></p></div></footer>
+<footer class="foot"><div class="wrap foot-in"><svg class="foot-mk" viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z" fill="currentColor"/></svg><p>Historia de España, 2.º de Bachillerato <i aria-hidden="true">/</i> <a href="#acerca">Créditos y derechos</a> <i aria-hidden="true">/</i> La hace Iván Molina Rincón, profesor de Historia <i aria-hidden="true">/</i> <button type="button" id="shf">Compartir con QR</button></p></div></footer>
 <dialog id="dlg" aria-label="Detalle"><div class="dwrap"><button class="dx" id="dx" aria-label="Cerrar">✕</button><div id="dh"></div><div id="db"></div></div></dialog>
 <dialog id="vw" aria-label="Visor de imagen"><div class="vwin"><div class="vtop"><div class="vtitle" id="vt"></div><div class="vtools"><span id="vcount"></span><button id="vprev" aria-label="Imagen anterior" hidden>‹</button><button id="vnext" aria-label="Imagen siguiente" hidden>›</button><button id="vzo" aria-label="Alejar">−</button><button id="vz1" aria-label="Tamaño real">100 %</button><button id="vzi" aria-label="Acercar">+</button><button id="vzf" aria-label="Ajustar a la pantalla">Ajustar</button><button id="vcl" aria-label="Cerrar">✕</button></div></div><div class="vstage" id="vs"><img id="vi" alt="" draggable="false"></div><div><div class="vcap" id="vc"></div><div class="vhint">Rueda o pellizco para el zoom, arrastra para moverte, doble clic para acercar, ←/→ para cambiar de imagen</div></div></div></dialog>
 <button id="toTop" type="button" aria-label="Volver arriba" title="Volver arriba"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -234,7 +234,7 @@ function claveHTML(d){
   if(c.ampliar)h+=`<p><b>${esc(c.ampliar.split(":")[0])}.</b> ${esc(c.ampliar.replace(/^[^:]*:\s*/,""))}</p>`;
   return h||"<p>Sin clave.</p>";
 }
-function openDlg(head,body){const dl=$("#dlg");dl.classList.remove("rdr","wide","solo");$("#dh").innerHTML=head;$("#db").innerHTML=body;if(!dl.open)dl.showModal();$(".dwrap").scrollTop=0}
+function openDlg(head,body,t){const dl=$("#dlg");dl.style.cssText=t?tsty(t):"";dl.classList.remove("rdr","wide","solo");$("#dh").innerHTML=head;$("#db").innerHTML=body;if(!dl.open)dl.showModal();$(".dwrap").scrollTop=0}
 function openDoc(id){
   const d=DOCM[id];if(!d)return;const ep=EPM[d.ep];
   const qs=d.kind==="texto"?["Ideas principales y secundarias del texto.","Contexto histórico e importancia del documento.",stem(d.cuestion).replace(/^Explique: /,"")]:["Contenidos principales de la fuente.","Contexto histórico e importancia de la fuente.",stem(d.cuestion).replace(/^Explique: /,"")];
@@ -247,7 +247,7 @@ function openDoc(id){
    <details class="clave"><summary>Ver la clave de corrección</summary>${claveHTML(d)}</details>
    ${studyHTML(d)}
    ${ps.length?`<p class="note" style="margin-top:12px">Personajes: ${ps.slice(0,8).map(p=>`<a href="#" data-p="${p.id}">${esc(p.nombre)}</a>`).join(", ")}</p>`:""}
-   <p style="margin-top:12px"><button class="btn primary" id="dprac">Practicar este documento</button></p>`);
+   <p style="margin-top:12px"><button class="btn primary" id="dprac">Practicar este documento</button></p>`,d.tema);
   $("#dprac").onclick=()=>{$("#dlg").close();startSim(id)};
   touchDoc(id);wireStudy(id);renderMyStrip();
   $$("[data-p]",$("#db")).forEach(a=>a.onclick=e=>{e.preventDefault();openPers(a.dataset.p)});
@@ -271,7 +271,7 @@ function openPers(id){
     ${docs.length?`<h3 style="margin:16px 0 4px">Documentos relacionados</h3><ul class="ul">${docs.slice(0,8).map(d=>`<li><button class="lk" type="button" data-d="${d.id}">${esc(d.titulo)}</button></li>`).join("")}</ul>`:""}
     <div class="row" style="margin-top:16px"><button class="btn primary" id="ptl2" type="button">Ver en la línea del tiempo</button>
     <a class="btn" target="_blank" rel="noopener" href="${wk}">Wikipedia</a>
-    ${ARTE_X[p.id]?`<a class="btn" target="_blank" rel="noopener" href="${ARTE_URL}#a-${p.id}">Historia del Arte</a>`:""}${p.rah?`<a class="btn" target="_blank" rel="noopener" href="https://historia-hispanica.rah.es/biografias/${p.rah}">Real Academia de la Historia</a>`:""}</div>`);
+    ${ARTE_X[p.id]?`<a class="btn" target="_blank" rel="noopener" href="${ARTE_URL}#a-${p.id}">Historia del Arte</a>`:""}${p.rah?`<a class="btn" target="_blank" rel="noopener" href="https://historia-hispanica.rah.es/biografias/${p.rah}">Real Academia de la Historia</a>`:""}</div>`,p.tema);
   $("#ptl2").onclick=()=>{$("#dlg").close();lineaIr({k:"p"+p.id})};
   $$("[data-d]",$("#db")).forEach(b=>b.onclick=()=>openDoc(b.dataset.d));
 }
@@ -552,8 +552,8 @@ function renderEstudio(){
   V.innerHTML=`<div class="vh"><h1>Mi estudio</h1></div>
   <section class="s"><h2>Hasta el examen</h2><div id="plx0"></div></section>
   <section class="s"><h2>Tarjetas</h2><div class="line"><p>${due?`Hoy tocan <b>${due}</b>.`:"Hoy no hay ninguna pendiente. Puedes adelantar."}</p><button class="btn primary" id="rgo" type="button">Repasar 12</button></div></section>
-  <section class="s"><h2>Temario</h2><table class="tt"><thead><tr><th scope="col">Tema</th><th scope="col">Epígrafes dominados</th><th scope="col">Documentos vistos</th></tr></thead><tbody>${TEMAS.map(t=>{const p=window.TEMA?TEMA.prog(EPS.filter(e=>e.tema===t.n)):{d:0,n:0},ds=DOCS.filter(d=>d.tema===t.n),v=ds.filter(d=>pgOf(d.id).n>0).length;
-    return `<tr><th scope="row"><button class="lk" type="button" data-t="${t.n}"><i>${t.n}</i>${esc(t.nombre)}</button></th><td class="${p.d?"":"z"}">${p.d} de ${p.n}</td><td class="${v?"":"z"}">${v} de ${ds.length}</td></tr>`}).join("")}</tbody></table></section>
+  <section class="ss"><h2>Tu temario</h2><ul class="mit">${TEMAS.map(t=>{const p=window.TEMA?TEMA.prog(EPS.filter(e=>e.tema===t.n)):{d:0,s:0,n:1},ds=DOCS.filter(d=>d.tema===t.n),v=ds.filter(d=>pgOf(d.id).n>0).length,tx=[p.d?`${p.d} de ${p.n} dominados`:p.s?`${p.s} de ${p.n} empezados`:"",v?`${v} ${v===1?"documento":"documentos"}`:""].filter(Boolean).join(", ");
+    return `<li style="${tsty(t.n)}"><a href="#temario?t=${t.n}"><img src="${tlam(t.n)}" alt="" loading="lazy" decoding="async"><span><b>${t.n}. ${esc(t.nombre)}</b><small>${tx||"Sin empezar"}</small>${TEMA.bar(p)}</span></a></li>`}).join("")}</ul></section>
   ${L.length?`<section class="s"><h2>Marcado</h2><div class="cols">${L.map(li).join("")}</div></section>`:""}
   ${ST.hist.length?`<section class="s"><h2>Comentarios</h2><ul class="rows">${ST.hist.slice(0,6).map(x=>`<li><span>${esc(x.t)}</span><small>${esc(x.f)}</small><b>${x.tot.toFixed(1).replace(".",",")} de 4</b></li>`).join("")}</ul></section>`:""}
   ${statsHTML()}
@@ -701,12 +701,11 @@ const BADGES=[
  ["cl","✨","Cromo legendario","Consigue un cromo legendario.",s=>[s.legs,1]]
 ].map(b=>({id:b[0],ic:b[1],n:b[2],d:b[3],f:b[4]}));
 let BTM=null;
-const RK_IC=["🪶","📜","🗄","🧭","🔍","🏺","🎓","🏛"];
 function rankUp(){const g=G(),r=rank();if(g.rk==null){g.rk=r.i;LS.set("state",ST);return}if(r.i<=g.rk)return;
   const prev=RANKS[g.rk][1];g.rk=r.i;LS.set("state",ST);rkShow(r,prev)}
 function rkShow(r,prev){
   let dl=$("#rku");if(!dl){dl=document.createElement("dialog");dl.id="rku";dl.className="rku";dl.setAttribute("aria-label","Nuevo rango");document.body.appendChild(dl)}
-  dl.innerHTML=`<div class="rkw"><div class="rkr" aria-hidden="true"><span>${RK_IC[r.i]}</span></div><p class="eyebrow" style="margin:0">Nuevo rango</p><h2>${esc(r.name)}</h2>${prev?`<p class="rkf">${esc(prev)} <span aria-hidden="true">→</span> <b>${esc(r.name)}</b></p>`:""}<p class="note">${r.xp} XP${r.next?`, faltan ${r.next-r.xp} para «${esc(r.nname)}»`:", rango máximo"}</p><div class="row" style="justify-content:center"><button class="btn primary" id="rkok" type="button">Seguir</button><button class="btn" type="button" data-sharep>Compartir</button></div></div>`;
+  dl.innerHTML=`<div class="rkw"><p>Nuevo rango</p><h2>${esc(r.name)}</h2></div><div class="rkb"><p>${nf(r.xp)} puntos.${r.next?` Te faltan ${nf(r.next-r.xp)} para ser ${esc(r.nname)}.`:" Es el rango más alto."}</p><div class="row"><button class="btn primary" id="rkok" type="button">Seguir</button><button class="btn" type="button" data-sharep>Compartir</button></div></div>`;
   dl.onclose=()=>{if((location.hash||"").slice(1)==="juegos")renderJuegos()};
   $("#rkok").onclick=()=>dl.close();if(!dl.open)dl.showModal();$("#rkok").focus({preventScroll:true});
   fxConfetti(dl);try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}
@@ -734,6 +733,8 @@ function temaOpts(real,r){
   const same=TEMAS.filter(t=>t.n!==real&&per(t.n)===per(real)),other=TEMAS.filter(t=>t.n!==real&&per(t.n)!==per(real));
   const ds=shuffle(same,r).slice(0,2).concat(shuffle(other,r).slice(0,3)).slice(0,3);
   return shuffle([{t:temaLbl(real),ok:1},...ds.map(t=>({t:temaLbl(t.n),ok:0}))],r)}
+/* propaganda y víctimas: se estudian en su epígrafe, no sirven de adorno ni de fuente del día */
+const NODECO=new Set("C64 C73 C76 C77 C80 C81 C82 C83 C84 C91 B72 B75 B77 B50".split(" "));
 const withImg=()=>DOCS.filter(d=>d.kind==="fuente"&&d.imgs&&d.imgs.length);
 const sentOf=(d,r)=>{const ss=d.paras.flatMap(p=>splitS(p)).map(s=>s.trim()).filter(s=>s.length>=70&&s.length<=300);return ss.length?pick(ss,r):null};
 function qDetective(r,full){
@@ -940,7 +941,7 @@ const GAMES={
  ord:{n:"Ordena la historia",ic:"⏳",d:"Cinco hitos desordenados: ponlos en su sitio.",mx:30,make:r=>Array.from({length:3},()=>qOrdena(r))},
  linea:{n:"Línea del tiempo",ic:"📏",d:"Sitúa cada hecho en la regla antes de que se acabe el tiempo.",mx:50,make:r=>shuffle(lnWins(),r).slice(0,5).map(g=>qLinea(r,g))},
  causa:{n:"Causa y consecuencia",ic:"🔗",d:"Une cada hecho con lo que provocó.",mx:30,make:r=>shuffle([...new Set(CAUS.map(x=>x[0]))],r).slice(0,3).map(t=>qCausa(r,t))}};
-function dailyDoc(n=dayNum()){const r=rng(n*7919+13);return pick(withImg(),r)}
+function dailyDoc(n=dayNum()){const r=rng(n*7919+13);return pick(withImg().filter(d=>!NODECO.has(d.id)),r)}
 function dailyQs(n=dayNum()){const r=rng(n*7919+17),d=dailyDoc(n),q1=qDetective(r,true);q1.doc=d;
   const im=d.imgs[0];q1.media=()=>`<div class="fig" style="margin:4px 0"><img src="${im.f}" alt="" loading="lazy" decoding="async"></div>`;q1.opts=temaOpts(d.tema,r);q1.hints=[];q1.extra=[];q1.tag="Fuente del día";q1.why=`<b>${esc(d.id)}. ${esc(d.titulo)}</b>. Epígrafe ${esc(d.ep)}, tema ${d.tema}.`;q1.open=d.id;q1.full=true;
   q1.hints.push(()=>{q1.extra.push(`Tipo de fuente: ${d.tipo}`);return"Tipo de fuente"});
@@ -1069,15 +1070,22 @@ function gmEnd(){
 /* ---------- v7: vista Juegos ---------- */
 function renderJuegos(){
   const V=$("#v-juegos");if(!V)return;
-  const g=G(),r=rank(),pct=r.next?Math.round((r.xp-r.from)/(r.next-r.from)*100):100;
+  const g=G(),r=rank(),pct=r.next?Math.round((r.xp-r.from)/(r.next-r.from)*100):100,R=Math.random;
   const dd=g.daily[dayKeyN(dayNum())],ww=g.weekly["S"+WKN()],s=gstats(),got=BADGES.filter(b=>g.badges[b.id]);
   const best=k=>g.log.filter(e=>e.k===k).reduce((m,e)=>Math.max(m,e.pts),0);
-  const it=(k,n,d,rt)=>`<li><button type="button" data-gm="${k}"><b>${n}</b><span>${d}</span><em>${rt}</em></button></li>`;
+  /* cada juego enseña una muestra de sí mismo, distinta cada vez */
+  const IM=withImg().filter(d=>!NODECO.has(d.id)&&!/mapa|gráf|plano/i.test(d.tipo||"")),fd=dailyDoc(),d1=pick(IM,R),tx=pick(DOCS.filter(d=>d.kind==="texto"),R),pj=pick(PEOPLE.filter(p=>p.img&&!/^http/.test(p.img)),R),p3=shuffle(PEOPLE.filter(p=>p.img&&!/^http/.test(p.img)),R).slice(0,3),y3=shuffle(EVS.filter(e=>e.y>1400),R).slice(0,3),ca=pick(CAUS.filter(c=>c[1].length<64),R),el=pick(EVS.filter(e=>e.y>1500&&e.t.length<40),R);
+  const im=f=>`<img src="${dth(f)}" alt="" loading="lazy" decoding="async">`;
+  const MU={det:`<span class="jv zm" style="--z:${(R()*60+20).toFixed(0)}% ${(R()*50+20).toFixed(0)}%">${im(d1.imgs[0].f)}</span>`,texto:`<span class="jv tx"><i>${esc((tx.paras||[""])[0].replace(/^[^A-Za-zÁÉÍÓÚÑ¿¡«]+/,"").slice(0,240))}</i></span>`,quien:`<span class="jv bl">${im(pj.img)}<u>?</u></span>`,lodijo:`<span class="jv ld">${p3.map(p=>im(p.img)).join("")}</span>`,ord:`<span class="jv od">${y3.map(e=>`<i>${esc(e.t)}</i>`).join("")}</span>`,linea:`<span class="jv ln"><i>${esc(el.t)}</i><u></u></span>`,causa:`<span class="jv cc"><i>${esc(ca[1])}</i><i>?</i></span>`};
+  const li=(k,n,d,vis,rt)=>`<li><button type="button" data-gm="${k}">${vis}<b>${n}</b><span>${d}</span>${rt?`<em>${rt}</em>`:""}</button></li>`;
+  const next=BADGES.filter(b=>!g.badges[b.id]).map(b=>{const[c,t]=b.f(s);return{b,c:Math.min(c,t),t,p:Math.min(1,c/t)}}).sort((x,y)=>y.p-x.p),bd=(b,c,t)=>`<li class="${t?"":"on"}"><b>${esc(b.n)}</b><span>${esc(b.d)}</span>${t?`<span class="pbar"><i style="width:${Math.round(c/t*100)}%"></i></span><small>${c} de ${t}</small>`:""}</li>`;
   V.innerHTML=`<div class="vh"><h1>Partidas</h1></div>
-  <section class="s"><h2>${esc(r.name)}</h2><div><div class="line"><p>${r.xp} XP${r.next?`. Con ${r.next} serás ${esc(r.nname)}.`:". Has llegado al último rango."}</p><button class="btn" type="button" data-sharep>Compartir mi perfil</button></div><div class="pbar" role="progressbar" aria-label="Hasta el siguiente rango" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div></div></section>
-  <section class="s"><h2>Con toda la clase</h2><ul class="gml">${dd!=null?`<li><p><b>Fuente del día</b><span>Mañana hay otra.</span><em>${dd} de 20</em></p></li>`:it("daily","Fuente del día","Dos preguntas sobre una imagen","hasta 20")}${ww!=null?`<li><p><b>Reto semanal</b><span>El lunes hay otro.</span><em>${ww} de 100</em></p></li>`:it("weekly","Reto semanal","Diez preguntas mezcladas","hasta 100")}</ul></section>
-  <section class="s"><h2>Por tu cuenta</h2><ul class="gml">${Object.entries(GAMES).map(([k,x])=>{const b=best(k);return it(k,x.n,x.d,b?`${b} de ${x.mx}`:`hasta ${x.mx}`)}).join("")}</ul></section>
-  <section class="s"><h2>Insignias</h2><div><p>${got.length?`${got.length} de ${BADGES.length}: ${got.map(b=>esc(b.n)).join(", ")}.`:`Ninguna todavía, de ${BADGES.length}.`}</p><details class="more"><summary>Cómo se consiguen</summary><div class="more-b"><ul class="rows">${BADGES.filter(b=>!g.badges[b.id]).map(b=>{const[c,t]=b.f(s);return `<li><span><b>${esc(b.n)}.</b> ${esc(b.d)}</span><small>${Math.min(c,t)} de ${t}</small></li>`}).join("")}</ul></div></details></div></section>`;
+  <div class="rgo"><div><p>Tu rango</p><h2>${esc(r.name)}</h2></div><div><p>${r.xp?`${nf(r.xp)} puntos. `:""}${r.next?`Con ${nf(r.next)} serás ${esc(r.nname)}.`:"Has llegado al último rango."}</p><div class="pbar" role="progressbar" aria-label="Hasta el siguiente rango" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div></div><button class="btn" type="button" data-sharep>Compartir mi perfil</button></div>
+  <section class="ss"><h2>Con toda la clase</h2><ul class="jgs dos2">
+   ${dd!=null?`<li><p><span class="jv">${im(fd.imgs[0].f)}</span><b>Fuente del día</b><span>Mañana hay otra.</span><em>${dd} de 20</em></p></li>`:li("daily","Fuente del día","Dos preguntas sobre esta imagen, la misma para todos.",`<span class="jv">${im(fd.imgs[0].f)}</span>`)}
+   ${ww!=null?`<li><p><span class="jv wk"><i>10</i></span><b>Reto semanal</b><span>El lunes hay otro.</span><em>${ww} de 100</em></p></li>`:li("weekly","Reto semanal","Diez preguntas mezcladas. Cambia cada lunes.",`<span class="jv wk"><i>10</i></span>`)}</ul></section>
+  <section class="ss"><h2>Por tu cuenta</h2><ul class="jgs">${Object.entries(GAMES).map(([k,x])=>{const b=best(k);return li(k,x.n,x.d,MU[k],b?`Tu mejor marca, ${b} de ${x.mx}`:"")}).join("")}</ul></section>
+  <section class="ss"><h2>Insignias${got.length?` <small>${got.length} de ${BADGES.length}</small>`:""}</h2><ul class="ins">${got.map(b=>bd(b)).join("")}${next.slice(0,got.length?4:8).map(x=>bd(x.b,x.c,x.t)).join("")}</ul>${next.length>8?`<details class="more"><summary>Ver todas</summary><div class="more-b"><ul class="ins">${next.slice(got.length?4:8).map(x=>bd(x.b,x.c,x.t)).join("")}</ul></div></details>`:""}</section>`;
   $$("[data-gm]",V).forEach(b=>b.onclick=()=>gmStart(b.dataset.gm))}
 
 /* ---------- v12: Álbum de la Historia (cromos de personajes y sobres) ---------- */
@@ -1355,8 +1363,8 @@ function renderAlbum(){
   const L=CARDS.filter(p=>(!ALF.e||(ALF.e==="si"?own[p.id]:!own[p.id]))&&(!ALF.r||alRar(p)==ALF.r)&&(!ALF.c||p.cat===ALF.c));
   const groups=TEMAS.map(t=>{const all=CARDS.filter(p=>p.tema===t.n),got=all.filter(p=>own[p.id]).length,sh=L.filter(p=>p.tema===t.n).sort((x,y)=>alN(x.id)-alN(y.id));return{t,all:all.length,got,sh}}).filter(g=>g.sh.length);
   V.innerHTML=`<div class="vh"><h1>Álbum</h1></div>
-  <div class="alsum"><div class="al1"><div class="big">${k}<small>/ ${tot} cromos</small></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${k}"><i style="width:${(k/tot*100).toFixed(1)}%"></i></div>
-    <div class="rars"><span><b>${c1}/${t1}</b><span class="s">★</span> comunes</span><span><b>${c2}/${t2}</b><span class="s">★★</span> raras</span><span><b>${c3}/${t3}</b><span class="s">★★★</span> legendarias</span></div></div>
+  <div class="alsum"><div class="al1"><p class="gr"><b>${k}</b> de ${tot} cromos</p>
+    <ul class="brs">${[["Comunes",c1,t1],["Raras",c2,t2],["Legendarias",c3,t3]].map(x=>`<li><span>${x[0]}</span><span class="br"><i style="width:${(x[1]/x[2]*100).toFixed(1)}%"></i></span><b>${x[1]} de ${x[2]}</b></li>`).join("")}</ul></div>
    <div class="al2"><div class="mini"><span class="sb" aria-hidden="true"></span><div><h2><b>${n}</b> ${n===1?"sobre":"sobres"} por abrir</h2><p>Uno cada ${AL_XP} XP y otro de regalo al día.</p></div></div>
     <div class="row"><button class="btn primary" id="alopen" type="button"${n?"":" disabled"}>Abrir un sobre</button>${n>=PK_LOTE?`<button class="btn" id="alopen5" type="button">Abrir ${PK_LOTE} de golpe</button>`:""}${canDaily?`<button class="btn gift" id="aldaily" type="button"><svg class="gi" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12"/><path d="M12 8C10.5 4.5 7 4 7 6.2 7 8 9 8 12 8Zm0 0c1.5-3.5 5-4 5-1.8C17 8 15 8 12 8Z"/></svg>Sobre del día<i class="gdot" aria-hidden="true"></i></button>`:`<span class="note" style="color:#bfb49d;align-self:center">Hoy ya has cogido el de regalo.</span>`}</div></div></div>
   <div class="alseg" role="tablist" aria-label="Secciones del álbum"><span class="tabs"><button type="button" role="tab" data-at="col" aria-selected="${ALT==="col"}">${SVG.col}Colección</button><button type="button" role="tab" data-at="pass" aria-selected="${ALT==="pass"}">${SVG.pass}Pase de batalla${pr?`<i class="dot" aria-label="${pr} por reclamar"></i>`:""}</button><button type="button" role="tab" data-at="forja" aria-selected="${ALT==="forja"}">${SVG.forja}Forja</button></span><span class="alds"><b data-dust>${ALD.v!=null?ALD.v:a.dust}</b> polvo</span></div>
@@ -1364,7 +1372,7 @@ function renderAlbum(){
    <label>Rareza<select id="alr"><option value="">Todas</option><option value="1">★ Común</option><option value="2">★★ Rara</option><option value="3">★★★ Legendaria</option></select></label>
    <label>Categoría<select id="alc"><option value="">Todas</option>${Object.entries(ACATS).map(([c,v])=>`<option value="${c}">${esc(v[0])}</option>`).join("")}</select></label>
    <span class="note">${L.length} cromos a la vista</span></div>
-  ${groups.map(g=>`<div class="alt${g.got===g.all?" done":""}"><span class="n">${g.t.n}</span><h2>${esc(g.t.nombre)}</h2><span class="k${g.got===g.all?" full":""}">${g.got===g.all?`✓ Completa, ${g.all}`:`${g.got} / ${g.all}`}</span></div><div class="algrid">${g.sh.map(p=>cromo(p,{owned:!!own[p.id]})).join("")}</div>`).join("")||`<p class="muted" style="margin-top:24px">Ningún cromo con esos filtros.</p>`}
+  ${groups.map(g=>`<div class="alt" style="${tsty(g.t.n)}"><img src="${tlam(g.t.n)}" alt="" loading="lazy" decoding="async"><h2><span>Tema ${g.t.n}</span> ${esc(g.t.nombre)}</h2><p>${g.got===g.all?"Completo":`${g.got} de ${g.all}`}</p></div><div class="algrid" style="${tsty(g.t.n)}">${g.sh.map(p=>cromo(p,{owned:!!own[p.id]})).join("")}</div>`).join("")||`<p class="muted" style="margin-top:24px">Ningún cromo con esos filtros.</p>`}
   <details class="more"><summary>Cómo funcionan los sobres</summary><div class="more-b"><p>Cada sobre trae ${PK_N} cromos. Con ${PK_LOTE} sobres puedes abrirlos de golpe: salen también ${PK_N}, con al menos una legendaria y ${PK_MIN} raras o mejores. Un repetido se convierte en polvo, que se gasta en la Forja.</p><p>Son legendarios los personajes que protagonizan varios epígrafes; raros, los de categorías poco numerosas.</p></div></details>`}`;
   $$("[data-at]",V).forEach(b=>b.onclick=()=>{ALT=b.dataset.at;renderAlbum();const t=$(".alseg",V);if(t&&scrollY>t.offsetTop)scrollTo(0,Math.max(0,t.offsetTop-60))});
   if(ALT==="col"){$("#ale").value=ALF.e;$("#alr").value=ALF.r;$("#alc").value=ALF.c;
@@ -1431,14 +1439,29 @@ const fmtMin=m=>m>=60?`${Math.floor(m/60)} h ${String(m%60).padStart(2,"0")} min
 function statsHTML(){
   const s=ST_(),today=dayNum();let wk=0;for(let i=0;i<7;i++)wk+=s.min[dayKeyN(today-i)]||0;
   let ok=0,n=0;Object.values(s.bg).forEach(v=>{ok+=v[0];n+=v[1]});
-  const mon=today-((today+3)%7),W=20;let cells="",days=0;
-  for(let c=0;c<W;c++)for(let r=0;r<7;r++){const d=mon-(W-1-c)*7+r,k=dayKeyN(d);if(d>today){cells+=`<i class="hz"></i>`;continue}
+  /* calendario: 26 semanas, de lunes a domingo, con el nombre de cada mes */
+  const mon=today-((today+3)%7),W=26;let cells="",mes="",days=0,pm=-1,lastC=-9;
+  for(let c=0;c<W;c++){const d0=new Date((mon-(W-1-c)*7)*864e5),mm=d0.getUTCMonth();if(mm!==pm){if(c-lastC>2){mes+=`<span style="grid-column:${c+1}">${d0.toLocaleDateString("es-ES",{month:"short",timeZone:"UTC"})}</span>`;lastC=c}pm=mm}
+   for(let r=0;r<7;r++){const d=mon-(W-1-c)*7+r,k=dayKeyN(d);if(d>today){cells+=`<i class="hz"></i>`;continue}
     const m=s.min[k]||0,a=(ST.act[k]||0)>0;let l=0;if(m>0||a)l=m>60?4:m>30?3:m>10?2:1;if(l)days++;
-    cells+=`<i class="hl${l}" title="${esc(new Date(d*864e5).toLocaleDateString("es-ES",{day:"numeric",month:"short",timeZone:"UTC"}))}: ${m?m+" min":(a?"actividad":"sin actividad")}"></i>`}
-  const weak=TEMAS.map(t=>{const[o,m]=s.bt[t.n]||[0,0];return{t,m,p:m?o/m:1}}).filter(r=>r.m>=5&&r.p<.8).sort((a,b)=>a.p-b.p)[0];
-  return `<section class="s" id="stz"><h2>Actividad</h2><div><dl class="nums"><div><dd>${streak()}</dd><dt>${streak()===1?"día seguido":"días seguidos"}</dt></div><div><dd>${fmtMin(wk)}</dd><dt>esta semana</dt></div><div><dd>${fmtMin(minTot())}</dd><dt>en total</dt></div><div><dd>${n?Math.round(ok/n*100)+" %":"0"}</dd><dt>${n?"de aciertos":"preguntas"}</dt></div></dl>
-   <div class="hm" role="img" aria-label="Veinte semanas: ${days} días con estudio">${cells}</div>
-   ${weak?`<p>El tema en el que más fallas es <button class="lk" type="button" data-t="${weak.t.n}">${weak.t.n}. ${esc(weak.t.nombre)}</button>: aciertas el ${Math.round(weak.p*100)} %.</p>`:""}</div></section>`}
+    cells+=`<i class="hl${l}" title="${esc(new Date(d*864e5).toLocaleDateString("es-ES",{day:"numeric",month:"short",timeZone:"UTC"}))}: ${m?m+" min":(a?"actividad":"sin actividad")}"></i>`}}
+  /* puntos de los últimos 30 días */
+  const keys=[];for(let i=29;i>=0;i--)keys.push(dayKeyN(today-i));let last=null;const pr=Object.keys(s.snap).filter(k=>k<keys[0]).sort().pop();if(pr)last=s.snap[pr];
+  const pts=keys.map(k=>{if(s.snap[k]!=null)last=s.snap[k];return last});let xp="";
+  if(pts.filter(v=>v!=null).length>=2){const vs=pts.map(v=>v==null?pts.find(x=>x!=null):v),mn=Math.min(...vs),mx=Math.max(...vs),rg=Math.max(1,mx-mn),X=i=>i*(600/29),Y=v=>150-((v-mn)/rg)*130,ln=vs.map((v,i)=>`${i?"L":"M"}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join("");
+    xp=`<svg class="lin" viewBox="0 0 600 160" preserveAspectRatio="none" role="img" aria-label="Tus puntos en los últimos 30 días, de ${vs[0]} a ${vs[29]}"><path class="a" d="${ln}L600 160L0 160Z"/><path class="l" d="${ln}"/></svg><p class="ejes"><span>Hace 30 días, ${nf(vs[0])}</span><span>Hoy, <b>${nf(vs[29])}</b></span></p>`}
+  const bar=(l,o,m,st)=>`<li${st?` style="${st}"`:""}><span>${l}</span><span class="br"><i style="width:${m?Math.round(o/m*100):0}%"></i></span><b>${m?Math.round(o/m*100)+" %":""}</b></li>`;
+  const rows=TEMAS.map(t=>{const[o,m]=s.bt[t.n]||[0,0];return{t,o,m,p:m?o/m:null}}),weak=rows.filter(r=>r.m>=5&&r.p<.8).sort((a,b)=>a.p-b.p)[0];
+  const jg=Object.entries(GAMES).map(([k,x])=>{const[o,m]=s.bg[k]||[0,0];return{n:x.n,o,m}}).filter(x=>x.m);
+  const own=AL().own,rar=[1,2,3].map(r=>{const L=CARDS.filter(p=>alRar(p)===r);return[["","Comunes","Raras","Legendarias"][r],L.filter(p=>own[p.id]).length,L.length]}),cat=Object.entries(ACATS).map(([c,v])=>{const L=CARDS.filter(p=>p.cat===c);return[v[0],L.filter(p=>own[p.id]).length,L.length,v[1]]}).sort((a,b)=>b[1]/b[2]-a[1]/a[2]);
+  const cb=([l,o,m,c])=>`<li${c?` style="--tc:${c}"`:""}><span>${esc(l)}</span><span class="br"><i style="width:${Math.round(o/m*100)}%"></i></span><b>${o} de ${m}</b></li>`;
+  return `<section class="ss est" id="stz"><h2>Mis estadísticas</h2>
+   <dl class="nums"><div><dd>${streak()}</dd><dt>${streak()===1?"día seguido":"días seguidos"}${maxStreak()>streak()?`, tu récord es ${maxStreak()}`:""}</dt></div><div><dd>${fmtMin(wk)}</dd><dt>de estudio esta semana</dt></div><div><dd>${fmtMin(minTot())}</dd><dt>en total</dt></div><div><dd>${n?Math.round(ok/n*100)+" %":nf(totalXP())}</dd><dt>${n?`de aciertos en ${nf(n)} preguntas`:"puntos"}</dt></div></dl>
+   <div class="est-g"><div class="ancho"><h3>${days===1?"Un día":days+" días"} de estudio en medio año</h3><div class="hmw"><div class="hmm">${mes}</div><div class="hm" role="img" aria-label="Veintiséis semanas: ${days} días con estudio">${cells}</div></div></div>
+    ${xp?`<div><h3>Tus puntos, mes a mes</h3>${xp}</div>`:""}
+    <div><h3>Tus cromos</h3><ul class="brs">${rar.map(cb).join("")}</ul><details class="more"><summary>Por categorías</summary><div class="more-b"><ul class="brs">${cat.map(cb).join("")}</ul></div></details></div>
+    ${jg.length?`<div><h3>Aciertos por juego</h3><ul class="brs">${jg.map(x=>bar(esc(x.n),x.o,x.m)).join("")}</ul></div>`:""}
+    ${n?`<div class="ancho"><h3>Aciertos por tema</h3>${weak?`<p>El que más te cuesta es <button class="lk" type="button" data-t="${weak.t.n}">${esc(weak.t.nombre)}</button>.</p>`:""}<ul class="brs dosc">${rows.map(r=>bar(`<i>${r.t.n}</i>${esc(r.t.nombre)}`,r.o,r.m,tsty(r.t.n))).join("")}</ul></div>`:""}</div></section>`}
 
 /* ---------- v13: clasificación pública ---------- */
 const LB_URL="https://historiapau.pages.dev/api/lb";
@@ -1478,13 +1501,16 @@ function renderClasif(){
   const me=d&&d.me,list=(d&&d[tab])||[];
   const tabs=[["xpT","Total"],["wk","Esta semana"],["streak","Racha"],["cards","Cromos"]];
   const rk={xpT:me&&me.rank,wk:me&&me.rankW,streak:me&&me.rankS,cards:me&&me.rankC}[tab];
-  V.innerHTML=`<div class="vh"><h1>Clasificación</h1></div>
-  <section class="s"><h2>${on?(me?`Vas ${me.rank}.º`:"Tu puesto"):"Ranking"}</h2><div>${on?`<div class="line"><p>${me?`De ${d.n}, con ${nf(me.xp)} XP. Esta semana, ${nf(me.wxp)}.`:(LBS.busy?"Cargando…":"Aún sin sincronizar.")}</p><div class="row"><button class="btn" id="lbup" type="button">Actualizar</button><button class="btn" id="lbout" type="button">Salir</button></div></div>`
-   :`<div class="line"><p>Se publican tus puntos, tu racha y tus cromos, sin nombre. Puedes salir cuando quieras y tu fila se borra.</p><button class="btn primary" id="lbjoin" type="button">Entrar</button></div><p class="note" id="lbmsg" role="alert"></p>`}
+  const val=r=>({xpT:nf(r.xp)+" XP",wk:nf(r.wxp)+" XP",streak:r.streak+(r.streak===1?" día":" días"),cards:r.cards+" cromos"})[tab],yo=r=>!!(me&&r.xp===me.xp&&r.streak===me.streak&&r.cards===me.cards&&r.mins===me.mins&&r.wxp===me.wxp);
+  const pod=list.length>=3?`<ol class="pod">${[1,0,2].map(i=>`<li class="p${i+1}${yo(list[i])?" me":""}"><b>${val(list[i])}</b><span>${yo(list[i])?"Tú":i+1+".º"}</span></li>`).join("")}</ol>`:"";
+  V.innerHTML=`<div class="vh"><h1>La clase</h1></div>
+  <section class="ss" id="pulso"></section>
+  <section class="ss"><h2>${on?(me?`Vas ${me.rank}.º en el ranking`:"El ranking"):"El ranking"}</h2>
+  ${on?`<div class="line"><p>${me?`De ${d.n}, con ${nf(me.xp)} puntos. Esta semana, ${nf(me.wxp)}.`:(LBS.busy?"Cargando…":"Aún sin sincronizar.")}</p><div class="row"><button class="btn" id="lbup" type="button">Actualizar</button><button class="btn" id="lbout" type="button">Salir</button></div></div>`
+   :`<div class="line"><p>Es voluntario y anónimo: se publican tus puntos, tu racha y tus cromos, sin nombre. Puedes salir cuando quieras.</p><button class="btn primary" id="lbjoin" type="button">Entrar en el ranking</button></div><p class="note" id="lbmsg" role="alert"></p>`}
   ${LBS.err&&(!d||LBS.stale)?`<p class="note">${esc(LBS.err)}${d?` Datos de hace ${lbAgo(LBS.stale)}.`:""} <button class="lk" id="lbretry" type="button">Reintentar</button></p>`:""}
   ${d||LBS.busy?`<div class="lbf"><div class="tlseg" role="tablist" aria-label="Ordenar por">${tabs.map(([k,n])=>`<button role="tab" type="button" data-lt="${k}" aria-current="${tab===k}">${n}</button>`).join("")}</div></div>
-  ${list.length?`<ol class="rk">${list.map((r,i)=>lbRow(r,i,tab,me)).join("")}</ol>`:`<p class="note">${LBS.busy?"Cargando…":"Todavía no hay nadie."}</p>`}`:""}</div></section>
-  <section class="s" id="pulso"></section>`;
+  ${list.length?`<div class="rkg">${pod}<ol class="rk"${pod?' start="4"':""}>${list.slice(pod?3:0).map((r,i)=>lbRow(r,i+(pod?3:0),tab,me)).join("")}</ol></div>${d&&d.n?`<p class="note">${d.n} participantes, ${nf(d.xp)} puntos entre todos y ${nf(Math.round((d.mins||0)/60))} horas de estudio.</p>`:""}`:`<p class="note">${LBS.busy?"Cargando…":"Todavía no hay nadie."}</p>`}`:""}</section>`;
   if(window.PULSO)PULSO.render($("#pulso"));
   $$("[data-lt]",V).forEach(b=>b.onclick=()=>{LBS.tab=b.dataset.lt;renderClasif()});
   const rt=$("#lbretry");if(rt)rt.onclick=()=>lbLoad();
@@ -1536,9 +1562,9 @@ function hoyCheck(){
   if(S.done.every(Boolean)&&h.paid!==dk){h.paid=dk;h.n=(h.n||0)+1;const a=AL();a.xp+=HOY_XP;a.bonus++;window.PULSO&&PULSO.add("hy");
     LS.set("state",ST);toast("Sesión de hoy completa: +"+HOY_XP+" XP y un sobre de regalo");setTimeout(renderHoy,0)}}
 function hoyHTML(){
-  const S=hoyState(),P=S.P,d=S.done,n=d.filter(Boolean).length,nx=window.TEMA?TEMA.next().e:null;
-  const row=(i,t,sub,btn,key)=>`<li class="hr${d[i]?" ok":""}"><div class="ht"><b>${t}</b><small>${sub}</small></div><button class="btn${i===d.indexOf(false)?" primary":""}" type="button" data-hoy="${key}">${d[i]?"Repetir":btn}</button></li>`;
-  return `<ul class="hol">${row(0,"Un epígrafe",nx?nx.id+". "+esc(nx.nombre):"","Estudiar","ep")}${row(1,HOY_N+" tarjetas",S.rv?Math.min(S.rv,HOY_N)+" hechas":"Fechas, conceptos y personajes","Repasar","rv")}${row(2,"Un texto",esc(P.doc.titulo),"Leer","txt")}${row(3,"La fuente del día",S.fd!=null?S.fd+" de 20 puntos":"Dos preguntas sobre una imagen","Jugar","fd")}</ul>
+  const S=hoyState(),P=S.P,d=S.done,n=d.filter(Boolean).length,nx=window.TEMA?TEMA.next().e:null,cv=nx&&window.TMR&&TMR[nx.id]?TMR[nx.id].v[0][0]:"Desamortización",fd=dailyDoc(),im=dth(fd.imgs[0].f);
+  const it=(i,t,sub,key,vis)=>`<li class="${d[i]?"ok":""}"><button type="button" data-hoy="${key}">${vis}<b>${t}</b><small>${d[i]?"Hecho":sub}</small></button></li>`;
+  return `<ul class="hoy">${it(0,"Estudia un epígrafe",nx?nx.id+". "+esc(nx.nombre):"","ep",`<span class="hv" style="${tsty(nx?nx.tema:4)}"><img src="${tlam(nx?nx.tema:4)}" alt="" loading="lazy" decoding="async"></span>`)}${it(1,"Repasa "+HOY_N+" tarjetas",S.rv?`Llevas ${Math.min(S.rv,HOY_N)}`:"Fechas, conceptos y personajes","rv",`<span class="hv tj"><i>${esc(cv)}</i></span>`)}${it(2,"Lee un texto",esc(P.doc.titulo),"txt",`<span class="hv tx"><i>${esc((P.doc.paras||[""])[0].replace(/^[^A-Za-zÁÉÍÓÚÑ¿¡«]+/,"").slice(0,210))}</i></span>`)}${it(3,"Juega la fuente del día",S.fd!=null?S.fd+" de 20 puntos":"Dos preguntas sobre una imagen","fd",`<span class="hv zm"><img src="${im}" alt="" loading="lazy" decoding="async"></span>`)}</ul>
   <p class="note">${n===4?"Hecho. Has ganado "+HOY_XP+" puntos y un sobre.":"Unos 25 minutos. Si haces los cuatro, ganas "+HOY_XP+" puntos y un sobre."}</p>`}
 function renderHoy(){const el=$("#hoyx");if(!el||!DOCS.length)return;el.innerHTML=hoyHTML()}
 function initHoy(){document.addEventListener("click",e=>{const b=e.target.closest("[data-hoy]");if(!b||!b.closest("#hoyx"))return;
@@ -1720,7 +1746,7 @@ function shareURL(){const ok=/^https?:$/.test(location.protocol)&&location.hostn
 function qrSVG(text,fill){try{const q=qrcode(0,"M");q.addData(text);q.make();const n=q.getModuleCount();let p="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))p+=`M${c} ${r}h1v1h-1z`;return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 ${n+2} ${n+2}" shape-rendering="crispEdges" role="img" aria-label="Código QR del enlace"><path d="${p}" fill="${fill||"#15110d"}"/></svg>`}catch(e){return ""}}
 function openShare(){const u=shareURL();$("#shq").innerHTML=qrSVG(u);$("#shu").textContent=u.replace(/^https?:\/\//,"").replace(/\/$/,"");$("#shn").style.display=navigator.share?"":"none";if(!$("#sh").open)$("#sh").showModal()}
 function sharePoster(){const u=shareURL(),f=u.replace(/^https?:\/\//,"").replace(/\/$/,"");
- printHTML(`<!doctype html><meta charset="utf-8"><base href="${location.href.split("#")[0]}"><title>Cartel</title><style>@font-face{font-family:Archivo;src:url(fonts/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;width:210mm;height:296mm;background:#a1241c;color:#fff;font:15pt/1.35 Archivo,Arial,sans-serif;display:flex;flex-direction:column;justify-content:space-between;padding:16mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}h1{font-size:104pt;font-weight:900;font-stretch:62%;line-height:.84;letter-spacing:-.02em;margin:0 0 7mm}p{margin:0}.q{background:#fff;padding:6mm;width:104mm;height:104mm}.q svg{width:100%;height:100%}.u{font-weight:800;font-size:25pt;font-stretch:75%;word-break:break-all;margin-top:1mm}</style><div><h1>Historia de España</h1><p>Textos, fuentes, personajes y exámenes para la PAU de Madrid</p></div><div class="q">${qrSVG(u)}</div><div><p>Escanea el código con la cámara del móvil</p><p class="u">${f}</p></div>`)}
+ printHTML(`<!doctype html><meta charset="utf-8"><base href="${location.href.split("#")[0]}"><title>Cartel</title><style>@font-face{font-family:Archivo;src:url(fonts/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;width:210mm;height:296mm;background:#a1241c;color:#fff;font:15pt/1.35 Archivo,Arial,sans-serif;display:flex;flex-direction:column;justify-content:space-between;padding:16mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}h1{font-size:104pt;font-weight:900;font-stretch:62%;line-height:.84;letter-spacing:-.02em;margin:0 0 7mm}p{margin:0}.q{background:#fff;padding:6mm;width:104mm;height:104mm}.q svg{width:100%;height:100%}.u{font-weight:800;font-size:25pt;font-stretch:75%;word-break:break-all;margin-top:1mm}</style><div><h1>Historia de España para la PAU de Madrid</h1><p>Textos, fuentes, personajes y exámenes para la PAU de Madrid</p></div><div class="q">${qrSVG(u)}</div><div><p>Escanea el código con la cámara del móvil</p><p class="u">${f}</p></div>`)}
 function initNav(){
  const nav=$("#mainnav"),items=$$(".nv-i",nav),wide=()=>matchMedia("(hover:hover) and (min-width:961px)").matches;
  const set=(it,o)=>{it.classList.toggle("open",o);it.querySelector(".nv-g").setAttribute("aria-expanded",String(o))},closeAll=except=>items.forEach(x=>{if(x!==except)set(x,false)});
@@ -1745,28 +1771,40 @@ function initNav(){
 }
 
 /* ---------- inicio ---------- */
+/* ---------- láminas: cada tema tiene una imagen, sacada de sus propias fuentes, y el color que sale de ella ---------- */
+const TCOL={1:"#8f4f1c",2:"#6d5313",3:"#4a4a38",4:"#2f4f6e",5:"#a5311f",6:"#b0481a",7:"#4d5661",8:"#1d6470",9:"#6b3578",10:"#333333",11:"#1a57a0",12:"#8a2f4d",13:"#2c6a45",14:"#263f92",15:"#0f6472"};
+const TPIE={1:["A01","Techo de Altamira"],2:["A94","Mezquita de Córdoba"],3:["A68","Velázquez, Las meninas, 1656"],4:["B26","Casado del Alisal, La rendición de Bailén, 1864"],5:["B61","La Flaca, ¡¡¡Atrás!!!, la búsqueda de rey"],6:["B41","Mapa del caciquismo, hacia 1900"],7:["B69","Cutanda, Una huelga de obreros en Vizcaya, 1892"],8:["C67","El desembarco de Alhucemas, 1925"],9:["C71","Cartel de la Constitución de 1931"],10:["","Guernica después del bombardeo, 1937"],11:["C88","Cartel de Iberia"],12:["","Suárez, Carrillo, Tarradellas y Calvo-Sotelo"],13:["","González, Aznar, Zapatero y Rajoy"],14:["","Firma del ingreso en la CEE, 1985"],15:["","Solana, Fernández Ordóñez y Borrell"]};
+const tlam=n=>`img/lam/t${n}.webp`,tsty=n=>`--tc:${TCOL[n]||"#a1241c"}`;
+const pieT=n=>{const[d,t]=TPIE[n];return d?`<button type="button" class="pie" data-id="${d}">${esc(t)}</button>`:`<span class="pie">${esc(t)}</span>`};
+
 function renderInicio(){
-  const nx=window.TEMA?TEMA.next():null,pr=f=>window.TEMA?TEMA.prog(EPS.filter(f)):{d:0,s:0,n:1},pA=pr(e=>e.bloque==="A"),pC=pr(e=>e.bloque!=="A"),docB=DOCS.filter(d=>d.bloque!=="A"),docV=docB.filter(d=>pgOf(d.id).n>0).length;
-  /* pintura del día: obras que aguantan bien la impresión a una tinta */
-  const PORT="A26 B28 A61 A102 B26 B48 B69 B55 A99 B80 A52 A94 B46 C66 A98 B47".split(" ").map(i=>DOCS.find(d=>d.id===i)).filter(Boolean),pd=PORT[SEED%PORT.length];
-  const part=(pts,h,d,av,b1,b2)=>`<li><span class="n">${pts}</span><h3>${h}</h3><p>${d}</p><p class="av">${av}</p><div class="ac"><button class="btn primary" type="button" ${b1[1]}>${b1[0]}</button><button class="btn" type="button" ${b2[1]}>${b2[0]}</button></div></li>`;
-  $("#v-inicio").innerHTML=`
+  const V=$("#v-inicio"),nx=window.TEMA?TEMA.next():null,tn=nx?nx.e.tema:4,A=AL(),own=CARDS.filter(p=>A.own[p.id]),nsb=alPacks();
+  const pr=f=>window.TEMA?TEMA.prog(EPS.filter(f)):{d:0,s:0,n:1},pA=pr(e=>e.bloque==="A"),pC=pr(e=>e.bloque!=="A"),docB=DOCS.filter(d=>d.bloque!=="A"),docV=docB.filter(d=>pgOf(d.id).n>0).length;
+  const part=(pts,h,d,av,b1,b2)=>`<li><span class="n">${pts}</span><h3>${h}</h3><p>${d}</p>${av?`<p class="av">${av}</p>`:""}<div class="ac"><button class="btn primary" type="button" ${b1[1]}>${b1[0]}</button><button class="btn" type="button" ${b2[1]}>${b2[0]}</button></div></li>`;
+  /* tres cromos: los últimos del alumno o, si aún no tiene, tres del tema por el que va */
+  const f3=own.length>=3?own.sort((x,y)=>(A.own[y.id]||0)-(A.own[x.id]||0)).slice(0,3):shuffle(CARDS.filter(p=>p.tema===tn&&p.img&&!/^http/.test(p.img)),rng(SEED)).slice(0,3);
+  V.style.cssText=tsty(tn);
+  V.innerHTML=`
   <div class="port">
-   <div class="port-t"><h1><span>Historia</span><span>de España</span></h1>
-    ${nx?`<a class="port-n" href="#temario?e=${nx.e.id}"><small>${nx.why}</small><b>${nx.e.id}. ${esc(nx.e.nombre)}</b></a>`:""}<div id="exx"></div></div>
-   ${pd?`<button class="port-i" type="button" data-id="${pd.id}" aria-label="Abrir: ${esc(pd.titulo)}"><img src="${pd.imgs[0].f}" alt="" fetchpriority="high" decoding="async"></button>`:""}
+   <div class="port-t"><h1>Historia de España para la PAU de Madrid</h1>
+    ${nx?`<div class="port-n"><p>${nx.why}</p><h2>${esc(nx.e.nombre)}</h2><div class="row"><a class="btn inv" href="#temario?e=${nx.e.id}">Estudiar ${nx.e.id}</a><a class="lk" href="#temario">Ver el temario</a></div></div>`:""}<div id="exx"></div></div>
+   <figure class="port-i"><img src="${tlam(tn)}" alt="" fetchpriority="high" decoding="async"><figcaption>${pieT(tn)}</figcaption></figure>
   </div>
+  <section class="ss"><h2>De Atapuerca a la Unión Europea</h2><ol class="tira">${TEMAS.map(t=>`<li class="${t.n===tn?"on":""}" style="${tsty(t.n)}"><a href="#temario?t=${t.n}"><img src="${tlam(t.n)}" alt="" loading="lazy" decoding="async"><span><b>${t.n}</b><em>${esc(t.nombre)}</em></span></a></li>`).join("")}</ol></section>
+  <section class="ss"><h2>Para hoy</h2><div id="hoyx"></div></section>
   <section class="ss"><h2>El examen vale diez puntos</h2>
-  <ol class="exa es">${part(3,"Dos cuestiones cortas","De la Prehistoria a 1788. Hay tres para elegir y una es un esquema.",`${pA.d} de ${pA.n} epígrafes dominados`,["Estudiar",'data-ep="A"'],["Responder una",'data-ep="A" data-em="esc"'])}${part(4,"Un comentario","De un texto o una imagen de los siglos XIX a XXI, con tres preguntas.",`${docV} de ${docB.length} documentos vistos`,["Ver documentos",'data-pool="textos" data-b="B"'],["Comentar uno",'data-go="simulacro"'])}${part(3,"Un tema","Un epígrafe entero, o dos del mismo tema, de otro siglo que el documento.",`${pC.d} de ${pC.n} epígrafes dominados`,["Estudiar",'data-ep="B"'],["Escribir uno",'data-ep="B" data-em="esc"'])}</ol></section>
-  <section class="s"><h2>Para hoy</h2><div id="hoyx"></div></section>`;
-  const V=$("#v-inicio");
+  <ol class="exa es">${part(3,"Dos cuestiones cortas","De la Prehistoria a 1788. Hay tres para elegir y una es un esquema.",pA.d?`Dominas ${pA.d} de ${pA.n} epígrafes`:"",["Estudiar",'data-ep="A"'],["Responder una",'data-ep="A" data-em="esc"'])}${part(4,"Un comentario","De un texto o una imagen de los siglos XIX a XXI, con tres preguntas.",docV?`Has visto ${docV} de ${docB.length} documentos`:"",["Ver documentos",'data-pool="textos" data-b="B"'],["Comentar uno",'data-go="simulacro"'])}${part(3,"Un tema","Un epígrafe entero, o dos del mismo tema, de otro siglo que el documento.",pC.d?`Dominas ${pC.d} de ${pC.n} epígrafes`:"",["Estudiar",'data-ep="B"'],["Escribir uno",'data-ep="B" data-em="esc"'])}</ol></section>
+  <section class="ss dos"><div class="abn"><div class="abano">${f3.map(p=>cromo(p,{owned:true,tag:"span"})).join("")}</div><div><h2>${own.length?`${own.length} de ${CARDS.length} cromos`:"Un álbum de 432 cromos"}</h2><p>${own.length?"":"Personajes, batallas y hechos del temario. "}${nsb?`Tienes ${nsb} ${nsb===1?"sobre":"sobres"} por abrir.`:`Consigues un sobre cada ${AL_XP} puntos.`}</p><button class="btn primary" type="button" data-go="album">${nsb?"Abrir":"Ver el álbum"}</button></div></div>
+   <div class="cls" id="clsx"></div></section>`;
   $$("[data-go]",V).forEach(b=>b.onclick=()=>go(b.dataset.go));
   $$("[data-pool]",V).forEach(b=>b.onclick=()=>openPool(b.dataset.pool,{b:b.dataset.b}));
-  $$(".port-i",V).forEach(b=>b.onclick=()=>openDoc(b.dataset.id));
+  $$("[data-id]",V).forEach(b=>b.onclick=()=>openDoc(b.dataset.id));
   $$("[data-ep]",V).forEach(b=>b.onclick=()=>{const A=b.dataset.ep==="A",L=EPS.filter(e=>(e.bloque==="A")===A),m=b.dataset.em;let e;
     if(m){const v=L.filter(x=>TEMA.level(x.id)>0),z=v.length?v:L;e=z[Math.floor(Math.random()*z.length)]}
     else if(A){e=L.filter(x=>TEMA.level(x.id)<3)[0]||L[0]}else{const k=TEMA.ev(),q=k==="Evaluación 1"?L:TEMA.epsOf(k).filter(x=>x.bloque!=="A");e=q.filter(x=>TEMA.level(x.id)<3)[0]||q[0]||L[0]}
     TEMA.open(e.id,m)});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const ti=$(".tira",V),on=ti&&$(".on",ti);if(on&&ti.scrollWidth>ti.clientWidth+8)ti.scrollLeft+=on.getBoundingClientRect().left-16}));
+  window.PULSO&&PULSO.mini($("#clsx"));
   renderExc();renderHoy()}
 
 /* ---------- textos y fuentes históricas ---------- */
@@ -1802,7 +1840,7 @@ function renderPool(k){
     .sort((x,y)=>x.tema-y.tema||x.ep.localeCompare(y.ep,undefined,{numeric:true})||x.n-y.n);
   $(`#${k}-n`).textContent=`${L.length} de ${all.length}`;window.RLIST=L.map(d=>d.id);
   const exq=d=>{if(d.kind!=="texto"||!d.paras.length)return"";let t=d.paras[0].replace(/\[…\]|\[\.\.\.\]/g,"…").replace(/^[^\wÁÉÍÓÚÑ¿¡«“"]+/,"");if(t.length>150)t=t.slice(0,150).replace(/\s+\S*$/,"")+"…";return `<p class="exc">${esc(t)}</p>`};
-  $(`#${k}-g`).innerHTML=L.map(d=>`<button class="card doc ${d.bloque}" data-id="${d.id}">${d.imgs.length?`<div class="thumb"><img src="${dth(d.imgs[0].f)}" alt="" loading="lazy" decoding="async"></div>`:""}<div class="meta"><span class="chip">${d.ep}</span>${k==="fuentes"?`<span class="chip">${esc(FCAT.find(x=>x[0]===fcat(d))[1].split(",")[0])}</span>`:""}${d.pau?'<span class="chip pau">PAU</span>':""}</div><h3>${esc(d.titulo)}</h3>${exq(d)}<span class="epn">${esc(EPM[d.ep].nombre)}</span></button>`).join("")||`<p class="muted">Nada con esos filtros.</p>`;
+  $(`#${k}-g`).innerHTML=L.map(d=>`<button class="card doc ${d.bloque}" data-id="${d.id}" style="${tsty(d.tema)}">${d.imgs.length?`<div class="thumb"><img src="${dth(d.imgs[0].f)}" alt="" loading="lazy" decoding="async"></div>`:""}<div class="meta"><span class="chip">${d.ep}</span>${k==="fuentes"?`<span class="chip">${esc(FCAT.find(x=>x[0]===fcat(d))[1].split(",")[0])}</span>`:""}${d.pau?'<span class="chip pau">PAU</span>':""}</div><h3>${esc(d.titulo)}</h3>${exq(d)}<span class="epn">${esc(EPM[d.ep].nombre)}</span></button>`).join("")||`<p class="muted">Nada con esos filtros.</p>`;
   $$(".doc",$(`#${k}-g`)).forEach(x=>x.onclick=()=>openDoc(x.dataset.id));
 }
 

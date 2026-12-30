@@ -1253,14 +1253,7 @@ a.pu-tick,.pu-tick{max-width:100%;box-sizing:border-box;padding:12px 16px}
 }
 dialog.rku{border:1px solid var(--ink);padding:0;width:min(400px,92vw);background:var(--surface,#fcfcfc);color:var(--ink);box-shadow:none;overflow:hidden}
 dialog.rku::backdrop{background:rgba(20,14,8,.62)}
-.rku .rkw{padding:32px 24px 24px;text-align:center}
-.rku .rkr{width:116px;height:116px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;font-size:var(--t6);background:radial-gradient(circle at 35% 30%,#262626,#0c0c0c);box-shadow:0 0 0 5px #c98f1f,0 0 0 9px rgba(240,194,79,.35),0 0 44px rgba(240,194,79,.55)}
-.rku h2{font:400 var(--t5)/1 var(--serif,Georgia,serif);margin:4px 0 4px}
-.rku .rkf{margin:0 0 4px;color:var(--muted)}
-.rku .rkf b{color:var(--ink)}
 @media(prefers-reduced-motion:no-preference){
-  .rku[open] .rkr{animation:rkpop .8s cubic-bezier(.2,1.5,.4,1) both}
-  .rku[open] h2{animation:rkup .5s .35s both}
   @keyframes rkpop{from{transform:scale(.2) rotate(-25deg);opacity:0}}
   @keyframes rkup{from{opacity:0;transform:translateY(10px)}}
 }

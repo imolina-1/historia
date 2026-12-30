@@ -36,15 +36,14 @@ El archivo `.nojekyll` evita que GitHub procese la carpeta con Jekyll.
 
 ## Diseño
 
-Cartel impreso a dos tintas sobre blanco. Las dos webs comparten sistema y cambian la tinta: almagre `#a1241c` en Historia de España, verde de sala de museo `#0c5a44` en Historia del Arte.
+La web se ilustra con sus propias fuentes. Cada tema tiene una **lámina** (`img/lam/t1.webp` a `t15.webp`) y un color sacado de ella; la portada, la página de cada epígrafe, los documentos y los cromos de ese tema se tiñen con él. Cada sección tiene también su imagen (`img/lam/s-*.webp`).
 
-- Archivo (ancho 62-125 por ciento) para todo; Ibarra Real Nova solo para textos históricos, títulos de obra y cartelas. Ambas con licencia SIL OFL, en `fonts/`.
-- La portada dibuja el examen a escala: cada parte ocupa el ancho de sus puntos.
-- No se usan sombras duras, inclinaciones, rótulos en mayúsculas encima de los títulos, emojis de adorno ni tarjetas donde basta una lista. Los cromos y los sobres son la excepción.
-- `estilo.css` es la hoja de cada web y **se edita a mano**. `cartel.css` se carga después, con lo común a las dos, y **no se edita a mano**: se cambia `herramientas/diseno/` (`comun.css`, `es.css`, `ar.css`, y los colores en `tok.py`) y se ejecuta `python3 tok.py` desde esa carpeta. La carpeta es idéntica en los dos repositorios: un cambio en `comun.css` hay que copiarlo al otro.
-- Siete tamaños de letra (`--t1` a `--t7`), tres pesos (400, 600, 800) y una altura de control (`--ctl`, 44 px). No se añaden tamaños sueltos.
-- Rejilla de doce columnas: en `section.s` el título ocupa las cuatro primeras y el contenido las ocho restantes. Las listas son `ul.rows`, las tablas `table.tt`, las cifras `dl.nums` y los filtros `.filters>.field`.
-- Antes de añadir una función o un texto de ayuda: ¿lo hace ya otra página?, ¿se entiende el control sin explicarlo?
+- Cambiar una lámina: se edita `herramientas/diseno/lam.py` (documento, encuadre) y se ejecuta. El color y el pie están en `TCOL` y `TPIE`, en `index.html`; los colores de las secciones, al final de `es.css`.
+- `NODECO` (en `index.html`) lista las fuentes que no se usan como adorno ni como fuente del día: propaganda y fotografías de víctimas.
+- Archivo para la interfaz e Ibarra Real Nova para textos históricos, pies de imagen e ideas centrales. Ambas con licencia SIL OFL, en `fonts/`.
+- `estilo.css` **se edita a mano**. `cartel.css` se carga después y **no**: se cambia `herramientas/diseno/` (`comun.css`, `es.css`, `ar.css`, colores en `tok.py`) y se ejecuta `python3 tok.py` desde esa carpeta, que es idéntica en los dos repositorios.
+- Siete tamaños de letra (`--t1` a `--t7`), tres pesos y una altura de control (`--ctl`, 44 px).
+- Antes de añadir una función o un texto de ayuda: ¿lo hace ya otra página?, ¿se entiende sin explicarlo?
 
 ## Contenido
 
