@@ -1,5 +1,5 @@
 /* Funciona sin conexión. Cambia VERSION cuando se publique una versión nueva de la web. */
-const VERSION = "hde-v28";
+const VERSION = "hde-v29";
 /* Instalación ligera: solo la página. El resto se guarda a medida que se usa y, pasados unos segundos, la web pide "warm" para completar la copia sin competir con la primera carga. */
 const CORE = ["./", "index.html"];
 const LATE = ["estilo.css", "cartel.css", "temario-data.js", "temario.js", "data.json", "extras.js", "pau.js", "linea.js", "anyo.js", "mundo.js", "pulso.js", "mapas.js", "arte_min.js", "fonts/archivo-latin-wdth-normal.woff2", "fonts/ibarra-real-nova-latin-wght-normal.woff2", "fonts/ibarra-real-nova-latin-wght-italic.woff2", "fonts/atkinson-hyperlegible-latin-400-normal.woff2", "fonts/atkinson-hyperlegible-latin-700-normal.woff2", "fonts/atkinson-hyperlegible-latin-400-italic.woff2", "img/lam/t1.webp", "img/lam/t2.webp", "img/lam/t3.webp", "img/lam/t4.webp", "img/lam/t5.webp", "img/lam/t6.webp", "img/lam/t7.webp", "img/lam/t8.webp", "img/lam/t9.webp", "img/lam/t10.webp", "img/lam/t11.webp", "img/lam/t12.webp", "img/lam/t13.webp", "img/lam/t14.webp", "img/lam/t15.webp", "icon-192.png"];

@@ -1,5 +1,5 @@
 # Genera la hoja de estilo «cartel» de las dos webs. Uso: python3 tok.py (desde esta carpeta).
-# comun.css: lo que comparten. es.css: Historia de España. ar.css: Historia del Arte.
+# comun.css y lam.css: lo que comparten (lam.css, lo que lleva imagen). es.css: Historia de España. ar.css: Historia del Arte.
 import os
 def tok(pig,acc_l,acc_d,soft_l,soft_d,deep,ok_l,ok_d,extra_l='',extra_d=''):
     L=f"""--marca:{pig};--pig:{pig};--pig-d:{deep};--foco:{pig};--bg:#fff;--paper:#fff;--paper2:#f1f1f1;--surface:#fff;--surface2:#f1f1f1;--ink:#000;--ink0:#000;--ink-soft:#000;--muted:#565656;--line:#d2d2d2;--line2:#000;
@@ -13,8 +13,11 @@ def tok(pig,acc_l,acc_d,soft_l,soft_d,deep,ok_l,ok_d,extra_l='',extra_d=''):
 :root[data-theme=dark]{{{D}}}
 @media (prefers-color-scheme:dark){{:root:not([data-theme=light]){{{D}}}}}"""
 C=open('comun.css').read()
-es=C.replace('@F@','fonts').replace('@TOKENS@',tok('#a1241c','#a1241c','#f29a8e','#f7e4e1','#3d1f1b','#6b130e','#1c6e3d','#83cf9f','--a:#a86a00;--b:#17695f;--c:#a1241c;--d:#28549b;','--a:#e0a63c;--b:#5cbcaf;--c:#f29a8e;--d:#8fb2ec;'))+open('es.css').read()
-ar=C.replace('@F@','../fonts').replace('@TOKENS@',tok('#0c5a44','#0c5a44','#7fd0b3','#dcece6','#1c3a30','#063628','#0c5a44','#7fd0b3'))+open('ar.css').read()
+LA=open('lam.css').read()
+# lam.css entra donde cada hoja pone /*@LAM@*/: detrás de lo básico, delante de lo que la ajusta
+mez=lambda f,i:open(f).read().replace('/*@LAM@*/',LA.replace('@I@',i))
+es=C.replace('@F@','fonts').replace('@TOKENS@',tok('#a1241c','#a1241c','#f29a8e','#f7e4e1','#3d1f1b','#6b130e','#1c6e3d','#83cf9f','--a:#a86a00;--b:#17695f;--c:#a1241c;--d:#28549b;','--a:#e0a63c;--b:#5cbcaf;--c:#f29a8e;--d:#8fb2ec;'))+mez('es.css','img/lam')
+ar=C.replace('@F@','../fonts').replace('@TOKENS@',tok('#0c5a44','#0c5a44','#7fd0b3','#dcece6','#1c3a30','#063628','#0c5a44','#7fd0b3'))+mez('ar.css','../img/lam')
 RAIZ=os.environ.get('RAIZ') or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..'))
 if os.path.exists(os.path.join(RAIZ,'css')): open(os.path.join(RAIZ,'css','cartel.css'),'w').write(ar)
 else: open(os.path.join(RAIZ,'cartel.css'),'w').write(es)

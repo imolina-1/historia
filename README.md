@@ -41,7 +41,7 @@ La web se ilustra con sus propias fuentes. Cada tema tiene una **lámina** (`img
 - Cambiar una lámina: se edita `herramientas/diseno/lam.py` (documento, encuadre) y se ejecuta. El color y el pie están en `TCOL` y `TPIE`, en `index.html`; los colores de las secciones, al final de `es.css`.
 - `NODECO` (en `index.html`) lista las fuentes que no se usan como adorno ni como fuente del día: propaganda y fotografías de víctimas.
 - Archivo para la interfaz e Ibarra Real Nova para textos históricos, pies de imagen e ideas centrales. Ambas con licencia SIL OFL, en `fonts/`.
-- `estilo.css` **se edita a mano**. `cartel.css` se carga después y **no**: se cambia `herramientas/diseno/` (`comun.css`, `es.css`, `ar.css`, colores en `tok.py`) y se ejecuta `python3 tok.py` desde esa carpeta, que es idéntica en los dos repositorios.
+- `estilo.css` **se edita a mano**. `cartel.css` se carga después y **no**: se cambia `herramientas/diseno/` (`comun.css` y `lam.css`, compartidas; `es.css` y `ar.css`, de cada web; colores en `tok.py`) y se ejecuta `python3 tok.py` desde esa carpeta, que es idéntica en los dos repositorios.
 - Siete tamaños de letra (`--t1` a `--t7`), tres pesos y una altura de control (`--ctl`, 44 px).
 - Antes de añadir una función o un texto de ayuda: ¿lo hace ya otra página?, ¿se entiende sin explicarlo?
 
