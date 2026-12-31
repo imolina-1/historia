@@ -562,6 +562,7 @@ function renderEstudio(){
    ${profeCard()}</div></section>`;
   tkPlan($("#plx0"));renderSyncPill();
   $("#rgo").onclick=()=>fcStart({n:12,ev:"",p:1,e:1,f:1});
+  const hw=$(".hmw",V);if(hw)hw.scrollLeft=hw.scrollWidth;
   $$("[data-t]",V).forEach(b=>b.onclick=()=>{if(b.classList.contains("lk")||b.closest("#stz"))openTemaDocs(+b.dataset.t)});
   $$("[data-d]",V).forEach(b=>b.onclick=()=>openDoc(b.dataset.d));
   $("#aj-leg").onchange=e=>aj.set("legible",e.target.checked);$("#aj-sfx").onchange=e=>aj.set("sfx",e.target.checked);
