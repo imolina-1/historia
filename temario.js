@@ -58,6 +58,8 @@ function list(V) {
 }
 
 /* ---------- página de un epígrafe ---------- */
+/* los enunciados oficiales son largos: lo que va tras el primer punto o los dos puntos baja a una segunda línea */
+function tit(s) { var m = /^(.{12,70}?[a-záéíóúñA-Z0-9)»])[.:]\s+(\S.{8,})$/.exec(s); return m ? esc(m[1]) + "<small>" + esc(m[2].charAt(0).toUpperCase() + m[2].slice(1)) + "</small>" : esc(s); }
 function how(e) { return e.bloque === "A" ? { t: "Cuestión corta: 1,5 puntos, unas 15 líneas", pts: 1.5, li: 15, min: 13 } : { t: "Desarrollo: 3 puntos y unas 50 líneas, o 1,5 si va con otro epígrafe", pts: 3, li: 50, min: 27 }; }
 function tick(id, m) { var p = P(id), v = m === "rec" ? p.r : m === "test" ? p.q : m === "esc" ? p.w : null; return v == null ? "" : " <small>" + v + " %</small>"; }
 function to(id, m) { page($("#v-temario"), id, m); scrollTo({ top: 0 }); }
@@ -67,7 +69,7 @@ function page(V, id, m) {
   mode = m && MODES.some(function (z) { return z[0] === m; }) ? m : "est"; clearInterval(tm);
   if (!P(id).v) put(id, { v: Date.now() });
   V.innerHTML = '<nav class="tmnav" aria-label="Epígrafes"><a href="#temario">Temario</a><span>' + (i ? '<a href="#temario?e=' + L[i - 1] + '" aria-label="Epígrafe anterior, ' + L[i - 1] + '">Anterior</a>' : "") + (i < L.length - 1 ? '<a href="#temario?e=' + L[i + 1] + '" aria-label="Epígrafe siguiente, ' + L[i + 1] + '">Siguiente</a>' : "") + "</span></nav>" +
-    '<header class="tmhd"><img src="' + tlam(e.tema) + '" alt="" decoding="async"><div><span class="tmk">Tema ' + e.tema + ". " + esc(tt.nombre) + "</span><h1><b>" + id + "</b> " + esc(e.nombre) + "</h1><p>" + h.t + "." + (s.n ? ' <button type="button" class="lnk" id="tmrad">Ha salido en ' + s.n + (s.n === 1 ? " convocatoria" : " convocatorias") + " desde 2018</button>" : "") + "</p></div></header>" +
+    '<header class="tmhd"><img src="' + tlam(e.tema) + '" alt="" decoding="async"><div><span class="tmk">Tema ' + e.tema + ". " + esc(tt.nombre) + "</span><h1><b>" + id + "</b> " + tit(e.nombre) + "</h1><p>" + h.t + "." + (s.n ? ' <button type="button" class="lnk" id="tmrad">Ha salido en ' + s.n + (s.n === 1 ? " convocatoria" : " convocatorias") + " desde 2018</button>" : "") + "</p></div></header>" +
     '<div class="tmtabs" role="tablist">' + MODES.map(function (z) { return '<button type="button" role="tab" data-m="' + z[0] + '" aria-selected="' + (z[0] === mode) + '">' + z[1] + tick(id, z[0]) + "</button>"; }).join("") + '</div><div id="tmb"></div>';
   var r = $("#tmrad"); if (r) r.onclick = function () { pauOpen(id); };
   $$("[data-m]", V).forEach(function (b) { b.onclick = function () { stopSpeak(); page(V, id, b.dataset.m); }; });
@@ -82,12 +84,14 @@ function study(B, id, x, e) {
   var ds = DOCS.filter(function (d) { return d.ep === id; }), ps = PEOPLE.filter(function (p) { return p.eps.indexOf(id) >= 0; }), qs = window.pauList ? pauList(id) : [];
   var uq = {}; qs.forEach(function (q) { var k = N(q.s).replace(/[^a-z0-9]+/g, " ").trim(); (uq[k] = uq[k] || { s: q.s, l: [] }).l.push(q.l); }); qs = Object.keys(uq).map(function (k) { return uq[k]; });
   var sec = function (h, c) { return "<section><h2>" + h + "</h2>" + c + "</section>"; };
-  B.innerHTML = '<div class="tmc"><div class="tmm"><div class="tmx"><small>Para abrir la respuesta</small><p>' + esc(x.x) + "</p></div>" +
+  var FE = '<dl class="tmf">' + x.f.map(function (f) { return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("") + "</dl>",
+    CO = '<dl class="tmv">' + x.v.map(function (f) { return "<dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd>"; }).join("") + "</dl>",
+    PR = '<ul class="tmq">' + qs.slice(0, 5).map(function (q) { return "<li>" + esc(q.s) + " <small>" + esc(q.l.slice(0, 4).join(", ")) + (q.l.length > 4 ? " y " + (q.l.length - 4) + " más" : "") + "</small></li>"; }).join("") + "</ul>";
+  B.innerHTML = '<div class="tmc"><div class="tmm"><div class="tmx"><small>Para abrir la respuesta</small><p>' + esc(x.x) + '</p></div><div class="tmo"><b>Ojo</b><p>' + esc(x.o) + "</p></div>" +
+    '<div class="tmm3">' + [["Fechas", x.f.length, FE], ["Conceptos", x.v.length, CO], qs.length ? ["Así lo han preguntado", qs.length, PR] : 0].filter(Boolean).map(function (z) { return '<details class="more"><summary>' + z[0] + " <small>" + z[1] + '</small></summary><div class="more-b">' + z[2] + "</div></details>"; }).join("") + "</div>" +
     '<div class="row tmac"><button class="btn small" id="tme" type="button" aria-pressed="false">Ver solo el esquema</button><button class="btn small" id="tmv" type="button">Escuchar</button><button class="btn small" id="tmi" type="button">Imprimir</button></div>' + points(x, ds.filter(function (d) { return d.imgs && d.imgs.length; }).sort(function (a, b) { return /mapa|gr[aá]f/i.test(a.tipo + a.titulo) - /mapa|gr[aá]f/i.test(b.tipo + b.titulo); })) +
-    '<div class="tmo"><b>Ojo</b><p>' + esc(x.o) + '</p></div><div class="row"><button class="btn primary" type="button" data-rec>Recordar sin mirar</button></div></div>' +
-    '<aside class="tms">' + sec("Fechas", '<dl class="tmf">' + x.f.map(function (f) { return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("") + "</dl>") +
-    sec("Conceptos", '<dl class="tmv">' + x.v.map(function (f) { return "<dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd>"; }).join("") + "</dl>") +
-    (qs.length ? sec("Así lo han preguntado", '<ul class="tmq">' + qs.slice(0, 5).map(function (q) { return "<li>" + esc(q.s) + " <small>" + esc(q.l.slice(0, 4).join(", ")) + (q.l.length > 4 ? " y " + (q.l.length - 4) + " más" : "") + "</small></li>"; }).join("") + "</ul>") : "") +
+    '<div class="row"><button class="btn primary" type="button" data-rec>Recordar sin mirar</button></div></div>' +
+    '<aside class="tms"><div class="tmesc">' + sec("Fechas", FE) + sec("Conceptos", CO) + (qs.length ? sec("Así lo han preguntado", PR) : "") + "</div>" +
     (ds.length ? sec("Documentos", '<div class="tmd">' + ds.slice(0, 8).map(function (d) { return '<button type="button" data-doc="' + d.id + '">' + (d.imgs && d.imgs.length ? '<img src="' + dth(d.imgs[0].f) + '" alt="" loading="lazy" decoding="async">' : '<i class="tq" aria-hidden="true">«</i>') + '<span><small>' + (d.kind === "texto" ? "Texto" : esc((d.tipo || "Fuente").replace(/ \(.*/, ""))) + "</small>" + esc(d.titulo) + "</span></button>"; }).join("") + "</div>" + (ds.length > 8 ? '<button type="button" class="lnk" id="tmall">Ver todos los del tema</button>' : "")) : "") +
     (ps.length ? sec("Personajes", '<ul class="tmpp">' + ps.slice(0, 12).map(function (p) { return '<li><button type="button" data-per="' + p.id + '"><span class="ret">' + (p.img ? '<img src="' + cimg(p.img) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : "") + "</span>" + esc(clean(p.nombre)) + "</button></li>"; }).join("") + "</ul>") : "") + "</aside></div>";
   $("#tme").onclick = function () { var o = B.classList.toggle("esq"); this.setAttribute("aria-pressed", o); this.textContent = o ? "Ver el texto completo" : "Ver solo el esquema"; };
@@ -232,6 +236,7 @@ window.TEMA = {
   sol: function (id) { var x = T[id]; return x ? "<p>" + esc(x.x) + "</p><ul>" + x.p.map(function (p) { return "<li><b>" + esc(p[0]) + ".</b> " + esc(p[1]) + "</li>"; }).join("") + "</ul>" : ""; },
   cards: function () { var o = []; ids().forEach(function (id) { if (T[id]) T[id].v.forEach(function (v) { o.push({ key: "v:" + id + ":" + N(v[0]).replace(/\W+/g, "").slice(0, 20), type: "v", id: id, tema: EPM[id].tema, t: v[0], d: v[1] }); }); }); return o; },
   text: function (id) { var x = T[id]; return x ? x.x + " " + x.p.map(function (p) { return p[0] + " " + p[1]; }).join(" ") : ""; },
+  doneId: function (t0) { return Object.keys(ST.ep || {}).filter(function (k) { var p = ST.ep[k]; return EPM[k] && (p.t || 0) >= t0 && (p.r != null || p.q != null || p.w != null); }).sort(function (a, b) { return ST.ep[b].t - ST.ep[a].t; })[0]; },
   doneSince: function (t0) { return Object.keys(ST.ep || {}).some(function (k) { var p = ST.ep[k]; return (p.t || 0) >= t0 && (p.r != null || p.q != null || p.w != null); }); }
 };
 })();

@@ -43,6 +43,9 @@ La web se ilustra con sus propias fuentes. Cada tema tiene una **lámina** (`img
 - Archivo para la interfaz e Ibarra Real Nova para textos históricos, pies de imagen e ideas centrales. Ambas con licencia SIL OFL, en `fonts/`.
 - `estilo.css` **se edita a mano**. `cartel.css` se carga después y **no**: se cambia `herramientas/diseno/` (`comun.css` y `lam.css`, compartidas; `es.css` y `ar.css`, de cada web; colores en `tok.py`) y se ejecuta `python3 tok.py` desde esa carpeta, que es idéntica en los dos repositorios.
 - Siete tamaños de letra (`--t1` a `--t7`), tres pesos y una altura de control (`--ctl`, 44 px).
+- En móvil y tableta (hasta 960 px) la navegación es una barra fija abajo con las mismas secciones que en el ordenador; `--bb` es su altura y la usan la barra de sesión, los avisos y la línea del tiempo.
+- La portada propone «Los pasos de hoy»: cuatro tareas cortas del tema en curso. La barra `#ses` (`sesGo`, `sesDraw`) lleva de una a otra.
+- El estudio va delante; el rango, las insignias y los cromos que faltan, detrás o plegados.
 - Antes de añadir una función o un texto de ayuda: ¿lo hace ya otra página?, ¿se entiende sin explicarlo?
 
 ## Contenido
